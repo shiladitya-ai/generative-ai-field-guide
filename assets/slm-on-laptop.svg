@@ -1,22 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560" font-family="Segoe UI, Arial, sans-serif">
-<rect width="1200" height="560" rx="24" fill="#0f172a"/>
-<text x="60" y="80" font-size="42" font-weight="700" fill="#f8fafc">An SLM on your laptop</text>
-<text x="60" y="125" font-size="24" fill="#cbd5e1">SLM = Small Language Model. Small enough to live on your own machine.</text>
-<rect x="60" y="210" width="217" height="170" rx="18" fill="#2563eb"/>
-<text x="168" y="272" font-size="27" font-weight="700" fill="#ffffff" text-anchor="middle">Download once</text>
-<text x="168" y="322" font-size="19" fill="#e0f2fe" text-anchor="middle">a few gigabytes</text>
-<path d="M 285 295 L 339 295" stroke="#facc15" stroke-width="7" marker-end="url(#arrow)"/>
-<rect x="347" y="210" width="217" height="170" rx="18" fill="#7c3aed"/>
-<text x="455" y="272" font-size="27" font-weight="700" fill="#ffffff" text-anchor="middle">Runs offline</text>
-<text x="455" y="322" font-size="19" fill="#e0f2fe" text-anchor="middle">no internet needed</text>
-<path d="M 572 295 L 626 295" stroke="#facc15" stroke-width="7" marker-end="url(#arrow)"/>
-<rect x="634" y="210" width="217" height="170" rx="18" fill="#db2777"/>
-<text x="742" y="256" font-size="27" font-weight="700" fill="#ffffff" text-anchor="middle">Private by</text>
-<text x="742" y="290" font-size="27" font-weight="700" fill="#ffffff" text-anchor="middle">default</text>
-<text x="742" y="322" font-size="19" fill="#e0f2fe" text-anchor="middle">data stays with you</text>
-<path d="M 859 295 L 913 295" stroke="#facc15" stroke-width="7" marker-end="url(#arrow)"/>
-<rect x="921" y="210" width="217" height="170" rx="18" fill="#059669"/>
-<text x="1029" y="272" font-size="27" font-weight="700" fill="#ffffff" text-anchor="middle">Fast + free</text>
-<text x="1029" y="322" font-size="19" fill="#e0f2fe" text-anchor="middle">your GPU does the work</text>
-<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L9,3 L0,6 Z" fill="#facc15"/></marker></defs>
-<text x="60" y="500" font-size="23" fill="#94a3b8">Analogy: a pocket specialist, not a giant generalist. Generative AI Field Guide.</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" font-family="Segoe UI, Arial, sans-serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#facc15"/></marker>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1220"/><stop offset="1" stop-color="#172554"/></linearGradient></defs>
+<rect width="1200" height="675" rx="24" fill="url(#bg)"/>
+<text x="52" y="66" font-size="38" font-weight="700" fill="#f8fafc">A small model, on your own machine</text>
+<text x="52" y="106" font-size="22" fill="#cbd5e1">Specialist brain in a pocket: private, offline, instant.</text>
+<rect x="330" y="180" width="540" height="330" rx="18" fill="#111827" stroke="#38bdf8" stroke-width="5"/><path d="M280,545 L920,545 L965,590 L235,590 Z" fill="#334155"/><text x="600" y="260" font-size="30" font-weight="700" fill="#f8fafc" text-anchor="middle">SLM on your laptop</text><text x="600" y="288" font-size="18" fill="#cbd5e1" text-anchor="middle">4B model · Q4_K_M · ~2.5 GB</text><rect x="355" y="318" width="190" height="84" rx="42" fill="#059669"/><text x="450" y="358" font-size="21" font-weight="700" fill="#f8fafc" text-anchor="middle">private</text><rect x="655" y="318" width="190" height="84" rx="42" fill="#0891b2"/><text x="750" y="358" font-size="21" font-weight="700" fill="#f8fafc" text-anchor="middle">offline</text><rect x="355" y="413" width="190" height="84" rx="42" fill="#db2777"/><text x="450" y="453" font-size="21" font-weight="700" fill="#f8fafc" text-anchor="middle">fast</text><rect x="655" y="413" width="190" height="84" rx="42" fill="#ea580c"/><text x="750" y="453" font-size="21" font-weight="700" fill="#f8fafc" text-anchor="middle">free per token</text><text x="600" y="155" font-size="21" font-weight="700" fill="#facc15" text-anchor="middle">no cloud round-trip</text>
+<text x="52" y="640" font-size="20" fill="#94a3b8">SLM = Small Language Model. Q4_K_M = 4-bit GGUF quantization, the usual sweet spot.</text></svg>

@@ -1,21 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560" font-family="Segoe UI, Arial, sans-serif">
-<rect width="1200" height="560" rx="24" fill="#0f172a"/>
-<text x="60" y="80" font-size="42" font-weight="700" fill="#f8fafc">VRAM is desk size</text>
-<text x="60" y="125" font-size="24" fill="#cbd5e1">VRAM = Video RAM, the GPU memory. Model + notes must fit on the desk.</text>
-<rect x="60" y="210" width="217" height="170" rx="18" fill="#2563eb"/>
-<text x="168" y="272" font-size="27" font-weight="700" fill="#ffffff" text-anchor="middle">Model weights</text>
-<text x="168" y="322" font-size="19" fill="#e0f2fe" text-anchor="middle">the book on the desk</text>
-<path d="M 285 295 L 339 295" stroke="#facc15" stroke-width="7" marker-end="url(#arrow)"/>
-<rect x="347" y="210" width="217" height="170" rx="18" fill="#7c3aed"/>
-<text x="455" y="272" font-size="27" font-weight="700" fill="#ffffff" text-anchor="middle">KV cache</text>
-<text x="455" y="322" font-size="19" fill="#e0f2fe" text-anchor="middle">your notes beside it</text>
-<path d="M 572 295 L 626 295" stroke="#facc15" stroke-width="7" marker-end="url(#arrow)"/>
-<rect x="634" y="210" width="217" height="170" rx="18" fill="#db2777"/>
-<text x="742" y="272" font-size="27" font-weight="700" fill="#ffffff" text-anchor="middle">Fits in VRAM?</text>
-<text x="742" y="322" font-size="19" fill="#e0f2fe" text-anchor="middle">8 GB laptop desk</text>
-<path d="M 859 295 L 913 295" stroke="#facc15" stroke-width="7" marker-end="url(#arrow)"/>
-<rect x="921" y="210" width="217" height="170" rx="18" fill="#059669"/>
-<text x="1029" y="272" font-size="27" font-weight="700" fill="#ffffff" text-anchor="middle">Fast answers</text>
-<text x="1029" y="322" font-size="19" fill="#e0f2fe" text-anchor="middle">everything within reach</text>
-<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L9,3 L0,6 Z" fill="#facc15"/></marker></defs>
-<text x="60" y="500" font-size="23" fill="#94a3b8">Too big for the desk = slow offloading to system RAM. Generative AI Field Guide.</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" font-family="Segoe UI, Arial, sans-serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#facc15"/></marker>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1220"/><stop offset="1" stop-color="#172554"/></linearGradient></defs>
+<rect width="1200" height="675" rx="24" fill="url(#bg)"/>
+<text x="52" y="66" font-size="38" font-weight="700" fill="#f8fafc">VRAM is desk size</text>
+<text x="52" y="106" font-size="22" fill="#cbd5e1">Weights + KV cache + activations must fit, or layers spill to slow RAM.</text>
+<rect x="170" y="465" width="150" height="55" rx="12" fill="#059669"/><text x="245" y="555" font-size="22" font-weight="700" fill="#f8fafc" text-anchor="middle">4B Q4</text><text x="245" y="583" font-size="18" fill="#cbd5e1" text-anchor="middle">2.5 GB</text><rect x="420" y="399" width="150" height="121" rx="12" fill="#0891b2"/><text x="495" y="555" font-size="22" font-weight="700" fill="#f8fafc" text-anchor="middle">9B Q4</text><text x="495" y="583" font-size="18" fill="#cbd5e1" text-anchor="middle">5.5 GB</text><rect x="670" y="311" width="150" height="209" rx="12" fill="#ea580c"/><text x="745" y="555" font-size="22" font-weight="700" fill="#f8fafc" text-anchor="middle">9B Q8</text><text x="745" y="583" font-size="18" fill="#cbd5e1" text-anchor="middle">9.5 GB</text><rect x="920" y="168" width="150" height="352" rx="12" fill="#db2777"/><text x="995" y="555" font-size="22" font-weight="700" fill="#f8fafc" text-anchor="middle">27B Q4</text><text x="995" y="583" font-size="18" fill="#cbd5e1" text-anchor="middle">16 GB</text><line x1="90" y1="344" x2="1110" y2="344" stroke="#facc15" stroke-width="4" stroke-dasharray="12 8"/><text x="1110" y="330" font-size="22" font-weight="700" fill="#facc15" text-anchor="end">8 GB VRAM desk edge</text>
+<text x="52" y="640" font-size="20" fill="#94a3b8">VRAM = Video RAM. KV = Key-Value cache. Q4/Q8 = 4-bit / 8-bit quantization.</text></svg>

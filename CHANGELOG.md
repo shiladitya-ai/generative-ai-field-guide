@@ -71,6 +71,12 @@ version for corrections.
   plus animated LoRA-training and dataset-funnel GIFs. Every fine-tuning
   page now carries a visual.
 
+- Visual style rolled out repo-wide: all folder diagrams redrawn as
+  illustrated component shapes with directional flow (probability bars,
+  wafer/die/rack, circular loops, funnels, layers, shields, conveyor
+  stations, scatter indexes) replacing colorful-box flows; agent-loop,
+  quantization, and hybrid-search GIFs redrawn to match.
+
 ### Fixed
 
 - Glossary alphabetical ordering (three entries) and `.gitignore` no longer
