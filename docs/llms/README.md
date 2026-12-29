@@ -19,6 +19,11 @@ The small pieces are called [tokens](../../GLOSSARY.md#token). A token is often 
 | [How LLMs work](how-llms-work.md) | What happens inside, in plain words? |
 | [Local vs cloud LLMs](local-vs-cloud-llms.md) | Should the model run on my computer, or on a provider's? |
 | [Choosing an LLM](choosing-an-llm.md) | How do I pick one without guessing? |
+| [Inside a transformer](inside-a-transformer.md) | Components picture: embedding, attention, MLP, logits |
+| [How LLMs are trained](how-llms-are-trained.md) | Data to pretraining to SFT to RLHF/RLVR journey |
+| [Context window and KV cache](context-window-and-kv-cache.md) | Prefill vs decode, and why long context costs memory |
+| [Prompting and decoding](prompting-and-decoding.md) | Temperature, top-p, structured output, thinking tokens |
+| [Open vs closed models](open-vs-closed-models.md) | Licenses, rent vs own, when each wins |
 
 Want the deep version? Read [01 Foundations](../01-foundations.md) and [02 Models](../02-models-llm-slm-local-cloud.md). Every bold term is also in the [Glossary](../../GLOSSARY.md).
 

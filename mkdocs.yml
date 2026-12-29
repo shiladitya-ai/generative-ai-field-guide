@@ -79,10 +79,20 @@ nav:
       - How LLMs Work: docs/llms/how-llms-work.md
       - Local vs Cloud LLMs: docs/llms/local-vs-cloud-llms.md
       - Choosing an LLM: docs/llms/choosing-an-llm.md
+      - Inside a Transformer: docs/llms/inside-a-transformer.md
+      - How LLMs Are Trained: docs/llms/how-llms-are-trained.md
+      - Context Window and KV Cache: docs/llms/context-window-and-kv-cache.md
+      - Prompting and Decoding: docs/llms/prompting-and-decoding.md
+      - Open vs Closed Models: docs/llms/open-vs-closed-models.md
       - SLMs: docs/slms/README.md
       - Run an SLM Locally: docs/slms/run-an-slm-locally.md
       - Fine-Tune an SLM: docs/slms/fine-tune-an-slm.md
       - SLM vs LLM: docs/slms/slm-vs-llm.md
+      - Quantization Deep Dive: docs/slms/quantization-deep-dive.md
+      - Serving an SLM: docs/slms/serving-an-slm.md
+      - Distillation and Teacher Data: docs/slms/distillation-and-teacher-data.md
+      - SLM on Device: docs/slms/slm-on-device.md
+      - Evaluating an SLM: docs/slms/evaluating-an-slm.md
       - GPUs: docs/gpus/README.md
       - CPU vs GPU vs NPU: docs/gpus/cpu-vs-gpu-vs-npu.md
       - VRAM and Model Size: docs/gpus/vram-and-model-size.md
@@ -96,6 +106,11 @@ nav:
       - How RAG Works: docs/rags/how-rag-works.md
       - Chunking and Embeddings: docs/rags/chunking-and-embeddings.md
       - RAG Mistakes and Fixes: docs/rags/rag-mistakes-and-fixes.md
+      - Vector Databases: docs/rags/vector-databases.md
+      - Hybrid Search and Reranking: docs/rags/hybrid-search-and-reranking.md
+      - RAG Evaluation: docs/rags/rag-evaluation.md
+      - Advanced RAG: docs/rags/advanced-rag.md
+      - RAG in Production: docs/rags/rag-in-production.md
   - Concept Guides:
       - Overview & Learning Paths: docs/README.md
       - 01 Foundations: docs/01-foundations.md

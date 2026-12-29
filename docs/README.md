@@ -16,10 +16,10 @@ explains the concepts those projects apply.
 
 Short, visual, analogy-first pages. Read these first, then dive into the numbered guides.
 
-- [LLMs](llms/README.md) — how big models write, local vs cloud, choosing one
-- [SLMs](slms/README.md) — small models on your laptop: run, fine-tune, compare
+- [LLMs](llms/README.md) — inside a transformer, training journey, KV cache, decoding, open vs closed
+- [SLMs](slms/README.md) — quantization, serving, distillation, on-device, evaluation
 - [GPUs](gpus/README.md) — VRAM as desk size, how chips are made, inside a GPU, racks & switches, Rubin vs AMD, CUDA
-- [RAGs](rags/README.md) — open-book AI: pipeline, chunking, embeddings, mistakes
+- [RAGs](rags/README.md) — vector databases, hybrid search, evaluation, advanced + production RAG
 
 ## The map
 

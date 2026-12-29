@@ -12,6 +12,12 @@ text (easy to review in a pull request); GIFs are generated animations.
 | `gpu-die-components.svg` | Inside a GPU die: SM tiles, L2, HBM stacks | docs/gpus/inside-a-gpu |
 | `rack-anatomy.svg` | AI rack anatomy: trays, switches, power, cooling | docs/gpus/racks-and-switches |
 | `cuda-flow.svg` / `cuda-kernel.gif` | CUDA host-to-kernel flow; thread blocks lighting up | docs/gpus/cuda-how-it-works |
+| `transformer-components.svg` / `attention-flow.gif` | Inside a transformer; attention looking back | docs/llms/inside-a-transformer |
+| `training-journey.svg` / `kv-cache.svg` | LLM training stages; prefill/decode/KV cache | docs/llms |
+| `quantization-bits.svg` / `quantization.gif` | Bits per weight; model shrinking to fit VRAM | docs/slms/quantization-deep-dive |
+| `slm-serving-stack.svg` / `distillation.svg` | Local serving stack; teacher to student | docs/slms |
+| `vector-index.svg` / `hybrid-search.svg` / `hybrid-search.gif` | Vector index; hybrid search + reranking | docs/rags |
+| `rag-production.svg` | Production RAG pipeline | docs/rags/rag-in-production |
 | `gpu-vram-desk.svg` | VRAM as desk size | docs/gpus |
 | `rag-open-book.svg` | RAG as an open-book exam | docs/rags |
 | `rag-pipeline.gif` | Animated RAG pipeline | docs/rags/how-rag-works |

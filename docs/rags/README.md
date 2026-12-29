@@ -34,6 +34,11 @@ RAG is not magic, though. If the search finds the wrong pages, the answer will b
 | [How RAG works](how-rag-works.md) | What are the five steps, in plain language? |
 | [Chunking and embeddings](chunking-and-embeddings.md) | How do documents become searchable? |
 | [RAG mistakes and fixes](rag-mistakes-and-fixes.md) | Why is my RAG answering badly — and how do I fix it? |
+| [Vector databases](vector-databases.md) | HNSW/ANN, metadata filters, sizing math |
+| [Hybrid search and reranking](hybrid-search-and-reranking.md) | BM25 + dense + RRF + cross-encoder judge |
+| [RAG evaluation](rag-evaluation.md) | Recall@k, faithfulness, golden sets, CI gates |
+| [Advanced RAG](advanced-rag.md) | GraphRAG, agentic RAG, when not to use RAG |
+| [RAG in production](rag-in-production.md) | Ingestion, freshness, ACLs, observability |
 
 ## A tiny example
 

@@ -1,6 +1,6 @@
 # Generative AI Field Guide — Glossary
 
-**290 terms as quick-view cards.** An original, community-maintained glossary of AI terms covering foundations, models, hardware, inference, training, retrieval, agents, architecture, evaluation, and the provider ecosystem. Definitions are written in our own words for this project; they are not copied from any other glossary or vendor documentation. Terms evolve quickly — if a definition is unclear, incomplete, or out of date, please improve it.
+**305 terms as quick-view cards.** An original, community-maintained glossary of AI terms covering foundations, models, hardware, inference, training, retrieval, agents, architecture, evaluation, and the provider ecosystem. Definitions are written in our own words for this project; they are not copied from any other glossary or vendor documentation. Terms evolve quickly — if a definition is unclear, incomplete, or out of date, please improve it.
 
 > **How to contribute a term:** See [CONTRIBUTING.md](CONTRIBUTING.md) for the full contribution guide, review process, and licensing. In short: keep definitions original, plain, and vendor-neutral where possible; place the term alphabetically under its letter heading; use the template below; add one concrete example; and cross-reference related terms.
 
@@ -63,6 +63,18 @@
 
 ---
 
+### Active Parameters
+
+`models`
+
+> Parameters actually used per token in a Mixture of Experts model, versus total parameters stored. Compute follows active; memory follows total.
+
+**Example:** A 235B MoE with 22B active runs at 22B speed but needs 235B of memory.
+
+**See also:** [MoE (Mixture of Experts)](#moe-mixture-of-experts), [Parameter](#parameter)
+
+---
+
 ### Adapter
 
 `training`
@@ -96,6 +108,18 @@
 **Example:** SpindleHarness wraps a local SLM with a build verifier, approval gates, and JSONL traces; the model proposes patches, the harness decides.
 
 **See also:** [Software Factory](#software-factory), [Deterministic Verifier](#deterministic-verifier)
+
+---
+
+### Agentic RAG
+
+`rag-context-memory`
+
+> Retrieval as a tool an agent calls iteratively: search, read, decide what is missing, search again, then answer.
+
+**Example:** The agent searches policy docs, notices a missing region, and queries again before answering.
+
+**See also:** [RAG (Retrieval-Augmented Generation)](#rag-retrieval-augmented-generation), [Agent Loop](#agent-loop)
 
 ---
 
@@ -157,6 +181,18 @@
 
 ---
 
+### ANN (Approximate Nearest Neighbor)
+
+`rag-context-memory`
+
+> Fast search that finds almost-the-closest vectors by exploring graph or cluster shortcuts instead of comparing every vector.
+
+**Example:** HNSW returns the top chunks from millions in milliseconds with tiny recall loss.
+
+**See also:** [HNSW (Hierarchical Navigable Small World)](#hnsw-hierarchical-navigable-small-world), [Vector Database](#vector-database)
+
+---
+
 ### Approval Gate
 
 `agents`
@@ -178,6 +214,18 @@
 **Example:** In "the build failed because it timed out", attention lets "it" draw meaning from "build".
 
 **See also:** [Transformer](#transformer), [KV Cache](#kv-cache-key-value-cache)
+
+---
+
+### Attention Head
+
+`foundations`
+
+> One attention pattern inside a layer, with its own Q/K/V projections. Many heads run in parallel, each tracking a different relationship.
+
+**Example:** One head tracks pronoun references while another tracks syntax.
+
+**See also:** [Attention](#attention), [Transformer](#transformer)
 
 ---
 
@@ -334,6 +382,18 @@
 **Example:** A Q4_K_M GGUF sits near 4.8 bpw once scales and metadata are counted.
 
 **See also:** [Quantization](#quantization), [GGUF](#gguf)
+
+---
+
+### BM25 (Best Matching 25)
+
+`rag-context-memory`
+
+> Classic keyword ranking scoring exact term matches weighted by rarity. Strong on names, codes, and IDs where embeddings blur.
+
+**Example:** Searching error code E-4021: BM25 finds the exact page dense search misses.
+
+**See also:** [Hybrid Search](#hybrid-search), [Reranking](#reranking)
 
 ---
 
@@ -565,6 +625,18 @@
 
 ---
 
+### Contextual Retrieval
+
+`rag-context-memory`
+
+> Prepending a short model-written context sentence to each chunk before embedding, so chunks keep document-level meaning.
+
+**Example:** A chunk saying 'revenue grew 4%' gets prefixed with the company and quarter.
+
+**See also:** [Chunking](#chunking), [Embedding](#embedding)
+
+---
+
 ### Context Window
 
 `foundations`
@@ -637,6 +709,18 @@
 
 ---
 
+### Cross-Encoder
+
+`rag-context-memory`
+
+> A reranking model that reads query and document together and scores true relevance. Accurate but too slow for first-pass search.
+
+**Example:** Top 50 candidates are cross-encoded down to the best 5.
+
+**See also:** [Reranking](#reranking), [Embedding Model](#embedding-model)
+
+---
+
 ### Cross-Entropy
 
 `foundations`
@@ -670,6 +754,18 @@
 **Example:** Removing near-duplicate repair examples and balancing categories before SFT.
 
 **See also:** [Deduplication](#deduplication)
+
+---
+
+### Data Flywheel
+
+`training`
+
+> A loop where product usage creates data that improves the model, which improves the product and creates more usage.
+
+**Example:** Accepted code suggestions become training examples for the next model.
+
+**See also:** [Synthetic Data](#synthetic-data), [Fine-Tuning](#fine-tuning)
 
 ---
 
@@ -984,6 +1080,18 @@
 **See also:** [AWQ](#awq-activation-aware-weight-quantization), [GPTQ](#gptq)
 
 ## F
+
+### Faithfulness
+
+`evaluation-safety`
+
+> Whether every claim in a RAG answer is supported by the retrieved chunks, separate from whether the answer is correct.
+
+**Example:** A fluent answer citing chunks that never said it scores low on faithfulness.
+
+**See also:** [Grounding](#grounding), [Hallucination](#hallucination), [RAG (Retrieval-Augmented Generation)](#rag-retrieval-augmented-generation)
+
+---
 
 ### Feature Flag for Prompts
 
@@ -1531,6 +1639,18 @@
 
 ## L
 
+### Late Chunking
+
+`rag-context-memory`
+
+> Embedding the whole document first, then pooling token vectors into chunk vectors, so each chunk carries full-document context.
+
+**Example:** Pronouns in later chunks resolve against earlier sections.
+
+**See also:** [Chunking](#chunking), [Contextual Retrieval](#contextual-retrieval)
+
+---
+
 ### Latency
 
 `inference`
@@ -1852,6 +1972,18 @@
 **Example:** Tool calls go to the local SLM; hard architecture questions escalate to a cloud model.
 
 **See also:** [Gateway](#gateway), [Token Economics](#token-economics)
+
+---
+
+### Model Soup
+
+`training`
+
+> Averaging the weights of several fine-tuned models into one model that often beats each ingredient.
+
+**Example:** Three task-tuned checkpoints averaged into a single stronger model.
+
+**See also:** [Model Merging](#model-merging), [Checkpoint](#checkpoint)
 
 ---
 
@@ -2357,6 +2489,18 @@
 
 **See also:** [GGUF](#gguf), [Bits Per Weight](#bits-per-weight-bpw)
 
+---
+
+### Query, Key, Value (QKV)
+
+`foundations`
+
+> The three vectors each token produces in attention: query asks, key advertises, value carries the information passed along.
+
+**Example:** 'It' queries for a noun; 'cat' has a matching key and passes its value.
+
+**See also:** [Attention](#attention), [KV Cache (Key-Value Cache)](#kv-cache-key-value-cache)
+
 ## R
 
 ### RAG (Retrieval-Augmented Generation)
@@ -2416,6 +2560,18 @@
 **Example:** Thinking mode improved tool-JSON validity but raised median TTFT from ~2s to ~27s in local tests.
 
 **See also:** [CoT](#cot-chain-of-thought--reasoning)
+
+---
+
+### Recall@K
+
+`evaluation-safety`
+
+> Fraction of relevant documents found within the top K retrieved results. The core retrieval quality metric for RAG.
+
+**Example:** Recall@5 of 0.9 means the right chunk is in the top 5 nine times out of ten.
+
+**See also:** [Reranking](#reranking), [Golden Dataset](#golden-dataset)
 
 ---
 
@@ -3067,6 +3223,18 @@
 
 ---
 
+### Thinking Tokens
+
+`inference`
+
+> Hidden reasoning tokens a model generates before its visible answer. They improve hard tasks and cost time and money.
+
+**Example:** A reasoning model spends 2,000 thinking tokens on a math proof.
+
+**See also:** [Reasoning Model](#reasoning-model), [CoT (Chain-of-Thought / Reasoning)](#cot-chain-of-thought-reasoning)
+
+---
+
 ### Throughput
 
 `inference`
@@ -3364,6 +3532,18 @@
 **Example:** A VLM reading an architecture diagram and listing its components.
 
 **See also:** [Multimodal Model](#multimodal-model)
+
+---
+
+### Vocabulary
+
+`foundations`
+
+> The fixed set of tokens a model knows, often 32k-256k pieces, each with its own embedding row.
+
+**Example:** Rare words split into several vocabulary pieces; common words are one token.
+
+**See also:** [Tokenizer](#tokenizer), [Embedding](#embedding), [Token](#token)
 
 ---
 

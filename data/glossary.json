@@ -21,6 +21,17 @@
     ]
   },
   {
+    "term": "Active Parameters",
+    "full_form_or_null": null,
+    "category": "models",
+    "definition": "Parameters actually used per token in a Mixture of Experts model, versus total parameters stored. Compute follows active; memory follows total.",
+    "example": "A 235B MoE with 22B active runs at 22B speed but needs 235B of memory.",
+    "see_also": [
+      "MoE (Mixture of Experts)",
+      "Parameter"
+    ]
+  },
+  {
     "term": "Adapter",
     "full_form_or_null": null,
     "category": "training",
@@ -50,6 +61,17 @@
     "see_also": [
       "Software Factory",
       "Deterministic Verifier"
+    ]
+  },
+  {
+    "term": "Agentic RAG",
+    "full_form_or_null": null,
+    "category": "rag-context-memory",
+    "definition": "Retrieval as a tool an agent calls iteratively: search, read, decide what is missing, search again, then answer.",
+    "example": "The agent searches policy docs, notices a missing region, and queries again before answering.",
+    "see_also": [
+      "RAG (Retrieval-Augmented Generation)",
+      "Agent Loop"
     ]
   },
   {
@@ -105,6 +127,17 @@
     ]
   },
   {
+    "term": "ANN",
+    "full_form_or_null": "Approximate Nearest Neighbor",
+    "category": "rag-context-memory",
+    "definition": "Fast search that finds almost-the-closest vectors by exploring graph or cluster shortcuts instead of comparing every vector.",
+    "example": "HNSW returns the top chunks from millions in milliseconds with tiny recall loss.",
+    "see_also": [
+      "HNSW (Hierarchical Navigable Small World)",
+      "Vector Database"
+    ]
+  },
+  {
     "term": "Approval Gate",
     "full_form_or_null": null,
     "category": "agents",
@@ -124,6 +157,17 @@
     "see_also": [
       "Transformer",
       "KV Cache"
+    ]
+  },
+  {
+    "term": "Attention Head",
+    "full_form_or_null": null,
+    "category": "foundations",
+    "definition": "One attention pattern inside a layer, with its own Q/K/V projections. Many heads run in parallel, each tracking a different relationship.",
+    "example": "One head tracks pronoun references while another tracks syntax.",
+    "see_also": [
+      "Attention",
+      "Transformer"
     ]
   },
   {
@@ -263,6 +307,17 @@
     "see_also": [
       "Quantization",
       "GGUF"
+    ]
+  },
+  {
+    "term": "BM25",
+    "full_form_or_null": "Best Matching 25",
+    "category": "rag-context-memory",
+    "definition": "Classic keyword ranking scoring exact term matches weighted by rarity. Strong on names, codes, and IDs where embeddings blur.",
+    "example": "Searching error code E-4021: BM25 finds the exact page dense search misses.",
+    "see_also": [
+      "Hybrid Search",
+      "Reranking"
     ]
   },
   {
@@ -470,6 +525,17 @@
     ]
   },
   {
+    "term": "Contextual Retrieval",
+    "full_form_or_null": null,
+    "category": "rag-context-memory",
+    "definition": "Prepending a short model-written context sentence to each chunk before embedding, so chunks keep document-level meaning.",
+    "example": "A chunk saying 'revenue grew 4%' gets prefixed with the company and quarter.",
+    "see_also": [
+      "Chunking",
+      "Embedding"
+    ]
+  },
+  {
     "term": "Context Window",
     "full_form_or_null": null,
     "category": "foundations",
@@ -534,6 +600,17 @@
     ]
   },
   {
+    "term": "Cross-Encoder",
+    "full_form_or_null": null,
+    "category": "rag-context-memory",
+    "definition": "A reranking model that reads query and document together and scores true relevance. Accurate but too slow for first-pass search.",
+    "example": "Top 50 candidates are cross-encoded down to the best 5.",
+    "see_also": [
+      "Reranking",
+      "Embedding Model"
+    ]
+  },
+  {
     "term": "Cross-Entropy",
     "full_form_or_null": null,
     "category": "foundations",
@@ -563,6 +640,17 @@
     "example": "Removing near-duplicate repair examples and balancing categories before SFT.",
     "see_also": [
       "Deduplication"
+    ]
+  },
+  {
+    "term": "Data Flywheel",
+    "full_form_or_null": null,
+    "category": "training",
+    "definition": "A loop where product usage creates data that improves the model, which improves the product and creates more usage.",
+    "example": "Accepted code suggestions become training examples for the next model.",
+    "see_also": [
+      "Synthetic Data",
+      "Fine-Tuning"
     ]
   },
   {
@@ -840,6 +928,18 @@
     "see_also": [
       "AWQ",
       "GPTQ"
+    ]
+  },
+  {
+    "term": "Faithfulness",
+    "full_form_or_null": null,
+    "category": "evaluation-safety",
+    "definition": "Whether every claim in a RAG answer is supported by the retrieved chunks, separate from whether the answer is correct.",
+    "example": "A fluent answer citing chunks that never said it scores low on faithfulness.",
+    "see_also": [
+      "Grounding",
+      "Hallucination",
+      "RAG (Retrieval-Augmented Generation)"
     ]
   },
   {
@@ -1329,6 +1429,17 @@
     ]
   },
   {
+    "term": "Late Chunking",
+    "full_form_or_null": null,
+    "category": "rag-context-memory",
+    "definition": "Embedding the whole document first, then pooling token vectors into chunk vectors, so each chunk carries full-document context.",
+    "example": "Pronouns in later chunks resolve against earlier sections.",
+    "see_also": [
+      "Chunking",
+      "Contextual Retrieval"
+    ]
+  },
+  {
     "term": "Latency",
     "full_form_or_null": null,
     "category": "inference",
@@ -1617,6 +1728,17 @@
     "see_also": [
       "Gateway",
       "Token Economics"
+    ]
+  },
+  {
+    "term": "Model Soup",
+    "full_form_or_null": null,
+    "category": "training",
+    "definition": "Averaging the weights of several fine-tuned models into one model that often beats each ingredient.",
+    "example": "Three task-tuned checkpoints averaged into a single stronger model.",
+    "see_also": [
+      "Model Merging",
+      "Checkpoint"
     ]
   },
   {
@@ -2076,6 +2198,17 @@
     ]
   },
   {
+    "term": "Query, Key, Value",
+    "full_form_or_null": "QKV",
+    "category": "foundations",
+    "definition": "The three vectors each token produces in attention: query asks, key advertises, value carries the information passed along.",
+    "example": "'It' queries for a noun; 'cat' has a matching key and passes its value.",
+    "see_also": [
+      "Attention",
+      "KV Cache (Key-Value Cache)"
+    ]
+  },
+  {
     "term": "RAG",
     "full_form_or_null": "Retrieval-Augmented Generation",
     "category": "rag-context-memory",
@@ -2126,6 +2259,17 @@
     "example": "Thinking mode improved tool-JSON validity but raised median TTFT from ~2s to ~27s in local tests.",
     "see_also": [
       "CoT"
+    ]
+  },
+  {
+    "term": "Recall@K",
+    "full_form_or_null": null,
+    "category": "evaluation-safety",
+    "definition": "Fraction of relevant documents found within the top K retrieved results. The core retrieval quality metric for RAG.",
+    "example": "Recall@5 of 0.9 means the right chunk is in the top 5 nine times out of ten.",
+    "see_also": [
+      "Reranking",
+      "Golden Dataset"
     ]
   },
   {
@@ -2720,6 +2864,17 @@
     ]
   },
   {
+    "term": "Thinking Tokens",
+    "full_form_or_null": null,
+    "category": "inference",
+    "definition": "Hidden reasoning tokens a model generates before its visible answer. They improve hard tasks and cost time and money.",
+    "example": "A reasoning model spends 2,000 thinking tokens on a math proof.",
+    "see_also": [
+      "Reasoning Model",
+      "CoT (Chain-of-Thought / Reasoning)"
+    ]
+  },
+  {
     "term": "Throughput",
     "full_form_or_null": null,
     "category": "inference",
@@ -2987,6 +3142,18 @@
     "example": "A VLM reading an architecture diagram and listing its components.",
     "see_also": [
       "Multimodal Model"
+    ]
+  },
+  {
+    "term": "Vocabulary",
+    "full_form_or_null": null,
+    "category": "foundations",
+    "definition": "The fixed set of tokens a model knows, often 32k-256k pieces, each with its own embedding row.",
+    "example": "Rare words split into several vocabulary pieces; common words are one token.",
+    "see_also": [
+      "Tokenizer",
+      "Embedding",
+      "Token"
     ]
   },
   {

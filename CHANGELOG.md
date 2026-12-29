@@ -47,6 +47,13 @@ version for corrections.
   foundry, CoWoS, interposer, chiplet, yield, SM, tensor core, warp,
   kernel, NVLink switch, scale-up/out, UALink, DPU, and more).
 
+- LLMs/SLMs/RAGs folders deepened like GPUs: 15 new pages (transformer
+  internals, training journey, KV cache, decoding, open vs closed;
+  quantization, serving, distillation, on-device, SLM evaluation; vector
+  databases, hybrid search, RAG evaluation, advanced/production RAG),
+  9 new SVG diagrams, 3 animated GIFs.
+- Glossary grown to 305 terms.
+
 ### Fixed
 
 - Glossary alphabetical ordering (three entries) and `.gitignore` no longer

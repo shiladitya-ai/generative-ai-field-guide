@@ -23,6 +23,11 @@ An LLM is a giant generalist. It knows a bit of everything. An **SLM (Small Lang
 | [Run an SLM locally](run-an-slm-locally.md) | How do I try one on my own computer? |
 | [Fine-tune an SLM](fine-tune-an-slm.md) | How do I teach it my exact job? |
 | [SLM vs LLM](slm-vs-llm.md) | Which one does my job need? |
+| [Quantization deep dive](quantization-deep-dive.md) | GGUF Q4_K_M decoded, size tables vs 8 GB VRAM |
+| [Serving an SLM](serving-an-slm.md) | Ollama, llama.cpp, vLLM, local API, offload |
+| [Distillation and teacher data](distillation-and-teacher-data.md) | Verified lessons from a big model, license-safe |
+| [SLM on device](slm-on-device.md) | Phone, laptop, NPU, privacy, hybrid routing |
+| [Evaluating an SLM](evaluating-an-slm.md) | Golden tasks, gates, copyable scorecard |
 
 Deep version: [02 Models](../02-models-llm-slm-local-cloud.md). Terms: [Glossary](../../GLOSSARY.md).
 
