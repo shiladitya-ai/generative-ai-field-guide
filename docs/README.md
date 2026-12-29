@@ -27,6 +27,15 @@ explains the concepts those projects apply.
 | 09 | [Evaluation, Safety, Observability](09-evaluation-safety-observability.md) | How do I prove it works and keep it safe? |
 | 10 | [Providers and Ecosystem](10-providers-and-ecosystem.md) | How do I choose a provider without lock-in or surprises? |
 
+## Reference shelf
+
+- [Comparisons & decisions](comparisons.md) — 12 decision tables (RAG vs fine-tuning, GGUF vs AWQ vs GPTQ, local vs cloud vs hybrid…) with worked choices.
+- [Cheat sheets](cheat-sheets.md) — sizing math, quantization ladder, sampling, context budget, harness/eval/provider checklists.
+- [FAQ](faq.md) — 30 questions from "will a 4B model fit 8 GB?" to teacher-data licensing.
+- [References & reading](references.md) — annotated papers, specs, and how to read a model card.
+- [Labs](../labs/README.md) — four hands-on, measurement-first labs.
+- [Glossary data](../data/README.md) — the glossary as JSON/CSV for your own tools.
+
 ## Learning paths
 
 ### 1. Beginner — "I want to understand AI"
@@ -34,6 +43,7 @@ explains the concepts those projects apply.
 2. [02 Models](02-models-llm-slm-local-cloud.md) — LLM vs SLM, local vs cloud.
 3. [Glossary](../GLOSSARY.md) — keep it open while reading; every doc links terms there.
 4. [Examples](../examples/README.md) — run `ollama_chat.py` against a local model.
+5. [FAQ](faq.md) — the questions every beginner asks, answered with links deeper.
 
 ### 2. Local AI Builder — "I want AI on my own machine"
 1. [03 Hardware](03-hardware.md) — size a model for your GPU (Graphics Processing Unit).
@@ -41,13 +51,14 @@ explains the concepts those projects apply.
 3. [02 Models](02-models-llm-slm-local-cloud.md) — pick an open-weight SLM.
 4. [05 Training and Fine-Tuning](05-training-and-fine-tuning.md) — QLoRA on consumer hardware.
 5. [06 RAG, Context, and Memory](06-rag-context-memory.md) — chat with your documents.
+6. Labs: [01 Local inference benchmark](../labs/01-local-inference-benchmark.md), then [04 QLoRA fine-tune](../labs/04-qlora-fine-tune.md).
 
 ### 3. Agent Architect — "I want agents that do real work"
 1. [07 Agents and Harnesses](07-agents-and-harnesses.md) — loop, tools, Model Context Protocol (MCP).
 2. [06 RAG, Context, and Memory](06-rag-context-memory.md) — context engineering, memory types.
 3. [08 Architecture and Design Patterns](08-architecture-and-design-patterns.md) — verifier-gated autonomy.
 4. [09 Evaluation, Safety, Observability](09-evaluation-safety-observability.md) — eval gates, injection defense.
-5. Examples: `agent_loop.py`, then `toy_rag.py`.
+5. Examples: `agent_loop.py`, then `toy_rag.py`. Lab: [03 Agent loop with verifier](../labs/03-agent-loop-with-verifier.md).
 
 ### 4. Principal / Platform — "I own the AI platform decision"
 1. [08 Architecture and Design Patterns](08-architecture-and-design-patterns.md) — reference architectures, cost budgets.

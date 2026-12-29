@@ -9,12 +9,12 @@ venv/
 .env.*
 !.env.example
 
-# Models and data (large; download, don't commit)
+# Models (large; download, don't commit). NOTE: data/ is committed —
+# it holds the generated glossary exports checked by CI.
 *.gguf
 *.safetensors
 *.bin
 models/
-data/
 
 # Editors / OS
 .vscode/

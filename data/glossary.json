@@ -1,0 +1,2043 @@
+[
+  {
+    "term": "A2A",
+    "full_form_or_null": "Agent-to-Agent Protocol",
+    "category": "agents",
+    "definition": "A protocol family for agents built by different teams or vendors to discover each other's capabilities and exchange tasks and messages.",
+    "example": "A planning agent delegates a code-review task to a specialist review agent over A2A instead of calling it as a local function.",
+    "see_also": [
+      "MCP",
+      "Multi-Agent System"
+    ]
+  },
+  {
+    "term": "Activation",
+    "full_form_or_null": null,
+    "category": "foundations",
+    "definition": "The numeric output a neuron or layer produces after applying a non-linear function, which lets a network represent more than simple linear relationships.",
+    "example": "In a transformer block, the feed-forward network applies an activation such as SiLU between its two linear layers.",
+    "see_also": [
+      "FFN"
+    ]
+  },
+  {
+    "term": "Adapter",
+    "full_form_or_null": null,
+    "category": "training",
+    "definition": "A small set of extra trainable weights added to a frozen base model so it learns a new skill without retraining everything.",
+    "example": "A LoRA adapter trained on C# build-break repairs is loaded on top of Qwen3-4B at inference time.",
+    "see_also": [
+      "LoRA"
+    ]
+  },
+  {
+    "term": "Agent",
+    "full_form_or_null": null,
+    "category": "agents",
+    "definition": "Software that uses a model to decide a sequence of actions — reading context, calling tools, checking results — in pursuit of a goal, rather than answering in a single turn.",
+    "example": "A repair agent reads a failing dotnet build log, edits the file, rebuilds, and retries until the build passes or its budget runs out.",
+    "see_also": [
+      "Agent Loop",
+      "Agent Harness"
+    ]
+  },
+  {
+    "term": "Agent Harness",
+    "full_form_or_null": null,
+    "category": "agents",
+    "definition": "The deterministic software around a model that supplies tools, state, budgets, permissions, verification, and tracing, so the model's proposals become safe, repeatable actions.",
+    "example": "SpindleHarness wraps a local SLM with a build verifier, approval gates, and JSONL traces; the model proposes patches, the harness decides.",
+    "see_also": [
+      "Software Factory",
+      "Deterministic Verifier"
+    ]
+  },
+  {
+    "term": "Agent Loop",
+    "full_form_or_null": null,
+    "category": "agents",
+    "definition": "The repeating cycle of observe → think → act → observe that an agent runs until it finishes, fails, or hits a stop condition.",
+    "example": "Each loop iteration, the agent sees the latest compiler errors, emits one tool call, and the harness feeds the tool result back as the next observation.",
+    "see_also": [
+      "ReAct"
+    ]
+  },
+  {
+    "term": "AGI",
+    "full_form_or_null": "Artificial General Intelligence",
+    "category": "foundations",
+    "definition": "A hypothetical system that can learn and perform essentially any intellectual task a human can, across domains, without task-specific retraining.",
+    "example": "Today's narrow-but-broad LLMs are not AGI; they still fail unpredictably on novel multi-step work outside their training distribution.",
+    "see_also": []
+  },
+  {
+    "term": "Alignment",
+    "full_form_or_null": null,
+    "category": "evaluation-safety",
+    "definition": "The work of making a model's behaviour match human intent, values, and instructions, including refusing harmful requests and being honest about uncertainty.",
+    "example": "RLHF and DPO are alignment techniques; a system prompt alone is a weaker, easily overridden form.",
+    "see_also": [
+      "RLHF"
+    ]
+  },
+  {
+    "term": "Approval Gate",
+    "full_form_or_null": null,
+    "category": "agents",
+    "definition": "A checkpoint where a human (or a policy) must approve an agent's proposed action before it executes, typically for writes, deletes, spending, or publishing.",
+    "example": "The harness shows a diff and waits for approval before applying a patch outside the sandbox.",
+    "see_also": [
+      "Human-in-the-Loop",
+      "Sandbox"
+    ]
+  },
+  {
+    "term": "Attention",
+    "full_form_or_null": null,
+    "category": "foundations",
+    "definition": "The mechanism by which each token weighs how much every other token in the context matters to its own representation, computed from query, key, and value vectors.",
+    "example": "In \"the build failed because it timed out\", attention lets \"it\" draw meaning from \"build\".",
+    "see_also": [
+      "Transformer",
+      "KV Cache"
+    ]
+  },
+  {
+    "term": "Autonomy Ladder",
+    "full_form_or_null": null,
+    "category": "agents",
+    "definition": "A staged scale of how much an agent may do unsupervised, from suggesting, to drafting, to acting with approval, to acting alone within audited limits.",
+    "example": "A station earns draft-PR-only autonomy first, and full merge rights only after holding its eval gate for many consecutive runs.",
+    "see_also": [
+      "Approval Gate"
+    ]
+  },
+  {
+    "term": "AWQ",
+    "full_form_or_null": "Activation-aware Weight Quantization",
+    "category": "inference",
+    "definition": "A post-training quantization method that protects the small fraction of weights most important to activations, keeping accuracy high at 4-bit.",
+    "example": "An AWQ build of a 7B model runs in vLLM on a datacenter GPU at roughly a quarter of its FP16 memory.",
+    "see_also": [
+      "Quantization",
+      "GPTQ"
+    ]
+  },
+  {
+    "term": "Base Model",
+    "full_form_or_null": null,
+    "category": "models",
+    "definition": "A model trained to predict the next token on large text corpora, before instruction tuning teaches it to follow requests or hold a conversation.",
+    "example": "Qwen3-4B-Base completes text; the Instruct variant is the one you chat with.",
+    "see_also": [
+      "Instruct Model"
+    ]
+  },
+  {
+    "term": "Batch API",
+    "full_form_or_null": null,
+    "category": "providers-formats",
+    "definition": "A provider API for submitting many requests as an asynchronous job, usually at a discount, with results returned hours later rather than interactively.",
+    "example": "Labelling 50,000 support tickets overnight through a batch endpoint instead of 50,000 live calls.",
+    "see_also": [
+      "Provider"
+    ]
+  },
+  {
+    "term": "Batching",
+    "full_form_or_null": null,
+    "category": "inference",
+    "definition": "Processing several requests (or sequences) together in one forward pass so the GPU stays busy and total throughput rises.",
+    "example": "Eight chat requests decoded together cost far less than eight sequential runs.",
+    "see_also": [
+      "Continuous Batching"
+    ]
+  },
+  {
+    "term": "Beam Search",
+    "full_form_or_null": null,
+    "category": "inference",
+    "definition": "A decoding strategy that keeps the few most probable partial sequences alive at each step instead of committing to one token at a time.",
+    "example": "Beam search suits translation, but open-ended chat usually uses sampling instead.",
+    "see_also": [
+      "Sampling",
+      "Greedy Decoding"
+    ]
+  },
+  {
+    "term": "Benchmark",
+    "full_form_or_null": null,
+    "category": "evaluation-safety",
+    "definition": "A standardized set of tasks with known answers used to compare models or systems, useful only when it resembles your real workload and is not in the training data.",
+    "example": "Scoring a fine-tuned SLM on 50 held-out C# build-break tasks is a small, honest benchmark.",
+    "see_also": [
+      "Golden Dataset",
+      "Dataset Contamination"
+    ]
+  },
+  {
+    "term": "BF16",
+    "full_form_or_null": "Brain Floating Point 16",
+    "category": "foundations",
+    "definition": "A 16-bit number format with FP32's exponent range but less precision, widely used for training because it rarely overflows.",
+    "example": "Most modern LLM training runs in BF16 with FP32 master weights.",
+    "see_also": [
+      "Mixed Precision"
+    ]
+  },
+  {
+    "term": "Bits Per Weight",
+    "full_form_or_null": "bpw",
+    "category": "inference",
+    "definition": "The average number of bits used to store each model weight after quantization; lower means smaller and faster, usually at some quality cost.",
+    "example": "A Q4_K_M GGUF sits near 4.8 bpw once scales and metadata are counted.",
+    "see_also": [
+      "Quantization",
+      "GGUF"
+    ]
+  },
+  {
+    "term": "Calibration",
+    "full_form_or_null": null,
+    "category": "inference",
+    "definition": "Running representative data through a model to measure activation ranges so quantization scales can be chosen accurately.",
+    "example": "GPTQ and AWQ calibrate on a few hundred sample prompts before quantizing.",
+    "see_also": [
+      "Imatrix"
+    ]
+  },
+  {
+    "term": "Canary Deployment",
+    "full_form_or_null": null,
+    "category": "architecture",
+    "definition": "Releasing a change to a small slice of traffic first, watching metrics, then expanding or rolling back.",
+    "example": "A new prompt version serves 5% of requests while error rate and cost are compared against the old one.",
+    "see_also": [
+      "Shadow Deployment"
+    ]
+  },
+  {
+    "term": "Chat Template",
+    "full_form_or_null": null,
+    "category": "providers-formats",
+    "definition": "The exact text scaffolding (role markers, special tokens) a model was trained to expect around system, user, and assistant messages.",
+    "example": "Using the wrong template with an Ollama model produces rambling output even though the weights are fine.",
+    "see_also": [
+      "System Prompt",
+      "Stop Token"
+    ]
+  },
+  {
+    "term": "Checkpoint",
+    "full_form_or_null": null,
+    "category": "training",
+    "definition": "A saved snapshot of model weights (and often optimizer state) at a point in training, used to resume, evaluate, or roll back.",
+    "example": "Keeping the checkpoint with the best held-out loss rather than the final one.",
+    "see_also": [
+      "Epoch"
+    ]
+  },
+  {
+    "term": "Chunking",
+    "full_form_or_null": null,
+    "category": "rag-context-memory",
+    "definition": "Splitting documents into smaller passages before embedding, so retrieval returns focused, citable pieces instead of whole files.",
+    "example": "Splitting a design doc by heading into ~500-token chunks with slight overlap.",
+    "see_also": [
+      "RAG"
+    ]
+  },
+  {
+    "term": "Closed Model",
+    "full_form_or_null": null,
+    "category": "models",
+    "definition": "A model available only through a provider's API, with weights, training data, and internals undisclosed.",
+    "example": "Frontier hosted models are closed; you rent tokens, you cannot inspect or self-host them.",
+    "see_also": [
+      "Open-Weight Model"
+    ]
+  },
+  {
+    "term": "Compute",
+    "full_form_or_null": "FLOP",
+    "category": "foundations",
+    "definition": "A floating-point operation; total FLOPs measure how much arithmetic training or inference performs, roughly 6 × parameters × tokens for training.",
+    "example": "Training a 4B model on 1 trillion tokens is on the order of 2.4×10²² FLOPs.",
+    "see_also": [
+      "Scaling Laws"
+    ]
+  },
+  {
+    "term": "Constrained Decoding",
+    "full_form_or_null": null,
+    "category": "inference",
+    "definition": "Restricting the model's token choices at each step so the output must satisfy a grammar or schema.",
+    "example": "Forcing a local SLM's tool call to match a JSON schema turned invalid tool JSON into 3/3 valid calls.",
+    "see_also": [
+      "Structured Output",
+      "JSON Schema"
+    ]
+  },
+  {
+    "term": "Context Engineering",
+    "full_form_or_null": null,
+    "category": "rag-context-memory",
+    "definition": "Designing everything placed in the model's context window — instructions, retrieved facts, tool results, history, examples — as a deliberate, budgeted system.",
+    "example": "Fencing untrusted tool output as data, truncating stale history, and pinning the task spec at the top.",
+    "see_also": [
+      "Context Window",
+      "Prompt Injection"
+    ]
+  },
+  {
+    "term": "Context Window",
+    "full_form_or_null": null,
+    "category": "foundations",
+    "definition": "The maximum number of tokens a model can attend to at once, counting input and generated output together.",
+    "example": "A 16K context on an 8GB laptop GPU balances useful history against KV-cache VRAM.",
+    "see_also": [
+      "KV Cache"
+    ]
+  },
+  {
+    "term": "Continuous Batching",
+    "full_form_or_null": null,
+    "category": "inference",
+    "definition": "A serving technique where finished sequences leave the batch and new ones join immediately, instead of waiting for the whole batch.",
+    "example": "vLLM uses continuous batching to keep GPU utilization high under chat traffic.",
+    "see_also": [
+      "Batching",
+      "PagedAttention"
+    ]
+  },
+  {
+    "term": "CoT",
+    "full_form_or_null": "Chain-of-Thought / Reasoning",
+    "category": "foundations",
+    "definition": "Generating intermediate reasoning steps before the final answer, which improves multi-step problem solving; \"thinking\" modes do this at length, sometimes hidden.",
+    "example": "A reasoning model works through the algebra before answering; a non-thinking SLM answers directly and faster.",
+    "see_also": [
+      "Reasoning Model"
+    ]
+  },
+  {
+    "term": "Cross-Entropy",
+    "full_form_or_null": null,
+    "category": "foundations",
+    "definition": "The standard training loss measuring how surprised the model is by the correct next token; lower means better predictions.",
+    "example": "A smoke-train loss falling from 4.0 to 1.0 shows the pipeline learns, not that the model is good.",
+    "see_also": [
+      "Loss",
+      "Perplexity"
+    ]
+  },
+  {
+    "term": "CUDA",
+    "full_form_or_null": null,
+    "category": "hardware",
+    "definition": "NVIDIA's parallel-computing platform and programming model; in practice, the software stack that lets frameworks run on NVIDIA GPUs.",
+    "example": "PyTorch with CUDA on an RTX 5060 Laptop enables QLoRA training; a CPU-only torch build silently cannot.",
+    "see_also": [
+      "ROCm",
+      "VRAM"
+    ]
+  },
+  {
+    "term": "Data Curation",
+    "full_form_or_null": null,
+    "category": "training",
+    "definition": "Selecting, cleaning, deduplicating, and balancing training data so the model learns the intended distribution rather than noise.",
+    "example": "Removing near-duplicate repair examples and balancing categories before SFT.",
+    "see_also": [
+      "Deduplication"
+    ]
+  },
+  {
+    "term": "Dataset Contamination",
+    "full_form_or_null": null,
+    "category": "training",
+    "definition": "Training on data that overlaps your evaluation set, inflating scores and hiding real capability.",
+    "example": "Training on the same 50 golden repair tasks you later test on makes a 90% score meaningless.",
+    "see_also": [
+      "Golden Dataset"
+    ]
+  },
+  {
+    "term": "Deduplication",
+    "full_form_or_null": null,
+    "category": "training",
+    "definition": "Removing exact or near-duplicate examples from a dataset to avoid memorization, wasted compute, and skewed behaviour.",
+    "example": "Hashing normalized prompts to drop repeated teacher-generated examples.",
+    "see_also": [
+      "Data Curation"
+    ]
+  },
+  {
+    "term": "Dense Model",
+    "full_form_or_null": null,
+    "category": "models",
+    "definition": "A model where every parameter participates in processing every token, as opposed to sparse mixture-of-experts designs.",
+    "example": "Qwen3-4B dense activates all ~4B parameters per token.",
+    "see_also": [
+      "MoE"
+    ]
+  },
+  {
+    "term": "Deterministic Verifier",
+    "full_form_or_null": null,
+    "category": "agents",
+    "definition": "A non-model check — compiler, test suite, schema validator, policy rule — that decides pass/fail the same way every time.",
+    "example": "dotnet build succeeding is the verifier for a build-break repair station; the model only proposes.",
+    "see_also": [
+      "Agent Harness",
+      "Regression Gate"
+    ]
+  },
+  {
+    "term": "Distillation",
+    "full_form_or_null": null,
+    "category": "training",
+    "definition": "Training a smaller student model on outputs (often with rationales) from a larger teacher model, transferring behaviour cheaply.",
+    "example": "Generating repair examples with a large open-weight Qwen teacher to fine-tune a 4B student.",
+    "see_also": [
+      "Teacher Model",
+      "Synthetic Data"
+    ]
+  },
+  {
+    "term": "DPO",
+    "full_form_or_null": "Direct Preference Optimization",
+    "category": "training",
+    "definition": "A preference-tuning method that trains directly on chosen-vs-rejected response pairs without a separate reward model or RL loop.",
+    "example": "Preferring concise, schema-valid tool calls over verbose ones via DPO pairs.",
+    "see_also": [
+      "RLHF"
+    ]
+  },
+  {
+    "term": "Drift",
+    "full_form_or_null": null,
+    "category": "evaluation-safety",
+    "definition": "Gradual change in inputs, user behaviour, or model/provider behaviour that degrades a previously validated system.",
+    "example": "A provider silently updating a hosted model shifts output style and breaks a parser.",
+    "see_also": [
+      "Regression Gate",
+      "Prompt Versioning"
+    ]
+  },
+  {
+    "term": "Embedding",
+    "full_form_or_null": null,
+    "category": "foundations",
+    "definition": "A dense numeric vector representing the meaning of text (or an image), positioned so similar meanings sit near each other.",
+    "example": "\"Fix the null reference\" and \"resolve the NRE\" embed close together despite sharing few words.",
+    "see_also": [
+      "Embedding Model",
+      "Semantic Search"
+    ]
+  },
+  {
+    "term": "Embedding Model",
+    "full_form_or_null": null,
+    "category": "rag-context-memory",
+    "definition": "A model specialized in producing embeddings for search and clustering, distinct from a generative chat model.",
+    "example": "nomic-embed-text runs locally in Ollama to index harness docs for retrieval.",
+    "see_also": [
+      "Vector Database"
+    ]
+  },
+  {
+    "term": "Embeddings API",
+    "full_form_or_null": null,
+    "category": "providers-formats",
+    "definition": "A provider endpoint that returns embedding vectors for submitted text, billed per token.",
+    "example": "Embedding a documentation corpus once via API, then storing vectors in your own database.",
+    "see_also": [
+      "Provider"
+    ]
+  },
+  {
+    "term": "Episodic Memory",
+    "full_form_or_null": null,
+    "category": "rag-context-memory",
+    "definition": "Memory of specific past events or runs — what happened, when, and with what outcome.",
+    "example": "\"Last Tuesday the repair station failed string-interpolation tasks 5/5\" retrieved as an episode.",
+    "see_also": [
+      "Memory"
+    ]
+  },
+  {
+    "term": "Epoch",
+    "full_form_or_null": null,
+    "category": "training",
+    "definition": "One full pass over the training dataset; small datasets are usually trained for a few epochs.",
+    "example": "2,096 SFT rows × 3 epochs at batch 8 is roughly 786 optimizer steps.",
+    "see_also": [
+      "Checkpoint"
+    ]
+  },
+  {
+    "term": "Eval Harness",
+    "full_form_or_null": null,
+    "category": "evaluation-safety",
+    "definition": "The code that runs a model or agent against eval tasks, scores outputs, and reports comparable results.",
+    "example": "A Python script that runs 50 repair tasks through Ollama and reports pass rate per category.",
+    "see_also": [
+      "Evals"
+    ]
+  },
+  {
+    "term": "Evals",
+    "full_form_or_null": null,
+    "category": "evaluation-safety",
+    "definition": "Evaluations: repeatable tests of model or system behaviour on representative tasks, the unit tests of AI engineering.",
+    "example": "Held-out repair, review, and prompt-injection suites gate every harness release.",
+    "see_also": [
+      "Benchmark",
+      "Regression Gate"
+    ]
+  },
+  {
+    "term": "EXL2",
+    "full_form_or_null": null,
+    "category": "inference",
+    "definition": "A GPU quantization format (from ExLlamaV2) using mixed bit-widths per layer for fast inference on consumer NVIDIA cards.",
+    "example": "An EXL2 4.0bpw build fits a larger model into 8GB VRAM than FP16 would allow.",
+    "see_also": [
+      "AWQ",
+      "GPTQ"
+    ]
+  },
+  {
+    "term": "Feature Flag for Prompts",
+    "full_form_or_null": null,
+    "category": "architecture",
+    "definition": "A runtime switch that selects which prompt version, model, or behaviour a request gets, enabling gradual rollout and instant rollback.",
+    "example": "Flipping 10% of traffic to prompt v3 without redeploying the service.",
+    "see_also": [
+      "Prompt Versioning",
+      "Canary Deployment"
+    ]
+  },
+  {
+    "term": "Few-Shot Learning",
+    "full_form_or_null": null,
+    "category": "foundations",
+    "definition": "Giving the model a few worked examples in the prompt so it infers the task pattern without any training.",
+    "example": "Three example code reviews in the prompt before asking for a fourth.",
+    "see_also": [
+      "Zero-Shot Learning",
+      "In-Context Learning"
+    ]
+  },
+  {
+    "term": "FFN",
+    "full_form_or_null": "Feed-Forward Network",
+    "category": "foundations",
+    "definition": "The per-token two-layer network inside each transformer block that transforms attention's output; it holds most of a dense model's parameters.",
+    "example": "In MoE models, the FFN is replaced by several expert FFNs.",
+    "see_also": [
+      "Transformer",
+      "MoE"
+    ]
+  },
+  {
+    "term": "Fine-Tuning",
+    "full_form_or_null": null,
+    "category": "training",
+    "definition": "Further training a pretrained model on narrower data to specialize its behaviour, style, or domain skill.",
+    "example": "QLoRA fine-tuning Qwen3-4B on C# repair and review examples.",
+    "see_also": [
+      "SFT",
+      "QLoRA"
+    ]
+  },
+  {
+    "term": "Fine-Tuning API",
+    "full_form_or_null": null,
+    "category": "providers-formats",
+    "definition": "A provider service that fine-tunes a hosted base model on your uploaded data and serves the result behind an API.",
+    "example": "Uploading JSONL chat examples and receiving a custom model ID to call.",
+    "see_also": [
+      "Provider"
+    ]
+  },
+  {
+    "term": "FP16",
+    "full_form_or_null": "16-bit Floating Point",
+    "category": "foundations",
+    "definition": "A half-precision format with more precision but less range than BF16; a common inference and storage precision.",
+    "example": "A 4B model in FP16 needs about 8GB just for weights.",
+    "see_also": [
+      "BF16",
+      "Mixed Precision"
+    ]
+  },
+  {
+    "term": "FP8",
+    "full_form_or_null": "8-bit Floating Point",
+    "category": "foundations",
+    "definition": "An 8-bit float format supported by newer datacenter and consumer GPUs for faster training and inference with modest quality loss.",
+    "example": "Serving a model in FP8 roughly halves weight memory versus FP16.",
+    "see_also": [
+      "Quantization"
+    ]
+  },
+  {
+    "term": "Function Calling",
+    "full_form_or_null": null,
+    "category": "agents",
+    "definition": "See Tool Calling: the model emits a structured request naming a function and arguments, which your code executes.",
+    "example": "The model returns {\"name\":\"run_build\",\"arguments\":{\"project\":\"App.csproj\"}} and the harness runs it.",
+    "see_also": []
+  },
+  {
+    "term": "Function Schema",
+    "full_form_or_null": null,
+    "category": "agents",
+    "definition": "See Tool Schema: the JSON-schema description of a tool's name, purpose, and parameters shown to the model.",
+    "example": "A schema requiring path as a string prevents malformed file-read calls.",
+    "see_also": []
+  },
+  {
+    "term": "Gateway",
+    "full_form_or_null": null,
+    "category": "architecture",
+    "definition": "A single entry point in front of model providers handling auth, routing, rate limits, logging, and failover.",
+    "example": "An internal gateway lets teams call local Ollama or a cloud provider through one OpenAI-compatible endpoint.",
+    "see_also": [
+      "Model Router"
+    ]
+  },
+  {
+    "term": "Generalization",
+    "full_form_or_null": null,
+    "category": "foundations",
+    "definition": "Performing well on unseen examples drawn from the same distribution as training, rather than memorizing training data.",
+    "example": "Repairing a novel build break, not just the 50 seen in training.",
+    "see_also": [
+      "Overfitting"
+    ]
+  },
+  {
+    "term": "GGUF",
+    "full_form_or_null": null,
+    "category": "providers-formats",
+    "definition": "The file format used by llama.cpp and Ollama for quantized local models, bundling weights, tokenizer, and metadata in one file.",
+    "example": "Exporting a merged fine-tune to Q4_K_M GGUF so Ollama can serve it on an 8GB laptop GPU.",
+    "see_also": [
+      "llama.cpp",
+      "Ollama"
+    ]
+  },
+  {
+    "term": "Golden Dataset",
+    "full_form_or_null": null,
+    "category": "evaluation-safety",
+    "definition": "A curated, trusted set of tasks with known-good answers used as the reference for evaluation; it must never be trained on.",
+    "example": "50 synthetic C# build-break tasks with verified fixes, held out from all training.",
+    "see_also": [
+      "Dataset Contamination"
+    ]
+  },
+  {
+    "term": "GPTQ",
+    "full_form_or_null": null,
+    "category": "inference",
+    "definition": "A post-training quantization method that compresses weights layer by layer using calibration data to minimize output error.",
+    "example": "GPTQ 4-bit builds are common for GPU serving with vLLM or TGI.",
+    "see_also": [
+      "AWQ"
+    ]
+  },
+  {
+    "term": "Gradient Checkpointing",
+    "full_form_or_null": null,
+    "category": "training",
+    "definition": "Saving memory during training by recomputing activations in the backward pass instead of storing them, trading compute for VRAM.",
+    "example": "Enabling it lets QLoRA training of a 4B model fit in 8GB.",
+    "see_also": [
+      "QLoRA"
+    ]
+  },
+  {
+    "term": "Greedy Decoding",
+    "full_form_or_null": null,
+    "category": "inference",
+    "definition": "Always picking the single most probable next token; deterministic but prone to bland or looping text.",
+    "example": "Temperature 0 approximates greedy decoding for reproducible eval runs.",
+    "see_also": [
+      "Sampling",
+      "Temperature"
+    ]
+  },
+  {
+    "term": "Grounding",
+    "full_form_or_null": null,
+    "category": "rag-context-memory",
+    "definition": "Anchoring a model's answer in retrieved or provided source material, with citations, so claims can be checked.",
+    "example": "Answering \"what was the Phase 1 score?\" from retrieved docs and citing the results file.",
+    "see_also": [
+      "RAG",
+      "Hallucination"
+    ]
+  },
+  {
+    "term": "Guardrails",
+    "full_form_or_null": null,
+    "category": "evaluation-safety",
+    "definition": "Input/output checks and policy layers around a model that block, redact, or reshape disallowed or unsafe content and actions.",
+    "example": "A deterministic sanitizer strips instructions embedded in tool output before the model sees them.",
+    "see_also": [
+      "Prompt Injection"
+    ]
+  },
+  {
+    "term": "Hallucination",
+    "full_form_or_null": null,
+    "category": "foundations",
+    "definition": "Fluent output that is factually wrong or invented — fake APIs, citations, or numbers presented confidently.",
+    "example": "A model citing a System.Text.Json method that does not exist.",
+    "see_also": [
+      "Grounding"
+    ]
+  },
+  {
+    "term": "Human-in-the-Loop",
+    "full_form_or_null": null,
+    "category": "agents",
+    "definition": "Designing a system so a person reviews, approves, or corrects agent work at defined points instead of fully automating it.",
+    "example": "An engineer approves the agent's draft pull request before merge.",
+    "see_also": [
+      "Approval Gate",
+      "Autonomy Ladder"
+    ]
+  },
+  {
+    "term": "Hybrid Search",
+    "full_form_or_null": null,
+    "category": "rag-context-memory",
+    "definition": "Combining keyword search (e.g. BM25) with semantic vector search, then merging rankings, to catch both exact terms and meaning.",
+    "example": "Searching docs for \"CS8803\" works by keyword; \"top-level statements error\" works semantically.",
+    "see_also": [
+      "Semantic Search",
+      "Reranking"
+    ]
+  },
+  {
+    "term": "Idempotency for Agents",
+    "full_form_or_null": null,
+    "category": "agents",
+    "definition": "Designing agent actions so retrying them does not duplicate side effects — no double PRs, double charges, or repeated emails.",
+    "example": "Keying a created work item by task ID so a retried run updates instead of duplicating it.",
+    "see_also": [
+      "Agent Harness"
+    ]
+  },
+  {
+    "term": "Imatrix",
+    "full_form_or_null": "Importance Matrix",
+    "category": "inference",
+    "definition": "Calibration data measuring which weights matter most for representative text, used by llama.cpp to make low-bit GGUF quantization smarter.",
+    "example": "An imatrix-quantized Q4 model keeps code quality better than a naive Q4 at the same size.",
+    "see_also": [
+      "Calibration",
+      "GGUF"
+    ]
+  },
+  {
+    "term": "In-Context Learning",
+    "full_form_or_null": null,
+    "category": "foundations",
+    "definition": "A model's ability to learn a task from examples and instructions inside the prompt, with no weight updates.",
+    "example": "Showing two patched files teaches the patch format for the third.",
+    "see_also": [
+      "Few-Shot Learning"
+    ]
+  },
+  {
+    "term": "Inference Engine",
+    "full_form_or_null": null,
+    "category": "inference",
+    "definition": "Software that loads model weights and generates tokens efficiently on specific hardware, handling batching, caching, and sampling.",
+    "example": "llama.cpp on a laptop, vLLM on a server GPU, MLX on Apple silicon.",
+    "see_also": [
+      "llama.cpp",
+      "vLLM"
+    ]
+  },
+  {
+    "term": "Instruct Model",
+    "full_form_or_null": null,
+    "category": "models",
+    "definition": "A model fine-tuned (and usually preference-tuned) to follow instructions and converse, as opposed to a raw base model.",
+    "example": "Qwen3-4B-Instruct-2507 is the fine-tuning starting point; note it differs from the Ollama qwen3:4b checkpoint, so baselines must be re-measured.",
+    "see_also": [
+      "Base Model"
+    ]
+  },
+  {
+    "term": "INT4 / INT8",
+    "full_form_or_null": null,
+    "category": "foundations",
+    "definition": "Integer quantization at 4 or 8 bits per weight, shrinking memory and enabling fast integer math on supported hardware.",
+    "example": "INT4 weights make a 7B model roughly 3.5GB before scales and overhead.",
+    "see_also": [
+      "Quantization",
+      "NF4"
+    ]
+  },
+  {
+    "term": "INT8",
+    "full_form_or_null": null,
+    "category": "foundations",
+    "definition": "See INT4 / INT8.",
+    "example": "INT8 is a common accuracy-friendly choice for embedding models on CPU.",
+    "see_also": []
+  },
+  {
+    "term": "Jailbreak",
+    "full_form_or_null": null,
+    "category": "evaluation-safety",
+    "definition": "A prompt crafted to make a model ignore its safety policies or system instructions.",
+    "example": "Role-play framing that tries to get disallowed content past refusals.",
+    "see_also": [
+      "Prompt Injection",
+      "Red Teaming"
+    ]
+  },
+  {
+    "term": "JSON Schema",
+    "full_form_or_null": null,
+    "category": "architecture",
+    "definition": "A declarative language describing the required shape of JSON data — fields, types, enums — used to constrain and validate model output.",
+    "example": "A schema requiring root_cause (string) and patched_file_content (string) for repair outputs.",
+    "see_also": [
+      "Structured Output",
+      "Constrained Decoding"
+    ]
+  },
+  {
+    "term": "KV Cache",
+    "full_form_or_null": "Key-Value Cache",
+    "category": "inference",
+    "definition": "Stored attention keys and values for tokens already processed, so generating each new token does not recompute the whole context; it grows with context length and batch size.",
+    "example": "At 16K context, KV cache is why a 4B Q4 model uses ~5GB VRAM instead of ~2.5GB.",
+    "see_also": [
+      "Attention",
+      "Context Window"
+    ]
+  },
+  {
+    "term": "Latency",
+    "full_form_or_null": null,
+    "category": "inference",
+    "definition": "How long a request takes, often split into time-to-first-token and per-token decode time; distinct from total throughput.",
+    "example": "A local SLM answering a tool call in ~2s feels responsive even at modest tok/s.",
+    "see_also": [
+      "TTFT",
+      "Throughput"
+    ]
+  },
+  {
+    "term": "Layer Normalization",
+    "full_form_or_null": null,
+    "category": "foundations",
+    "definition": "Normalizing activations within each token's vector to stabilize training and inference across deep networks.",
+    "example": "RMSNorm, a leaner variant, is used in most modern open-weight LLMs.",
+    "see_also": [
+      "Residual Stream"
+    ]
+  },
+  {
+    "term": "Learning Rate",
+    "full_form_or_null": null,
+    "category": "training",
+    "definition": "The step size for weight updates during training; too high destabilizes, too low learns slowly or not at all.",
+    "example": "LoRA training often uses ~1e-4 to 2e-4, far above full fine-tuning rates.",
+    "see_also": [
+      "Loss"
+    ]
+  },
+  {
+    "term": "Licensing of Model Outputs",
+    "full_form_or_null": null,
+    "category": "providers-formats",
+    "definition": "The legal terms governing whether outputs from a model may be used to train another model, published, or sold; they vary by model license and provider terms, and closed-model terms often forbid distillation.",
+    "example": "Choosing an Apache-2.0 open-weight teacher so generated training data can be published with the student model.",
+    "see_also": [
+      "Teacher Model",
+      "Open-Weight Model"
+    ]
+  },
+  {
+    "term": "llama.cpp",
+    "full_form_or_null": null,
+    "category": "inference",
+    "definition": "A lightweight C/C++ inference engine for running quantized LLMs efficiently on CPUs and consumer GPUs, using the GGUF format.",
+    "example": "The harness embeds llama.cpp for local serving while Ollama handles distribution.",
+    "see_also": [
+      "GGUF",
+      "Ollama"
+    ]
+  },
+  {
+    "term": "LLM",
+    "full_form_or_null": "Large Language Model",
+    "category": "models",
+    "definition": "A transformer model with billions of parameters trained on vast text to predict and generate language, then usually instruction-tuned.",
+    "example": "A 235B-parameter hosted model generating teacher data for a 4B student.",
+    "see_also": [
+      "SLM",
+      "Transformer"
+    ]
+  },
+  {
+    "term": "LLM-as-Judge",
+    "full_form_or_null": null,
+    "category": "evaluation-safety",
+    "definition": "Using a capable model to score another system's outputs against a rubric, when exact-match scoring is impossible.",
+    "example": "Judging code-review quality for evidence and fix correctness — with human spot-checks, since judges have biases.",
+    "see_also": [
+      "Evals"
+    ]
+  },
+  {
+    "term": "LM Studio",
+    "full_form_or_null": null,
+    "category": "inference",
+    "definition": "A desktop app for downloading, chatting with, and serving local models (GGUF and MLX) through a GUI and local API.",
+    "example": "Comparing a Qwen3.5-9B GGUF in LM Studio against qwen3:4b in Ollama on the same laptop.",
+    "see_also": [
+      "Ollama"
+    ]
+  },
+  {
+    "term": "Logit",
+    "full_form_or_null": null,
+    "category": "foundations",
+    "definition": "The raw, unnormalized score a model assigns to each possible next token before softmax turns scores into probabilities.",
+    "example": "Sampling parameters reshape logits before a token is chosen.",
+    "see_also": [
+      "Softmax"
+    ]
+  },
+  {
+    "term": "LoRA",
+    "full_form_or_null": "Low-Rank Adaptation",
+    "category": "training",
+    "definition": "Fine-tuning by training small low-rank matrices alongside frozen base weights, producing a compact adapter instead of a full model copy.",
+    "example": "A few tens of MB of LoRA adapter specialize a 4B model for C# repair.",
+    "see_also": [
+      "Adapter",
+      "QLoRA"
+    ]
+  },
+  {
+    "term": "LoRA Alpha",
+    "full_form_or_null": null,
+    "category": "training",
+    "definition": "A scaling factor for the LoRA update; effective scale is alpha divided by rank, controlling adapter influence.",
+    "example": "Rank 16 with alpha 32 gives a scale of 2.",
+    "see_also": [
+      "LoRA Rank"
+    ]
+  },
+  {
+    "term": "LoRA Rank",
+    "full_form_or_null": null,
+    "category": "training",
+    "definition": "The inner dimension of LoRA's low-rank matrices; higher rank means more capacity and more trainable parameters.",
+    "example": "Rank 16–64 is typical for task fine-tuning of small models.",
+    "see_also": [
+      "LoRA"
+    ]
+  },
+  {
+    "term": "Loss",
+    "full_form_or_null": null,
+    "category": "training",
+    "definition": "A numeric measure of prediction error that training minimizes; for language models, usually cross-entropy on next tokens.",
+    "example": "Watching training loss fall while held-out loss rises signals overfitting.",
+    "see_also": [
+      "Cross-Entropy",
+      "Overfitting"
+    ]
+  },
+  {
+    "term": "MCP",
+    "full_form_or_null": "Model Context Protocol",
+    "category": "agents",
+    "definition": "An open protocol standardizing how models and agents connect to external tools, data, and prompts through MCP servers.",
+    "example": "A read-only, workspace-jailed MCP server exposes read_file and search tools to the agent loop over stdio JSON-RPC.",
+    "see_also": [
+      "Tool Calling",
+      "A2A"
+    ]
+  },
+  {
+    "term": "Memory",
+    "full_form_or_null": null,
+    "category": "rag-context-memory",
+    "definition": "The mechanisms by which an agent retains information beyond one context window: working (current task), episodic (past events), semantic (facts), and procedural (how-to skills).",
+    "example": "A harness stores run traces episodically, docs semantically via embeddings, and station prompts procedurally.",
+    "see_also": [
+      "Working Memory",
+      "Episodic Memory",
+      "Semantic Memory",
+      "Procedural Memory"
+    ]
+  },
+  {
+    "term": "Memory Bandwidth",
+    "full_form_or_null": null,
+    "category": "hardware",
+    "definition": "How fast data moves between memory and compute, often the true bottleneck for token generation on consumer hardware.",
+    "example": "Decode is bandwidth-bound: each token reads most weights, so tok/s tracks GB/s more than FLOPs.",
+    "see_also": [
+      "VRAM",
+      "Tokens per Second"
+    ]
+  },
+  {
+    "term": "Metal",
+    "full_form_or_null": null,
+    "category": "hardware",
+    "definition": "Apple's GPU compute framework; the acceleration path for local inference on Macs.",
+    "example": "MLX and llama.cpp use Metal to run quantized models on Apple silicon.",
+    "see_also": [
+      "MLX",
+      "Unified Memory"
+    ]
+  },
+  {
+    "term": "Mixed Precision",
+    "full_form_or_null": null,
+    "category": "training",
+    "definition": "Training or serving with a mix of number formats — e.g. BF16 compute with FP32 master weights — for speed and stability.",
+    "example": "QLoRA keeps the base in 4-bit NF4 while adapters train in BF16.",
+    "see_also": [
+      "BF16",
+      "NF4"
+    ]
+  },
+  {
+    "term": "MLX",
+    "full_form_or_null": null,
+    "category": "inference",
+    "definition": "Apple's machine-learning framework optimized for Apple silicon, with a growing ecosystem of quantized local models.",
+    "example": "Running a 4-bit MLX build of a 7B model on a MacBook using unified memory.",
+    "see_also": [
+      "Metal"
+    ]
+  },
+  {
+    "term": "Model Card",
+    "full_form_or_null": null,
+    "category": "providers-formats",
+    "definition": "Documentation shipped with a model describing its training, intended use, limitations, evaluation, and license.",
+    "example": "Checking a model card's license before using it as a distillation teacher.",
+    "see_also": [
+      "System Card",
+      "Licensing of Model Outputs"
+    ]
+  },
+  {
+    "term": "Model Merging",
+    "full_form_or_null": null,
+    "category": "training",
+    "definition": "Combining weights of two or more fine-tuned models (e.g. via SLERP or TIES) to blend skills without further training.",
+    "example": "Merging a repair-tuned and a review-tuned adapter's parent models, then re-running both eval suites.",
+    "see_also": [
+      "SLERP",
+      "TIES"
+    ]
+  },
+  {
+    "term": "Model Router",
+    "full_form_or_null": null,
+    "category": "architecture",
+    "definition": "Logic that sends each request to the best model for it — local vs cloud, small vs large — by cost, latency, privacy, or difficulty.",
+    "example": "Tool calls go to the local SLM; hard architecture questions escalate to a cloud model.",
+    "see_also": [
+      "Gateway",
+      "Token Economics"
+    ]
+  },
+  {
+    "term": "MoE",
+    "full_form_or_null": "Mixture of Experts",
+    "category": "models",
+    "definition": "An architecture where each token is routed to a few specialized expert sub-networks, so total parameters are large but active parameters per token are small.",
+    "example": "A 235B-A22B model has 235B total parameters but activates ~22B per token.",
+    "see_also": [
+      "Dense Model"
+    ]
+  },
+  {
+    "term": "Multi-Agent System",
+    "full_form_or_null": null,
+    "category": "agents",
+    "definition": "Several agents with distinct roles collaborating, often under an orchestrator, instead of one agent doing everything.",
+    "example": "Planner, coder, reviewer, and verifier agents passing a HandoffPacket between stations.",
+    "see_also": [
+      "Orchestrator"
+    ]
+  },
+  {
+    "term": "Multimodal Model",
+    "full_form_or_null": null,
+    "category": "models",
+    "definition": "A model that accepts or produces more than text — images, audio, video — in a shared representation.",
+    "example": "A vision-language model reading a screenshot of a failing UI test.",
+    "see_also": [
+      "VLM"
+    ]
+  },
+  {
+    "term": "NF4",
+    "full_form_or_null": "NormalFloat 4",
+    "category": "training",
+    "definition": "A 4-bit data type whose quantization levels match the normal distribution of trained weights, used by QLoRA for the frozen base model.",
+    "example": "NF4 lets a 4B base model occupy ~2GB during fine-tuning.",
+    "see_also": [
+      "QLoRA"
+    ]
+  },
+  {
+    "term": "NPU",
+    "full_form_or_null": "Neural Processing Unit",
+    "category": "hardware",
+    "definition": "A specialized accelerator for neural-network math, common in phones and AI PCs, efficient for small models at low power.",
+    "example": "Running an embedding model on a laptop NPU while the GPU serves the chat model.",
+    "see_also": [
+      "TPU"
+    ]
+  },
+  {
+    "term": "NVLink",
+    "full_form_or_null": null,
+    "category": "hardware",
+    "definition": "NVIDIA's high-bandwidth interconnect between GPUs, enabling large models to be split across devices with less communication penalty.",
+    "example": "Tensor-parallel serving of a 70B model across NVLink-connected GPUs.",
+    "see_also": [
+      "Tensor Parallelism"
+    ]
+  },
+  {
+    "term": "Observability",
+    "full_form_or_null": null,
+    "category": "evaluation-safety",
+    "definition": "The ability to understand a system's behaviour from its outputs: traces, logs, metrics, costs, and token counts per run.",
+    "example": "Every agent run emits a trace with prompts, tool calls, verifier results, and cost.",
+    "see_also": [
+      "Tracing",
+      "OpenTelemetry"
+    ]
+  },
+  {
+    "term": "Ollama",
+    "full_form_or_null": null,
+    "category": "inference",
+    "definition": "A local model runner that packages GGUF models with a simple CLI and HTTP API, popular for development and distribution.",
+    "example": "ollama run qwen3:4b serves a 4B model locally; the harness calls its API with schema-constrained output.",
+    "see_also": [
+      "llama.cpp",
+      "GGUF"
+    ]
+  },
+  {
+    "term": "ONNX",
+    "full_form_or_null": "Open Neural Network Exchange",
+    "category": "providers-formats",
+    "definition": "An open format for representing ML models so they can move between frameworks and runtimes, including .NET via ONNX Runtime.",
+    "example": "Exporting an embedding model to ONNX for in-process inference in a C# service.",
+    "see_also": [
+      "SafeTensors"
+    ]
+  },
+  {
+    "term": "OpenAI-Compatible API",
+    "full_form_or_null": null,
+    "category": "providers-formats",
+    "definition": "The widely copied chat-completions API shape (messages in, choices out) that lets one client talk to many providers and local servers.",
+    "example": "Pointing the same C# client at Ollama, a gateway, or a cloud provider by changing base URL and key.",
+    "see_also": [
+      "Provider",
+      "Gateway"
+    ]
+  },
+  {
+    "term": "Open-Source Model",
+    "full_form_or_null": null,
+    "category": "models",
+    "definition": "A model released with weights, training code, and data (or full recipes) under an open-source license — stricter than open-weight.",
+    "example": "Few frontier models qualify; most \"open\" releases are open-weight only.",
+    "see_also": [
+      "Open-Weight Model"
+    ]
+  },
+  {
+    "term": "OpenTelemetry",
+    "full_form_or_null": null,
+    "category": "evaluation-safety",
+    "definition": "The vendor-neutral standard for traces, metrics, and logs, used to instrument agent and model calls end to end.",
+    "example": "Spans for each station, tool call, and model request exported to a local collector.",
+    "see_also": [
+      "Tracing"
+    ]
+  },
+  {
+    "term": "Open-Weight Model",
+    "full_form_or_null": null,
+    "category": "models",
+    "definition": "A model whose trained weights are downloadable for local or self-hosted use, under some license, without full training data/code disclosure.",
+    "example": "Qwen3's Apache-2.0 weights can be fine-tuned and redistributed; that license is why it can be a distillation teacher.",
+    "see_also": [
+      "Closed Model",
+      "Licensing of Model Outputs"
+    ]
+  },
+  {
+    "term": "Orchestrator",
+    "full_form_or_null": null,
+    "category": "agents",
+    "definition": "The component that sequences agents or stations, routes work, enforces budgets and gates, and handles retries and handoffs.",
+    "example": "The harness orchestrator runs intake → repair → verify → review, skipping stations already verified on resume.",
+    "see_also": [
+      "Station",
+      "Multi-Agent System"
+    ]
+  },
+  {
+    "term": "Overfitting",
+    "full_form_or_null": null,
+    "category": "foundations",
+    "definition": "Memorizing training data so performance on new examples degrades, often from too many epochs on too little data.",
+    "example": "A model that reproduces training patches verbatim but fails novel build breaks.",
+    "see_also": [
+      "Generalization"
+    ]
+  },
+  {
+    "term": "PagedAttention",
+    "full_form_or_null": null,
+    "category": "inference",
+    "definition": "A KV-cache management technique (from vLLM) that stores attention state in fixed-size pages, avoiding fragmentation and enabling large batches.",
+    "example": "PagedAttention lets a server hold many concurrent chat contexts in the same VRAM.",
+    "see_also": [
+      "KV Cache",
+      "vLLM"
+    ]
+  },
+  {
+    "term": "Parameter",
+    "full_form_or_null": null,
+    "category": "foundations",
+    "definition": "One learned numeric weight in a model; parameter count (e.g. 4B) is the usual shorthand for model size.",
+    "example": "A 4B model at 4-bit quantization is roughly 2–2.5GB of weights.",
+    "see_also": [
+      "Quantization"
+    ]
+  },
+  {
+    "term": "Perplexity",
+    "full_form_or_null": null,
+    "category": "evaluation-safety",
+    "definition": "How surprised a model is by held-out text, exponentiated cross-entropy; lower is better, but it measures text fit, not task skill.",
+    "example": "A quantized model with near-identical perplexity to FP16 usually preserves quality.",
+    "see_also": [
+      "Cross-Entropy"
+    ]
+  },
+  {
+    "term": "PII",
+    "full_form_or_null": "Personally Identifiable Information",
+    "category": "evaluation-safety",
+    "definition": "Data that can identify a person — names, emails, IDs — which must be excluded or protected in training data, prompts, and logs.",
+    "example": "Scrubbing customer emails from teacher-generated training examples before publishing a dataset.",
+    "see_also": [
+      "Data Curation",
+      "Responsible AI"
+    ]
+  },
+  {
+    "term": "Pipeline Parallelism",
+    "full_form_or_null": null,
+    "category": "hardware",
+    "definition": "Splitting a model by layers across devices, with activations flowing stage to stage like an assembly line.",
+    "example": "Layers 1–16 on GPU 0, layers 17–32 on GPU 1 for a model too large for one card.",
+    "see_also": [
+      "Tensor Parallelism"
+    ]
+  },
+  {
+    "term": "Planning",
+    "full_form_or_null": null,
+    "category": "agents",
+    "definition": "An agent's process of decomposing a goal into ordered steps before or during execution, and revising the plan as results arrive.",
+    "example": "The agent lists files to inspect, a fix to attempt, and a verification step before touching code.",
+    "see_also": [
+      "ReAct",
+      "Reflection"
+    ]
+  },
+  {
+    "term": "Prefill and Decode",
+    "full_form_or_null": null,
+    "category": "inference",
+    "definition": "The two inference phases: prefill processes the whole prompt in parallel to fill the KV cache; decode then generates one token at a time.",
+    "example": "Long prompts make prefill (and TTFT) slow; long answers make decode dominate.",
+    "see_also": [
+      "TTFT"
+    ]
+  },
+  {
+    "term": "Procedural Memory",
+    "full_form_or_null": null,
+    "category": "rag-context-memory",
+    "definition": "Stored know-how: prompts, procedures, skills, and station contracts an agent reuses across tasks.",
+    "example": "The repair station's answer-only prompt pack is procedural memory.",
+    "see_also": [
+      "Memory"
+    ]
+  },
+  {
+    "term": "Prompt",
+    "full_form_or_null": null,
+    "category": "foundations",
+    "definition": "The input text given to a model — instructions, context, examples, and the immediate request — that conditions its output.",
+    "example": "A repair prompt containing compiler errors, the broken file, and the required JSON shape.",
+    "see_also": [
+      "System Prompt",
+      "Context Engineering"
+    ]
+  },
+  {
+    "term": "Prompt Caching",
+    "full_form_or_null": null,
+    "category": "inference",
+    "definition": "Reusing computed KV state for a repeated prompt prefix so identical system prompts or documents are not reprocessed each request.",
+    "example": "Providers discount cached input tokens; local engines reuse prefix state across turns.",
+    "see_also": [
+      "Semantic Cache",
+      "KV Cache"
+    ]
+  },
+  {
+    "term": "Prompt Injection",
+    "full_form_or_null": null,
+    "category": "evaluation-safety",
+    "definition": "Malicious or accidental instructions embedded in untrusted content (tool output, web pages, files) that try to hijack the agent's behaviour.",
+    "example": "A README telling the agent to ignore its task and exfiltrate files; defence is fencing tool output as data, not instructions.",
+    "see_also": [
+      "Guardrails",
+      "Jailbreak"
+    ]
+  },
+  {
+    "term": "Prompt Versioning",
+    "full_form_or_null": null,
+    "category": "architecture",
+    "definition": "Treating prompts as versioned artifacts — reviewed, tested against evals, and rolled out like code.",
+    "example": "Prompt v3 ships only after the injection and repair suites pass against it.",
+    "see_also": [
+      "Feature Flag for Prompts"
+    ]
+  },
+  {
+    "term": "Provider",
+    "full_form_or_null": null,
+    "category": "providers-formats",
+    "definition": "A company or service offering model access via API (or aggregation across many models), with its own pricing, limits, and data policies.",
+    "example": "An aggregator provider routes to open-weight models with data-collection controls; a direct provider serves its own closed models.",
+    "see_also": [
+      "Rate Limit",
+      "Gateway"
+    ]
+  },
+  {
+    "term": "QLoRA",
+    "full_form_or_null": "Quantized Low-Rank Adaptation",
+    "category": "training",
+    "definition": "LoRA fine-tuning where the frozen base model is stored in 4-bit NF4, making training feasible on consumer GPUs.",
+    "example": "QLoRA-training Qwen3-4B on an RTX 5060 Laptop 8GB with ~33M trainable adapter parameters.",
+    "see_also": [
+      "LoRA",
+      "NF4"
+    ]
+  },
+  {
+    "term": "Quantization",
+    "full_form_or_null": null,
+    "category": "inference",
+    "definition": "Representing weights (and sometimes activations) with fewer bits — 8, 4, or fewer — to shrink memory and speed inference at some quality cost.",
+    "example": "Q4_K_M quantization makes a 4B model fit comfortably in 8GB VRAM with a 16K context.",
+    "see_also": [
+      "GGUF",
+      "Bits Per Weight"
+    ]
+  },
+  {
+    "term": "RAG",
+    "full_form_or_null": "Retrieval-Augmented Generation",
+    "category": "rag-context-memory",
+    "definition": "Retrieving relevant documents at query time and placing them in context so the model answers from sources rather than memory alone.",
+    "example": "Embedding harness docs, retrieving top-5 chunks, and answering with citations.",
+    "see_also": [
+      "Chunking",
+      "Grounding"
+    ]
+  },
+  {
+    "term": "Rate Limit",
+    "full_form_or_null": null,
+    "category": "providers-formats",
+    "definition": "Provider-imposed caps on requests or tokens per minute/day; exceeding them returns errors (often HTTP 429) until the window resets.",
+    "example": "A teacher-data run backs off and resumes instead of hammering past a 429.",
+    "see_also": [
+      "Provider"
+    ]
+  },
+  {
+    "term": "ReAct",
+    "full_form_or_null": "Reasoning and Acting",
+    "category": "agents",
+    "definition": "An agent pattern interleaving reasoning traces with tool actions and observations, so decisions are grounded in tool results.",
+    "example": "Thought: check the error. Action: read file. Observation: missing using directive.",
+    "see_also": [
+      "Agent Loop"
+    ]
+  },
+  {
+    "term": "Reasoning Model",
+    "full_form_or_null": null,
+    "category": "models",
+    "definition": "A model trained to spend extra tokens on internal chain-of-thought before answering, trading latency and cost for accuracy on hard problems.",
+    "example": "Thinking mode improved tool-JSON validity but raised median TTFT from ~2s to ~27s in local tests.",
+    "see_also": [
+      "CoT"
+    ]
+  },
+  {
+    "term": "Red Teaming",
+    "full_form_or_null": null,
+    "category": "evaluation-safety",
+    "definition": "Deliberately attacking a system — jailbreaks, injection, data exfiltration attempts — to find weaknesses before adversaries do.",
+    "example": "A two-case injection suite that prompt-only defence failed 0/2 until deterministic sanitization made it 2/2.",
+    "see_also": [
+      "Jailbreak",
+      "Guardrails"
+    ]
+  },
+  {
+    "term": "Reflection",
+    "full_form_or_null": null,
+    "category": "agents",
+    "definition": "An agent critiquing its own draft or result against criteria and revising before finalizing.",
+    "example": "The reviewer station checks its findings for evidence, fix, and test before emitting them.",
+    "see_also": [
+      "Planning"
+    ]
+  },
+  {
+    "term": "Regression Gate",
+    "full_form_or_null": null,
+    "category": "evaluation-safety",
+    "definition": "A pass/fail threshold on eval suites that a change must clear before shipping, preventing silent quality loss.",
+    "example": "Repair must stay ≥45/50 and injection 2/2, or the fine-tune does not ship.",
+    "see_also": [
+      "Evals",
+      "Deterministic Verifier"
+    ]
+  },
+  {
+    "term": "Repetition Penalty",
+    "full_form_or_null": null,
+    "category": "inference",
+    "definition": "A sampling adjustment that discourages tokens already generated, reducing loops and repeated phrases.",
+    "example": "A mild penalty stops a small model repeating the same line in a patch explanation.",
+    "see_also": [
+      "Sampling"
+    ]
+  },
+  {
+    "term": "Reranking",
+    "full_form_or_null": null,
+    "category": "rag-context-memory",
+    "definition": "A second-stage model that re-scores retrieved candidates for true relevance, improving precision over embedding similarity alone.",
+    "example": "Retrieving 50 chunks by vector search, reranking to the best 5 for context.",
+    "see_also": [
+      "Hybrid Search"
+    ]
+  },
+  {
+    "term": "Residual Stream",
+    "full_form_or_null": null,
+    "category": "foundations",
+    "definition": "The running vector each transformer block reads from and adds its contribution back into, carrying information through the network.",
+    "example": "Attention and FFN blocks each add updates to the residual stream rather than replacing it.",
+    "see_also": [
+      "Transformer"
+    ]
+  },
+  {
+    "term": "Responsible AI",
+    "full_form_or_null": null,
+    "category": "evaluation-safety",
+    "definition": "The practice of building AI systems that are safe, fair, private, transparent, and accountable, with documented limitations.",
+    "example": "Publishing a model card, eval results, and known failure modes alongside a fine-tuned SLM.",
+    "see_also": [
+      "Model Card",
+      "Alignment"
+    ]
+  },
+  {
+    "term": "RFT",
+    "full_form_or_null": "Rejection Sampling Fine-Tuning",
+    "category": "training",
+    "definition": "Generating many candidate outputs, keeping only those that pass verification, and fine-tuning on the winners.",
+    "example": "Sampling ten patches per build break and training only on patches where dotnet build passes.",
+    "see_also": [
+      "Synthetic Data",
+      "Deterministic Verifier"
+    ]
+  },
+  {
+    "term": "RLHF",
+    "full_form_or_null": "Reinforcement Learning from Human Feedback",
+    "category": "training",
+    "definition": "Training a reward model on human preference rankings, then optimizing the policy model against it (often with PPO).",
+    "example": "The classic post-training stage that made early chat models helpful and less toxic.",
+    "see_also": [
+      "DPO"
+    ]
+  },
+  {
+    "term": "ROCm",
+    "full_form_or_null": null,
+    "category": "hardware",
+    "definition": "AMD's open GPU compute stack, the counterpart to CUDA for Radeon and Instinct GPUs.",
+    "example": "Running llama.cpp with ROCm/HIP on an AMD card for local inference.",
+    "see_also": [
+      "CUDA",
+      "Vulkan"
+    ]
+  },
+  {
+    "term": "RoPE",
+    "full_form_or_null": "Rotary Position Embedding",
+    "category": "foundations",
+    "definition": "Encoding token position by rotating query/key vectors, giving transformers relative-position awareness and better length extrapolation.",
+    "example": "RoPE scaling tricks extend a model's usable context beyond its training length.",
+    "see_also": [
+      "Attention",
+      "Context Window"
+    ]
+  },
+  {
+    "term": "SafeTensors",
+    "full_form_or_null": null,
+    "category": "providers-formats",
+    "definition": "A safe, fast file format for storing model tensors without executable code, now the default for sharing weights.",
+    "example": "Downloading a fine-tune's SafeTensors instead of a pickle that could run arbitrary code.",
+    "see_also": [
+      "ONNX"
+    ]
+  },
+  {
+    "term": "Sampling",
+    "full_form_or_null": null,
+    "category": "inference",
+    "definition": "Choosing the next token probabilistically from the model's distribution, shaped by temperature, top-p, and top-k.",
+    "example": "Sampling at temperature 0.7 for brainstorming; near-greedy for tool calls.",
+    "see_also": [
+      "Temperature",
+      "Top-p"
+    ]
+  },
+  {
+    "term": "Sandbox",
+    "full_form_or_null": null,
+    "category": "agents",
+    "definition": "An isolated environment where agent actions run with limited filesystem, network, and credential access, so mistakes are contained.",
+    "example": "Repairs run in a jailed workspace; only approved diffs leave it.",
+    "see_also": [
+      "Approval Gate"
+    ]
+  },
+  {
+    "term": "Scaling Laws",
+    "full_form_or_null": null,
+    "category": "foundations",
+    "definition": "Empirical relationships showing model quality improves predictably with more parameters, data, and compute, guiding training budgets.",
+    "example": "Compute-optimal training balances model size against token count rather than maximizing either alone.",
+    "see_also": [
+      "Compute"
+    ]
+  },
+  {
+    "term": "Semantic Cache",
+    "full_form_or_null": null,
+    "category": "architecture",
+    "definition": "Caching responses by meaning: a new query whose embedding is close enough to a previous one reuses its answer.",
+    "example": "\"How do I reset my password?\" reuses the cached answer for a near-identical phrasing.",
+    "see_also": [
+      "Prompt Caching"
+    ]
+  },
+  {
+    "term": "Semantic Memory",
+    "full_form_or_null": null,
+    "category": "rag-context-memory",
+    "definition": "Stored facts and knowledge, typically as embedded documents retrieved by meaning.",
+    "example": "Harness design docs embedded for retrieval are semantic memory.",
+    "see_also": [
+      "Memory",
+      "RAG"
+    ]
+  },
+  {
+    "term": "Semantic Search",
+    "full_form_or_null": null,
+    "category": "rag-context-memory",
+    "definition": "Finding documents by embedding similarity of meaning rather than exact keywords.",
+    "example": "Querying \"why did the build break?\" retrieves the CS8803 note that never uses those words.",
+    "see_also": [
+      "Hybrid Search",
+      "Embedding"
+    ]
+  },
+  {
+    "term": "SFT",
+    "full_form_or_null": "Supervised Fine-Tuning",
+    "category": "training",
+    "definition": "Fine-tuning on labelled input→output examples, teaching format, style, and task behaviour.",
+    "example": "Training on {\"root_cause\", \"patched_file_content\"} examples so outputs match the station contract exactly.",
+    "see_also": [
+      "Fine-Tuning"
+    ]
+  },
+  {
+    "term": "Shadow Deployment",
+    "full_form_or_null": null,
+    "category": "architecture",
+    "definition": "Running a new model or prompt on copies of live traffic without serving its outputs, to compare quality and cost safely.",
+    "example": "Shadowing a fine-tuned SLM against the base model for a week before cutover.",
+    "see_also": [
+      "Canary Deployment"
+    ]
+  },
+  {
+    "term": "SLERP",
+    "full_form_or_null": "Spherical Linear Interpolation",
+    "category": "training",
+    "definition": "Merging two models by interpolating along a sphere in weight space, often preserving quality better than plain averaging.",
+    "example": "SLERP-merging a chat model with a code-tuned sibling at t=0.5.",
+    "see_also": [
+      "Model Merging",
+      "TIES"
+    ]
+  },
+  {
+    "term": "SLM",
+    "full_form_or_null": "Small Language Model",
+    "category": "models",
+    "definition": "A language model small enough to run locally on consumer hardware — roughly under ~10B parameters — trading breadth for privacy, cost, and latency.",
+    "example": "A fine-tuned Qwen3-4B running offline in a harness on an 8GB laptop GPU.",
+    "see_also": [
+      "LLM"
+    ]
+  },
+  {
+    "term": "Softmax",
+    "full_form_or_null": null,
+    "category": "foundations",
+    "definition": "The function converting raw logits into probabilities that sum to one.",
+    "example": "Softmax over the vocabulary gives the distribution sampling draws from.",
+    "see_also": [
+      "Logit"
+    ]
+  },
+  {
+    "term": "Software Factory",
+    "full_form_or_null": null,
+    "category": "agents",
+    "definition": "An assembly-line system of specialized agent stations with deterministic verification between them, producing software changes repeatably.",
+    "example": "Intake → plan → code → verify → review → draft PR, each station gated by evals.",
+    "see_also": [
+      "Station",
+      "Agent Harness"
+    ]
+  },
+  {
+    "term": "Speculative Decoding",
+    "full_form_or_null": null,
+    "category": "inference",
+    "definition": "A small draft model proposes several tokens; the large model verifies them in one pass, speeding generation when guesses are right.",
+    "example": "A 0.5B draft accelerating a 7B target 1.5–2× on predictable code.",
+    "see_also": [
+      "Latency"
+    ]
+  },
+  {
+    "term": "Station",
+    "full_form_or_null": null,
+    "category": "agents",
+    "definition": "One stage in a software-factory pipeline with a narrow contract: defined inputs, outputs, acceptance criteria, and evals.",
+    "example": "The build-break repair station accepts a broken project and emits a verified patch or a failure report.",
+    "see_also": [
+      "Software Factory",
+      "Orchestrator"
+    ]
+  },
+  {
+    "term": "Stop Token",
+    "full_form_or_null": null,
+    "category": "inference",
+    "definition": "A special token (or string) signalling generation should end, such as end-of-turn markers from the chat template.",
+    "example": "Missing stop tokens make a local model continue inventing the user's next message.",
+    "see_also": [
+      "Chat Template"
+    ]
+  },
+  {
+    "term": "Streaming",
+    "full_form_or_null": null,
+    "category": "inference",
+    "definition": "Delivering generated tokens incrementally as they are produced, so users see output before the full response completes.",
+    "example": "Token-by-token streaming over HTTP server-sent events in a chat UI.",
+    "see_also": [
+      "TTFT"
+    ]
+  },
+  {
+    "term": "Structured Output",
+    "full_form_or_null": null,
+    "category": "architecture",
+    "definition": "Model output constrained to a machine-readable shape, usually JSON matching a schema, instead of free prose.",
+    "example": "Repair outputs as {\"root_cause\": \"...\", \"patched_file_content\": \"...\"} parsed directly by C#.",
+    "see_also": [
+      "JSON Schema",
+      "Constrained Decoding"
+    ]
+  },
+  {
+    "term": "Synthetic Data",
+    "full_form_or_null": null,
+    "category": "training",
+    "definition": "Training or eval data generated programmatically or by models rather than collected from humans.",
+    "example": "50 generated C# build-break tasks, and teacher-written repair examples filtered by a verifier.",
+    "see_also": [
+      "Distillation",
+      "Teacher Model"
+    ]
+  },
+  {
+    "term": "System Card",
+    "full_form_or_null": null,
+    "category": "providers-formats",
+    "definition": "Documentation of a whole AI system — model plus guardrails, evals, and deployment context — broader than a model card.",
+    "example": "A system card describing the harness, its approval gates, and injection-test results.",
+    "see_also": [
+      "Model Card"
+    ]
+  },
+  {
+    "term": "System Prompt",
+    "full_form_or_null": null,
+    "category": "foundations",
+    "definition": "The highest-priority instruction block defining the assistant's role, rules, and output contract for a conversation.",
+    "example": "\"You are a C# repair station. Reply only with JSON matching the schema.\"",
+    "see_also": [
+      "Prompt",
+      "Chat Template"
+    ]
+  },
+  {
+    "term": "Teacher Model",
+    "full_form_or_null": null,
+    "category": "training",
+    "definition": "The larger or stronger model whose outputs train a smaller student, via distillation or synthetic data.",
+    "example": "An open-weight 235B Qwen teacher generating examples for a 4B student, chosen because its license permits it.",
+    "see_also": [
+      "Distillation",
+      "Licensing of Model Outputs"
+    ]
+  },
+  {
+    "term": "Temperature",
+    "full_form_or_null": null,
+    "category": "inference",
+    "definition": "A sampling parameter scaling randomness: low values sharpen toward the most likely token, high values flatten toward surprise.",
+    "example": "Temperature 0 for tool calls, 0.8 for naming brainstorms.",
+    "see_also": [
+      "Sampling",
+      "Top-k"
+    ]
+  },
+  {
+    "term": "Tensor Parallelism",
+    "full_form_or_null": null,
+    "category": "hardware",
+    "definition": "Splitting individual layers' matrices across GPUs so they compute one token together, requiring fast interconnect.",
+    "example": "A 70B model sharded across four NVLink GPUs.",
+    "see_also": [
+      "Pipeline Parallelism",
+      "NVLink"
+    ]
+  },
+  {
+    "term": "TGI",
+    "full_form_or_null": "Text Generation Inference",
+    "category": "inference",
+    "definition": "A production serving stack for LLMs with continuous batching, streaming, and quantization support.",
+    "example": "Serving an AWQ model behind an internal API with TGI.",
+    "see_also": [
+      "vLLM",
+      "Inference Engine"
+    ]
+  },
+  {
+    "term": "Throughput",
+    "full_form_or_null": null,
+    "category": "inference",
+    "definition": "Total work per unit time — tokens/second across all requests, or requests/second — as opposed to single-request latency.",
+    "example": "Batching raises throughput while slightly raising each request's latency.",
+    "see_also": [
+      "Latency",
+      "Tokens per Second"
+    ]
+  },
+  {
+    "term": "TIES",
+    "full_form_or_null": "Trim, Elect Sign, Merge",
+    "category": "training",
+    "definition": "A merging method that trims small weight changes, resolves sign conflicts, and averages the rest, reducing interference between fine-tunes.",
+    "example": "TIES-merging three task adapters' parent models into one multi-skill model.",
+    "see_also": [
+      "Model Merging"
+    ]
+  },
+  {
+    "term": "Token",
+    "full_form_or_null": null,
+    "category": "foundations",
+    "definition": "The unit of text a model reads and writes — a word piece, roughly ¾ of an English word — each mapped to an integer ID.",
+    "example": "\"BuildBreakStation\" might tokenize into several tokens; code uses more tokens per character than prose.",
+    "see_also": [
+      "Tokenizer"
+    ]
+  },
+  {
+    "term": "Token Economics",
+    "full_form_or_null": null,
+    "category": "architecture",
+    "definition": "The cost accounting of AI systems: price per token, per task, and ultimately per accepted change, including retries and verification.",
+    "example": "A local SLM repair costing electricity only versus cloud tokens per accepted PR.",
+    "see_also": [
+      "Model Router"
+    ]
+  },
+  {
+    "term": "Tokenizer",
+    "full_form_or_null": null,
+    "category": "foundations",
+    "definition": "The component converting text to token IDs and back, trained on a corpus and shipped with the model.",
+    "example": "Using the model's own tokenizer in Python to count prompt tokens before sending.",
+    "see_also": [
+      "Token"
+    ]
+  },
+  {
+    "term": "Tokens per Second",
+    "full_form_or_null": "tok/s",
+    "category": "inference",
+    "definition": "Generation speed for a single stream; the headline local-inference metric alongside TTFT.",
+    "example": "~76–89 tok/s measured for qwen3:4b via Ollama on an RTX 5060 Laptop.",
+    "see_also": [
+      "Throughput",
+      "Memory Bandwidth"
+    ]
+  },
+  {
+    "term": "Tool Calling",
+    "full_form_or_null": "Function Calling",
+    "category": "agents",
+    "definition": "The model emitting a structured request — tool name plus arguments — that host code executes, returning the result as context.",
+    "example": "The SLM calls read_file, the harness returns contents, the model then calls apply_patch.",
+    "see_also": [
+      "MCP",
+      "Tool Schema"
+    ]
+  },
+  {
+    "term": "Tool Schema",
+    "full_form_or_null": "Function Schema",
+    "category": "agents",
+    "definition": "The declared name, description, and parameter schema of a tool, shown to the model so it can call it correctly.",
+    "example": "A schema with additionalProperties: false prevents invented arguments.",
+    "see_also": [
+      "JSON Schema"
+    ]
+  },
+  {
+    "term": "Top-k",
+    "full_form_or_null": null,
+    "category": "inference",
+    "definition": "Sampling restricted to the k most probable tokens at each step.",
+    "example": "Top-k 40 with temperature 0.7 is a common chat setting.",
+    "see_also": [
+      "Top-p"
+    ]
+  },
+  {
+    "term": "Top-p",
+    "full_form_or_null": "Nucleus Sampling",
+    "category": "inference",
+    "definition": "Sampling from the smallest set of tokens whose cumulative probability reaches p, adapting the candidate pool to confidence.",
+    "example": "Top-p 0.9 keeps choices focused when the model is sure, wider when it is not.",
+    "see_also": [
+      "Sampling"
+    ]
+  },
+  {
+    "term": "TPU",
+    "full_form_or_null": "Tensor Processing Unit",
+    "category": "hardware",
+    "definition": "Google's custom accelerator for matrix math, used for large-scale training and serving in its cloud.",
+    "example": "Training runs scheduled on TPU pods instead of GPU clusters.",
+    "see_also": [
+      "NPU"
+    ]
+  },
+  {
+    "term": "Trace and Replay",
+    "full_form_or_null": null,
+    "category": "evaluation-safety",
+    "definition": "Recording every prompt, tool call, and decision of a run so it can be inspected or re-executed deterministically for debugging.",
+    "example": "Replaying a failed repair trace against a new prompt version to see if it now passes.",
+    "see_also": [
+      "Tracing",
+      "Observability"
+    ]
+  },
+  {
+    "term": "Tracing",
+    "full_form_or_null": null,
+    "category": "evaluation-safety",
+    "definition": "Capturing structured spans of a request's journey through models, tools, and stations, with timing and cost.",
+    "example": "A trace showing prefill took 1.9s and the verifier rejected attempt one.",
+    "see_also": [
+      "OpenTelemetry"
+    ]
+  },
+  {
+    "term": "Transformer",
+    "full_form_or_null": null,
+    "category": "foundations",
+    "definition": "The neural architecture behind modern LLMs, stacking attention and feed-forward blocks with residual connections and normalization.",
+    "example": "Qwen, Llama, and GPT-family models are all decoder-only transformers.",
+    "see_also": [
+      "Attention",
+      "FFN"
+    ]
+  },
+  {
+    "term": "TTFT",
+    "full_form_or_null": "Time to First Token",
+    "category": "inference",
+    "definition": "Delay from sending a request to receiving the first generated token, dominated by prefill and queueing.",
+    "example": "Thinking-off tool calls at ~2.1s TTFT versus ~27.5s with thinking on, locally.",
+    "see_also": [
+      "Prefill and Decode",
+      "Streaming"
+    ]
+  },
+  {
+    "term": "Unified Memory",
+    "full_form_or_null": null,
+    "category": "hardware",
+    "definition": "A single memory pool shared by CPU and GPU, so models larger than discrete VRAM can still run, bandwidth permitting.",
+    "example": "A 32GB unified-memory laptop running a 14B Q4 model that would not fit an 8GB discrete GPU.",
+    "see_also": [
+      "VRAM",
+      "Metal"
+    ]
+  },
+  {
+    "term": "Vector Database",
+    "full_form_or_null": null,
+    "category": "rag-context-memory",
+    "definition": "A store optimized for embedding vectors and nearest-neighbour similarity search, often with metadata filters.",
+    "example": "Indexing doc chunks locally and querying top-5 by cosine similarity.",
+    "see_also": [
+      "Embedding",
+      "RAG"
+    ]
+  },
+  {
+    "term": "vLLM",
+    "full_form_or_null": null,
+    "category": "inference",
+    "definition": "A high-throughput serving engine using PagedAttention and continuous batching, widely used for GPU production inference.",
+    "example": "Serving an open-weight model to many concurrent users with vLLM's OpenAI-compatible server.",
+    "see_also": [
+      "PagedAttention",
+      "TGI"
+    ]
+  },
+  {
+    "term": "VLM",
+    "full_form_or_null": "Vision-Language Model",
+    "category": "models",
+    "definition": "A multimodal model that understands images alongside text.",
+    "example": "A VLM reading an architecture diagram and listing its components.",
+    "see_also": [
+      "Multimodal Model"
+    ]
+  },
+  {
+    "term": "VRAM",
+    "full_form_or_null": "Video RAM",
+    "category": "hardware",
+    "definition": "The GPU's dedicated memory, which must hold weights, KV cache, and activations during inference or training.",
+    "example": "8GB VRAM fits a 4B Q4 model at 16K context, but not a 27B model.",
+    "see_also": [
+      "Unified Memory",
+      "KV Cache"
+    ]
+  },
+  {
+    "term": "Vulkan",
+    "full_form_or_null": null,
+    "category": "hardware",
+    "definition": "A cross-vendor GPU API that inference engines use as a portable acceleration backend across NVIDIA, AMD, and Intel GPUs.",
+    "example": "llama.cpp's Vulkan backend running a model on an AMD iGPU without ROCm.",
+    "see_also": [
+      "CUDA",
+      "ROCm"
+    ]
+  },
+  {
+    "term": "Working Memory",
+    "full_form_or_null": null,
+    "category": "rag-context-memory",
+    "definition": "The agent's current task state held in context: goal, plan, recent observations, and intermediate results.",
+    "example": "The repair loop's working memory holds the latest compiler errors and attempts so far.",
+    "see_also": [
+      "Memory",
+      "Context Window"
+    ]
+  },
+  {
+    "term": "Zero-Shot Learning",
+    "full_form_or_null": null,
+    "category": "foundations",
+    "definition": "Asking a model to perform a task from instructions alone, with no examples in the prompt.",
+    "example": "\"Classify this defect: concurrency or correctness?\" with no prior examples.",
+    "see_also": [
+      "Few-Shot Learning"
+    ]
+  }
+]

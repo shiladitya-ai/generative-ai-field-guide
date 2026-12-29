@@ -1,0 +1,103 @@
+# MkDocs configuration for a future documentation site.
+#
+# NOTE: GitHub Pages is NOT enabled for this repository yet, and there is
+# deliberately no Pages deploy workflow. This file exists so the site can
+# be previewed locally and switched on later without restructuring:
+#
+#     pip install mkdocs-material
+#     mkdocs serve        # local preview at http://127.0.0.1:8000
+#
+# When Pages is enabled, add a deploy workflow then — not before the
+# content is ready to be a public site.
+
+site_name: Generative AI Field Guide
+site_description: >-
+  A community glossary and concept guide to LLMs, SLMs, local and cloud
+  models, RAG, agents, harnesses, hardware, and architecture — every term
+  explained with an example.
+repo_name: shiladitya-ai/generative-ai-field-guide
+repo_url: https://github.com/shiladitya-ai/generative-ai-field-guide
+edit_uri: edit/main/
+
+# The guide lives at the repository root (README.md, GLOSSARY.md) and in
+# docs/ + examples/, so the docs root is the repo root; non-site trees
+# are excluded below.
+docs_dir: .
+site_dir: site
+exclude_docs: |
+  .github/
+  scripts/
+  data/
+  templates/
+  site/
+
+theme:
+  name: material
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - search.highlight
+    - search.suggest
+    - content.code.copy
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+
+plugins:
+  - search
+
+markdown_extensions:
+  - admonition
+  - tables
+  - attr_list
+  - toc:
+      permalink: true
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+
+nav:
+  - Home: README.md
+  - Glossary: GLOSSARY.md
+  - Concept Guides:
+      - Overview & Learning Paths: docs/README.md
+      - 01 Foundations: docs/01-foundations.md
+      - 02 Models — LLM, SLM, Local, Cloud: docs/02-models-llm-slm-local-cloud.md
+      - 03 Hardware: docs/03-hardware.md
+      - 04 Inference & Serving: docs/04-inference-and-serving.md
+      - 05 Training & Fine-Tuning: docs/05-training-and-fine-tuning.md
+      - 06 RAG, Context & Memory: docs/06-rag-context-memory.md
+      - 07 Agents & Harnesses: docs/07-agents-and-harnesses.md
+      - 08 Architecture & Design Patterns: docs/08-architecture-and-design-patterns.md
+      - 09 Evaluation, Safety & Observability: docs/09-evaluation-safety-observability.md
+      - 10 Providers & Ecosystem: docs/10-providers-and-ecosystem.md
+  - Reference:
+      - Comparisons & Decisions: docs/comparisons.md
+      - Cheat Sheets: docs/cheat-sheets.md
+      - FAQ: docs/faq.md
+      - References & Reading: docs/references.md
+  - Examples: examples/README.md
+  - Labs:
+      - Overview: labs/README.md
+      - 01 Local Inference Benchmark: labs/01-local-inference-benchmark.md
+      - 02 RAG From Scratch: labs/02-rag-from-scratch.md
+      - 03 Agent Loop With Verifier: labs/03-agent-loop-with-verifier.md
+      - 04 QLoRA Fine-Tune: labs/04-qlora-fine-tune.md
+  - Contributing: CONTRIBUTING.md
+  - Roadmap: ROADMAP.md
+  - Changelog: CHANGELOG.md

@@ -40,6 +40,14 @@ This field guide collects them into one maintained, example-first reference:
 
 Four guided routes through the guides — **Beginner**, **Local AI Builder**, **Agent Architect**, **Principal / Platform** — live in [docs/README.md](docs/README.md).
 
+### 📚 Reference shelf
+
+- [Comparisons & decisions](docs/comparisons.md) — 12 decision tables with worked choices: RAG vs fine-tuning vs long context, local vs cloud vs hybrid, GGUF vs AWQ vs GPTQ, agent vs workflow…
+- [Cheat sheets](docs/cheat-sheets.md) — sizing math, quantization ladder, sampling table, context-budget worksheet, harness/eval/provider checklists
+- [FAQ](docs/faq.md) — 30 questions, beginner to principal
+- [References & reading](docs/references.md) — annotated papers and specs, what to read first
+- [Glossary as data](data/README.md) — all 195 terms as JSON/CSV, regenerated and freshness-checked in CI
+
 ### 🧪 [Examples](examples/README.md)
 
 Runnable, standard-library-only Python — no installs:
@@ -48,6 +56,14 @@ Runnable, standard-library-only Python — no installs:
 - [`openai_compatible_chat.py`](examples/openai_compatible_chat.py) — the same call against any OpenAI-compatible endpoint, cloud or local
 - [`toy_rag.py`](examples/toy_rag.py) — chunk → retrieve → grounded prompt with citations, in ~100 lines
 - [`agent_loop.py`](examples/agent_loop.py) — a toy agent loop with a tool registry, step budget, and trace log
+- [`model_size_calculator.py`](examples/model_size_calculator.py) — will it fit? Weights + KV-cache sizing for any quant/context/hardware
+- [`eval_gate.py`](examples/eval_gate.py) — regression-gate scorecard runner (pass/fail exit code for CI)
+- [`structured_output.py`](examples/structured_output.py) — why small models need schema-constrained tool calls, shown by breaking them
+- [`csharp-ollama-chat/`](examples/csharp-ollama-chat/README.md) — C#/.NET + Ollama with zero NuGet dependencies
+
+### 🔬 [Labs](labs/README.md)
+
+Four hands-on, measurement-first labs: [local inference benchmark](labs/01-local-inference-benchmark.md) · [RAG from scratch](labs/02-rag-from-scratch.md) · [agent loop with verifier](labs/03-agent-loop-with-verifier.md) · [QLoRA fine-tune](labs/04-qlora-fine-tune.md).
 
 ### 🛠 Templates
 

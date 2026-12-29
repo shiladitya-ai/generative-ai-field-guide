@@ -1,0 +1,63 @@
+# Changelog
+
+All notable changes to the Generative AI Field Guide are documented here.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
+for its content releases: a major version for restructuring the guide, a
+minor version for new guides or substantial glossary growth, and a patch
+version for corrections.
+
+## [Unreleased]
+
+### Added
+
+- Machine-readable glossary exports (`data/glossary.json`,
+  `data/glossary.csv`) generated from `GLOSSARY.md`, with a documented
+  schema in `data/README.md`.
+- Repository validation script and CI quality gates: structure, glossary
+  format and categories, relative-link resolution, example compilation,
+  and a freshness check that fails when the committed glossary data is
+  stale.
+- MkDocs (Material) site configuration for a future documentation site;
+  GitHub Pages is not enabled yet.
+- Reference shelf: comparison/decision tables, cheat sheets, a 30-question
+  FAQ, and an annotated references/reading guide.
+- Four hands-on labs (local inference benchmark, RAG from scratch, agent
+  loop with verifier, QLoRA fine-tune) and new examples: model-size
+  calculator, eval-gate runner, structured-output validator, and a
+  C#/.NET Ollama chat example.
+- Mermaid diagrams in all ten concept guides.
+
+### Fixed
+
+- Glossary alphabetical ordering (three entries) and `.gitignore` no longer
+  excludes the committed `data/` glossary exports.
+
+## [0.1.0] - 2026-12-28
+
+### Added
+
+- Initial public release of the Generative AI Field Guide.
+- Glossary of 195 terms (A–Z) across ten categories — foundations,
+  models, hardware, inference and serving, training and fine-tuning,
+  RAG/context/memory, agents and harnesses, architecture and design,
+  evaluation/safety/observability, and providers/formats/ecosystem —
+  each with a plain-language definition, a concrete example, and
+  cross-references. All definitions are original to this project.
+- Ten concept guides: foundations; LLM/SLM and local-vs-cloud models;
+  hardware sizing; inference and serving; training and fine-tuning;
+  RAG, context, and memory; agents and harnesses; architecture and
+  design patterns; evaluation, safety, and observability; and providers
+  and ecosystem — plus four learning paths (Beginner, Local AI Builder,
+  Agent Architect, Principal/Platform).
+- Four runnable, standard-library-only Python examples: local Ollama
+  chat, OpenAI-compatible chat, a toy RAG pipeline with citations, and a
+  toy agent loop with a tool budget and trace log.
+- Community scaffolding: contributing guide with style rules, concept /
+  glossary-term / example / ADR templates, issue and pull-request
+  templates, code of conduct, security policy, roadmap, citation file,
+  and MIT license.
+
+[Unreleased]: https://github.com/shiladitya-ai/generative-ai-field-guide/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/shiladitya-ai/generative-ai-field-guide/releases/tag/v0.1.0

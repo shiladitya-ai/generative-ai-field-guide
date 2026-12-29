@@ -127,9 +127,9 @@ An original, community-maintained glossary of AI terms covering foundations, mod
 
 **Embeddings API** `providers-formats` — A provider endpoint that returns embedding vectors for submitted text, billed per token. *Example:* Embedding a documentation corpus once via API, then storing vectors in your own database. See also [Provider](#provider).
 
-**Epoch** `training` — One full pass over the training dataset; small datasets are usually trained for a few epochs. *Example:* 2,096 SFT rows × 3 epochs at batch 8 is roughly 786 optimizer steps. See also [Checkpoint](#checkpoint).
-
 **Episodic Memory** `rag-context-memory` — Memory of specific past events or runs — what happened, when, and with what outcome. *Example:* "Last Tuesday the repair station failed string-interpolation tasks 5/5" retrieved as an episode. See also [Memory](#memory).
+
+**Epoch** `training` — One full pass over the training dataset; small datasets are usually trained for a few epochs. *Example:* 2,096 SFT rows × 3 epochs at batch 8 is roughly 786 optimizer steps. See also [Checkpoint](#checkpoint).
 
 **Eval Harness** `evaluation-safety` — The code that runs a model or agent against eval tasks, scores outputs, and reports comparable results. *Example:* A Python script that runs 50 repair tasks through Ollama and reports pass rate per category. See also [Evals](#evals).
 
@@ -253,13 +253,13 @@ An original, community-maintained glossary of AI terms covering foundations, mod
 
 **MLX** `inference` — Apple's machine-learning framework optimized for Apple silicon, with a growing ecosystem of quantized local models. *Example:* Running a 4-bit MLX build of a 7B model on a MacBook using unified memory. See also [Metal](#metal).
 
-**MoE (Mixture of Experts)** `models` — An architecture where each token is routed to a few specialized expert sub-networks, so total parameters are large but active parameters per token are small. *Example:* A 235B-A22B model has 235B total parameters but activates ~22B per token. See also [Dense Model](#dense-model).
-
 **Model Card** `providers-formats` — Documentation shipped with a model describing its training, intended use, limitations, evaluation, and license. *Example:* Checking a model card's license before using it as a distillation teacher. See also [System Card](#system-card), [Licensing of Model Outputs](#licensing-of-model-outputs).
 
 **Model Merging** `training` — Combining weights of two or more fine-tuned models (e.g. via SLERP or TIES) to blend skills without further training. *Example:* Merging a repair-tuned and a review-tuned adapter's parent models, then re-running both eval suites. See also [SLERP](#slerp-spherical-linear-interpolation), [TIES](#ties-trim-elect-sign-merge).
 
 **Model Router** `architecture` — Logic that sends each request to the best model for it — local vs cloud, small vs large — by cost, latency, privacy, or difficulty. *Example:* Tool calls go to the local SLM; hard architecture questions escalate to a cloud model. See also [Gateway](#gateway), [Token Economics](#token-economics).
+
+**MoE (Mixture of Experts)** `models` — An architecture where each token is routed to a few specialized expert sub-networks, so total parameters are large but active parameters per token are small. *Example:* A 235B-A22B model has 235B total parameters but activates ~22B per token. See also [Dense Model](#dense-model).
 
 **Multi-Agent System** `agents` — Several agents with distinct roles collaborating, often under an orchestrator, instead of one agent doing everything. *Example:* Planner, coder, reviewer, and verifier agents passing a HandoffPacket between stations. See also [Orchestrator](#orchestrator).
 
@@ -333,9 +333,9 @@ An original, community-maintained glossary of AI terms covering foundations, mod
 
 **Rate Limit** `providers-formats` — Provider-imposed caps on requests or tokens per minute/day; exceeding them returns errors (often HTTP 429) until the window resets. *Example:* A teacher-data run backs off and resumes instead of hammering past a 429. See also [Provider](#provider).
 
-**Reasoning Model** `models` — A model trained to spend extra tokens on internal chain-of-thought before answering, trading latency and cost for accuracy on hard problems. *Example:* Thinking mode improved tool-JSON validity but raised median TTFT from ~2s to ~27s in local tests. See also [CoT](#cot-chain-of-thought--reasoning).
-
 **ReAct (Reasoning and Acting)** `agents` — An agent pattern interleaving reasoning traces with tool actions and observations, so decisions are grounded in tool results. *Example:* Thought: check the error. Action: read file. Observation: missing using directive. See also [Agent Loop](#agent-loop).
+
+**Reasoning Model** `models` — A model trained to spend extra tokens on internal chain-of-thought before answering, trading latency and cost for accuracy on hard problems. *Example:* Thinking mode improved tool-JSON validity but raised median TTFT from ~2s to ~27s in local tests. See also [CoT](#cot-chain-of-thought--reasoning).
 
 **Red Teaming** `evaluation-safety` — Deliberately attacking a system — jailbreaks, injection, data exfiltration attempts — to find weaknesses before adversaries do. *Example:* A two-case injection suite that prompt-only defence failed 0/2 until deterministic sanitization made it 2/2. See also [Jailbreak](#jailbreak), [Guardrails](#guardrails).
 

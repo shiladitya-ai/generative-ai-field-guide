@@ -6,6 +6,17 @@
 exposing it reliably (API (Application Programming Interface), queueing,
 batching, metrics) to callers.
 
+```mermaid
+flowchart LR
+    P["Prompt<br/>(system + user + tools)"] --> PRE["Prefill<br/>(parallel prompt processing)"]
+    PRE --> KV["KV cache<br/>(Key-Value cache)"]
+    KV --> DEC["Decode<br/>(one token at a time)"]
+    DEC --> S["Sampling<br/>(temperature / top-p / top-k)"]
+    S --> OUT["Streamed tokens<br/>(TTFT = Time To First Token)"]
+    S -->|"schema-constrained"| JSON["Structured output<br/>(JSON tool call)"]
+    DEC -->|"next token"| KV
+```
+
 ## Inference engines and runtimes
 
 | Tool | What it is | Best for |

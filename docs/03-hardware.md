@@ -2,6 +2,16 @@
 
 > Terms in **bold** are defined in the [Glossary](../GLOSSARY.md).
 
+```mermaid
+flowchart LR
+    M["Model weights<br/>(parameters × bits per weight)"] --> V{"Fits in VRAM<br/>(Video RAM)?"}
+    KV["KV cache<br/>(Key-Value cache, grows with context)"] --> V
+    V -->|Yes, with headroom| GPU["GPU (Graphics Processing Unit)<br/>bandwidth-bound decode, fast tok/s"]
+    V -->|No| OFF["Offload layers to RAM<br/>(Random Access Memory) — slower"]
+    V -->|No, unified memory| UNI["Apple Silicon unified memory<br/>one shared pool"]
+    GPU --> TOK["Tokens per second ≈<br/>memory bandwidth ÷ bytes read per token"]
+```
+
 ## The processors
 
 | Processor | Full form | Strength | Example |

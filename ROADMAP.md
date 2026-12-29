@@ -9,14 +9,20 @@ when their quality bar is met. Propose changes via issue.
 - [x] Runnable standard-library examples (`examples/`)
 - [x] Contribution templates and community files
 
-## v0.2 — Diagrams + site
-- [ ] Diagram pass: every architecture/flow gets a full-form Mermaid diagram
-- [ ] Static site with search (glossary term lookup, learning paths)
-- [ ] Glossary cross-link automation / link checker in CI
-  (Continuous Integration)
+## v0.2 — Depth, diagrams, trust infrastructure (in progress)
+- [x] Diagram pass: all ten guides carry a full-form Mermaid diagram
+- [x] Reference shelf: comparisons, cheat sheets, FAQ, annotated references
+- [x] Machine-readable glossary (`data/glossary.json` / `.csv`) with
+  regeneration script
+- [x] Validation + CI quality gates (glossary format/order, link checker,
+  stale-data freshness, example compilation)
+- [x] MkDocs site configuration (search, learning-path nav) — Pages not
+  yet enabled
+- [ ] Static site published with glossary term lookup
+- [ ] Deepen each concept guide with more worked examples and failure modes
 
 ## v0.3 — Labs + benchmarks
-- [ ] Hands-on labs: local inference, RAG, agent loop, QLoRA fine-tune
+- [x] Hands-on labs: local inference, RAG, agent loop, QLoRA fine-tune
 - [ ] Reproducible benchmark recipes (hardware, quantization, context stated)
 - [ ] Eval starter kits: golden-set templates and gate scorecards
 

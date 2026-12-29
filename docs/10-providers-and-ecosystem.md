@@ -4,6 +4,19 @@
 > This doc teaches *how to evaluate*; it deliberately avoids prices and
 > rankings that go stale. Always check current provider docs/terms.
 
+```mermaid
+flowchart TD
+    APP["Your application / agent harness"] --> GW["Model gateway / router<br/>(one internal contract)"]
+    GW --> LOCAL["Local runtime<br/>(Ollama / llama.cpp / vLLM)"]
+    GW --> AGG["Inference aggregator<br/>(many open-weight models, one API)"]
+    GW --> CLOUD["Cloud platform<br/>(Azure / AWS / GCP model catalogs)"]
+    GW --> LAB["Frontier lab API<br/>(closed models, direct)"]
+    LOCAL --> EVAL["Same eval gate for every route<br/>(quality, latency, cost, license, data policy)"]
+    AGG --> EVAL
+    CLOUD --> EVAL
+    LAB --> EVAL
+```
+
 ## The landscape, by category
 
 | Category | What they sell | Examples (illustrative) | Watch |

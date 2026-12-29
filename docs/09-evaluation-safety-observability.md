@@ -5,6 +5,18 @@
 If you can't measure it, you can't improve it, ship it, or trust it with
 autonomy. This doc is the discipline layer under every other doc.
 
+```mermaid
+flowchart LR
+    G["Golden dataset<br/>(held-out eval set, never trained on)"] --> RUN["Eval run<br/>(model / prompt / harness version)"]
+    RUN --> SCORE["Scorecard<br/>(pass rate, grounding, latency, cost)"]
+    SCORE --> GATE{"Regression gate<br/>(thresholds met?)"}
+    GATE -->|Pass| SHIP["Ship / raise autonomy"]
+    GATE -->|Fail| FIX["Fix data, prompt, or harness<br/>— not just more epochs"]
+    FIX --> RUN
+    SHIP --> TRACE["Production traces<br/>(OpenTelemetry)"]
+    TRACE -->|"new failures become cases"| G
+```
+
 ## Eval design
 
 - **Golden set**: curated tasks + expected outcomes, versioned like code.
