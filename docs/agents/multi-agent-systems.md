@@ -62,7 +62,7 @@ Production systems usually mix both: messages for control ("your turn, here is t
 
 ## Talking across systems: A2A
 
-Inside one program, agents call each other with function calls. Across companies or products, they need a protocol. [A2A (Agent-to-Agent Protocol)](../../GLOSSARY.md#a2a-agent-to-agent-protocol) standardizes how agents advertise skills, receive tasks, stream progress, and return artifacts — the way [MCP](../../GLOSSARY.md#mcp-model-context-protocol) standardizes how agents call tools. Rule of thumb: MCP connects agents to tools; A2A connects agents to agents.
+Inside one program, agents call each other with function calls. Across companies or products, they need a protocol. [A2A (Agent-to-Agent Protocol)](../../GLOSSARY.md#a2a-agent-to-agent-protocol) standardizes how agents advertise skills, receive tasks, stream progress, and return artifacts — the way [MCP](../../GLOSSARY.md#mcp-model-context-protocol) standardizes how agents call tools. Rule of thumb: MCP connects agents to tools; [A2A](../../GLOSSARY.md#a2a-agent-to-agent-protocol) connects agents to agents.
 
 ## A tiny example
 

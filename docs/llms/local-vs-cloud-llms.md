@@ -13,9 +13,9 @@ Models are the same. **Local** means the model runs on your computer. **Cloud** 
 | Privacy | Text stays on your machine. | Text goes to the provider. |
 | Cost | Your hardware and electricity. | Pay per token, every time. |
 | Quality | Limited by your hardware. | The biggest, smartest models. |
-| Speed | No internet delay. Depends on your GPU. | Fast computers, plus network delay. |
+| Speed | No internet delay. Depends on your [GPU](../../GLOSSARY.md#gpu-graphics-processing-unit). | Fast computers, plus network delay. |
 | Offline | Yes. | No. |
-| Setup | You install and maintain it. | Sign up and call the API. |
+| Setup | You install and maintain it. | Sign up and call the [API](../../GLOSSARY.md#api-application-programming-interface). |
 
 An [open-weight model](../../GLOSSARY.md#open-weight-model) can run locally, because you can download its settings. A [closed model](../../GLOSSARY.md#closed-model) lives only behind a provider's API. You can use it, but never hold it.
 

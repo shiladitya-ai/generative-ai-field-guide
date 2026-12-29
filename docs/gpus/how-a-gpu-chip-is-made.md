@@ -1,6 +1,6 @@
 # How a GPU Chip Is Made — Sand to Supercomputer
 
-A GPU (Graphics Processing Unit) starts as sand. It ends as the brain of an AI data center. In between is one of the most complex factories humans have ever built.
+A [GPU](../../GLOSSARY.md#gpu-graphics-processing-unit) (Graphics Processing Unit) starts as sand. It ends as the brain of an AI data center. In between is one of the most complex factories humans have ever built.
 
 Think of it like baking one giant, perfect cake. Except the cake has billions of tiny switches. And one speck of dust can ruin it.
 
@@ -22,7 +22,7 @@ The finished design becomes a set of **masks**. A mask is like a stencil. Each m
 
 ## Step 3: The fab prints the chip
 
-The wafer goes to a **fab** (fabrication plant, or foundry). For NVIDIA's big AI GPUs, that is usually **TSMC** in Taiwan.
+The wafer goes to a **fab** (fabrication plant, or foundry). For NVIDIA's big AI [GPUs](../../GLOSSARY.md#gpu-graphics-processing-unit), that is usually **TSMC** in Taiwan.
 
 Inside the fab, machines repeat the same dance 1,000+ times:
 
@@ -51,7 +51,7 @@ HBM is made in different factories, by memory makers: **SK hynix**, **Samsung**,
 
 ## Step 6: Advanced packaging — the wedding
 
-Now the GPU dies and HBM stacks are married on one base. This step is called **advanced packaging**. TSMC's version is **CoWoS** (Chip-on-Wafer-on-Substrate).
+Now the GPU dies and HBM stacks are married on one base. This step is called **advanced packaging**. TSMC's version is **[CoWoS](../../GLOSSARY.md#cowos-chip-on-wafer-on-substrate)** (Chip-on-Wafer-on-Substrate).
 
 The dies and HBM stacks sit side by side on a silicon **interposer** — a flat silicon plate full of microscopic wires. Tiny solder balls called **microbumps** connect everything. The interposer sits on a **substrate**, which connects to the outside world.
 
@@ -93,7 +93,7 @@ When any one is short, finished GPUs are short — no matter how many wafers the
 | Made for | Games + local AI | Training and serving giant models |
 | Cooling | A small fan | Liquid cooling in a data center |
 
-Same family tree. Wildly different scale. Your laptop GPU skipped the CoWoS wedding — its memory sits on the board instead. That is cheaper, and plenty for an SLM (Small Language Model). See [VRAM and model size](vram-and-model-size.md).
+Same family tree. Wildly different scale. Your laptop GPU skipped the CoWoS wedding — its memory sits on the board instead. That is cheaper, and plenty for an [SLM](../../GLOSSARY.md#slm-small-language-model) (Small Language Model). See [VRAM and model size](vram-and-model-size.md).
 
 > **3 things to remember**
 > 1. A die is the silicon brain; HBM is its memory; packaging marries them millimeters apart.

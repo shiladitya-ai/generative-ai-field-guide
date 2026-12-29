@@ -1,10 +1,10 @@
 # How CUDA Works: Manager, Workers, and Kernels
 
-**[CUDA](../../GLOSSARY.md#cuda)** is NVIDIA's software platform for running your code on a GPU. It is the reason NVIDIA hardware is so hard to leave: decades of libraries and engineer habits live here.
+**[CUDA](../../GLOSSARY.md#cuda)** is NVIDIA's software platform for running your code on a [GPU](../../GLOSSARY.md#gpu-graphics-processing-unit). It is the reason NVIDIA hardware is so hard to leave: decades of libraries and engineer habits live here.
 
 ## The analogy
 
-- The **CPU is the manager.** One brilliant head chef. It runs your program, makes decisions, and hands out work.
+- The **[CPU](../../GLOSSARY.md#cpu-central-processing-unit) is the manager.** One brilliant head chef. It runs your program, makes decisions, and hands out work.
 - The **GPU is 10,000 workers.** Each worker is simple. But they all work at the same time.
 
 CUDA is the language the manager uses to give orders, and the system that organizes the workers.
@@ -21,7 +21,7 @@ So every CUDA program follows the same dance:
 2. **Launch kernels** — small programs that run on the GPU.
 3. **Copy** results back to the host.
 
-Copies travel over **PCIe** (the slot your GPU plugs into) or, on big systems, **NVLink-C2C** (a much faster CPU-to-GPU link). Copies are slow compared to GPU math. Good CUDA programs copy rarely and compute a lot in between.
+Copies travel over **[PCIe](../../GLOSSARY.md#pcie-peripheral-component-interconnect-express)** (the slot your GPU plugs into) or, on big systems, **NVLink-C2C** (a much faster CPU-to-GPU link). Copies are slow compared to GPU math. Good CUDA programs copy rarely and compute a lot in between.
 
 ![Animation: a kernel launches thousands of threads at once](../../assets/cuda-kernel.gif)
 
@@ -92,7 +92,7 @@ Real AI code stands on libraries:
 
 - **cuBLAS** — matrix multiplication, the core math of neural networks, tuned per GPU generation.
 - **cuDNN** — neural network building blocks (attention, normalization, activations).
-- **NCCL** — multi-GPU communication, so 72 GPUs in a rack can share work.
+- **NCCL** — multi-GPU communication, so 72 [GPUs](../../GLOSSARY.md#gpu-graphics-processing-unit) in a rack can share work.
 - **Frameworks** like PyTorch turn your model code into a sequence of these kernel launches automatically.
 
 Your CUDA C++ compiles to **PTX** (portable virtual instructions), then to **SASS** (real machine code for one GPU). The **driver** and **runtime** handle loading and scheduling. This two-step compile is why old CUDA programs run on new GPUs.
@@ -102,13 +102,13 @@ Your CUDA C++ compiles to **PTX** (portable virtual instructions), then to **SAS
 Generating **one token** from a language model is a parade of kernels:
 
 1. **Embedding lookup** — fetch the vector for the last token.
-2. For each layer: **attention kernels** read the KV cache; **matmul kernels** (cuBLAS) do the heavy math.
+2. For each layer: **attention kernels** read the [KV](../../GLOSSARY.md#kv-cache-key-value-cache) cache; **matmul kernels** (cuBLAS) do the heavy math.
 3. **Sampling kernel** picks the next token.
 
 Two lessons fall out of this:
 
 - **Small batches waste the GPU.** One user, one token at a time, means tiny matrices. 10,000 workers, only a few hundred busy. That is why serving systems batch many users together — see [throughput](../../GLOSSARY.md#throughput) and the [inference deep guide](../04-inference-and-serving.md).
-- **Kernel launch overhead matters for SLMs.** Each launch costs microseconds of manager time. A small model launches many small kernels, so launch overhead can rival the math itself. Tricks like CUDA Graphs (record the parade once, replay it with one order) exist exactly for this.
+- **Kernel launch overhead matters for [SLMs](../../GLOSSARY.md#slm-small-language-model).** Each launch costs microseconds of manager time. A small model launches many small kernels, so launch overhead can rival the math itself. Tricks like CUDA Graphs (record the parade once, replay it with one order) exist exactly for this.
 
 ## The AMD equivalent
 

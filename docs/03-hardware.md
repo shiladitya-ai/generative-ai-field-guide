@@ -1,7 +1,7 @@
 # 03 · Hardware for AI
 
 
-> **In simple words:** The GPU is the kitchen, VRAM is the desk. If the model and its notes fit on the desk, answers are fast. If not, everything slows down.
+> **In simple words:** The [GPU](../GLOSSARY.md#gpu-graphics-processing-unit) is the kitchen, [VRAM](../GLOSSARY.md#vram-video-ram) is the desk. If the model and its notes fit on the desk, answers are fast. If not, everything slows down.
 
 > Terms in **bold** are defined in the [Glossary](../GLOSSARY.md).
 
@@ -19,10 +19,10 @@ flowchart LR
 
 | Processor | Full form | Strength | Example |
 |-----------|-----------|----------|---------|
-| **CPU** | Central Processing Unit | General purpose, huge RAM (Random Access Memory), slow per-token | Running a 4B model at a few tok/s for testing |
-| **GPU** | Graphics Processing Unit | Massive parallelism; the default for LLMs | Laptop/desktop discrete GPU, cloud GPU |
-| **NPU** | Neural Processing Unit | Efficient small-model inference on laptops/phones | On-device embeddings, small SLMs |
-| **TPU** | Tensor Processing Unit | Google's accelerator for training/serving at scale | Cloud training runs |
+| **[CPU](../GLOSSARY.md#cpu-central-processing-unit)** | Central Processing Unit | General purpose, huge RAM (Random Access Memory), slow per-token | Running a 4B model at a few tok/s for testing |
+| **GPU** | Graphics Processing Unit | Massive parallelism; the default for [LLMs](../GLOSSARY.md#llm-large-language-model) | Laptop/desktop discrete GPU, cloud GPU |
+| **[NPU](../GLOSSARY.md#npu-neural-processing-unit)** | Neural Processing Unit | Efficient small-model inference on laptops/phones | On-device embeddings, small [SLMs](../GLOSSARY.md#slm-small-language-model) |
+| **[TPU](../GLOSSARY.md#tpu-tensor-processing-unit)** | Tensor Processing Unit | Google's accelerator for training/serving at scale | Cloud training runs |
 | **Unified memory** | CPU+GPU share one pool (Apple Silicon) | Run models larger than typical VRAM (Video RAM) | 32GB Mac running a 14B–32B quantized model |
 
 ## Why memory — specifically bandwidth — decides token speed
@@ -37,7 +37,7 @@ figure). Double the model size and you roughly halve tok/s — no matter how
 many compute cores (TFLOPS, tera floating-point operations per second) you have.
 **Prefill** (processing the prompt) is compute-bound and parallel;
 **decode** (generating tokens) is bandwidth-bound and serial. That asymmetry
-explains Time To First Token (TTFT) vs tok/s behavior in
+explains Time To First Token ([TTFT](../GLOSSARY.md#ttft-time-to-first-token)) vs tok/s behavior in
 [04 Inference](04-inference-and-serving.md).
 
 ## Sizing math
@@ -48,15 +48,15 @@ KV cache bytes ≈ 2 × layers × kv_heads × head_dim × context_tokens × byte
 total          ≈ weights + KV cache + runtime overhead (~0.5–1.5 GB)
 ```
 
-**KV cache** (Key-Value cache) stores attention state for tokens already
+**[KV](../GLOSSARY.md#kv-cache-key-value-cache) cache** (Key-Value cache) stores attention state for tokens already
 processed so they aren't recomputed. It grows linearly with context length —
 the hidden reason "16K context" can blow a memory budget that "8K" fit.
 
 Worked examples (weights only; add KV cache + overhead):
 
-| Model | FP16 (16-bit) | Q8 (8-bit) | Q4 (4-bit) | Fits where |
+| Model | [FP16](../GLOSSARY.md#fp16-16-bit-floating-point) (16-bit) | Q8 (8-bit) | Q4 (4-bit) | Fits where |
 |-------|--------------|-----------|-----------|------------|
-| 4B SLM | 8 GB | 4 GB | ~2.5 GB | 8GB laptop GPU at Q4/Q8 |
+| 4B [SLM](../GLOSSARY.md#slm-small-language-model) | 8 GB | 4 GB | ~2.5 GB | 8GB laptop GPU at Q4/Q8 |
 | 8B–9B | 16–18 GB | 8–9 GB | ~5 GB | 8GB at Q4 (tight with KV); 12–16GB comfortably |
 | 14B | 28 GB | 14 GB | ~8.5 GB | 16GB GPU at Q4; 32GB unified memory |
 | 32B | 64 GB | 32 GB | ~19 GB | 24GB desktop GPU at Q4; 64GB unified |
@@ -66,13 +66,13 @@ Concrete setups:
 
 - **8GB laptop GPU + 32GB RAM** (e.g. RTX 5060 Laptop class): 4B Q4_K_M at 16K
   context is the sweet spot (~5 GB VRAM measured in practice); 9B Q4 fits but
-  leaves little KV headroom. Fine-tuning via QLoRA (Quantized Low-Rank
+  leaves little KV headroom. Fine-tuning via [QLoRA](../GLOSSARY.md#qlora-quantized-low-rank-adaptation) (Quantized Low-Rank
   Adaptation) is feasible — see [05](05-training-and-fine-tuning.md).
 - **24GB desktop GPU:** 32B Q4 or 14B Q8 with generous context; comfortable
-  LoRA training of 8B–14B models.
+  [LoRA](../GLOSSARY.md#lora-low-rank-adaptation) training of 8B–14B models.
 - **Apple Silicon 32–64GB unified memory:** bandwidth is lower than discrete
-  GPUs but capacity is huge for the price; great for large quantized models
-  at moderate tok/s via MLX or llama.cpp Metal.
+  [GPUs](../GLOSSARY.md#gpu-graphics-processing-unit) but capacity is huge for the price; great for large quantized models
+  at moderate tok/s via [MLX](../GLOSSARY.md#mlx) or llama.cpp Metal.
 - **Cloud GPU:** rent by the hour for training bursts or serving; watch
   egress, idle time, and data-residency, not just the hourly rate.
 
@@ -84,8 +84,8 @@ lower. Partial offload is a compatibility trick, not a performance plan.
 
 | Stack | Vendor | Notes |
 |-------|--------|-------|
-| **CUDA** (Compute Unified Device Architecture) | NVIDIA | The default; widest tool support (PyTorch, Unsloth, vLLM) |
-| **ROCm** | AMD | Improving; check your exact GPU + library versions |
+| **[CUDA](../GLOSSARY.md#cuda)** (Compute Unified Device Architecture) | NVIDIA | The default; widest tool support (PyTorch, Unsloth, [vLLM](../GLOSSARY.md#vllm)) |
+| **[ROCm](../GLOSSARY.md#rocm)** | AMD | Improving; check your exact GPU + library versions |
 | **Metal / MLX** | Apple | MLX is Apple's ML framework for Apple Silicon |
 | **Vulkan / SYCL / oneAPI** | Cross-vendor / Intel | llama.cpp Vulkan backend runs almost anywhere |
 
@@ -103,6 +103,6 @@ lower. Partial offload is a compatibility trick, not a performance plan.
 | Fine-tune SLMs, build agent stations | 8–16GB NVIDIA laptop/desktop GPU |
 | Serious local dev, 32B models | 24GB desktop GPU or 64GB unified memory |
 | Train from scratch / serve many users | Cloud GPUs; local only for prototyping |
-| Privacy-critical document work | Local, whatever size fits; RAG over a bigger cloud model |
+| Privacy-critical document work | Local, whatever size fits; [RAG](../GLOSSARY.md#rag-retrieval-augmented-generation) over a bigger cloud model |
 
 **Next:** [04 Inference and Serving](04-inference-and-serving.md)

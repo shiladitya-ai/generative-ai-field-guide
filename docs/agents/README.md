@@ -7,7 +7,7 @@ An **agent** is an AI model that does not just answer. It works toward a goal, s
 Think of a new intern with a laptop.
 
 - The **model** is the intern's brain. Smart, fast, sometimes confidently wrong.
-- **Tools** are the laptop, the phone, and the office keys. Files, search, code, email, APIs.
+- **Tools** are the laptop, the phone, and the office keys. Files, search, code, email, [APIs](../../GLOSSARY.md#api-application-programming-interface).
 - The **loop** is the work habit: look, decide, act, check the result, repeat.
 - **Memory** is the notebook. Notes from this task, and lessons from old ones.
 - **Guardrails** are the manager's rules. "Ask before spending money. Never delete production data."
@@ -34,7 +34,7 @@ These three words get mixed up. The real difference is **who drives, and for how
 | It does | Replies with text | Suggests; you accept or reject | Plans, acts, checks, retries |
 | Tools | Usually none | Some, inside your app | Many, across systems |
 | Runs for | Seconds | While you watch | Minutes to hours |
-| Example | "What is a KV cache?" | Autocomplete in your editor | "Fix the failing build and open a PR" |
+| Example | "What is a [KV](../../GLOSSARY.md#kv-cache-key-value-cache) cache?" | Autocomplete in your editor | "Fix the failing build and open a PR" |
 
 None of these is "better." A chatbot is right for questions. A copilot is right when you want to stay in the driver's seat. An [agent](../../GLOSSARY.md#agent) earns its keep when the path to the goal is not known in advance — when step 3 depends on what step 2 finds.
 

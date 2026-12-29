@@ -1,6 +1,6 @@
 # RAG Mistakes and Fixes — The Beginner's Seven
 
-Most RAG (Retrieval-Augmented Generation) systems fail in the same few ways. The good news: each failure has a recognizable symptom and a simple fix. Work through this list before blaming the model.
+Most [RAG](../../GLOSSARY.md#rag-retrieval-augmented-generation) (Retrieval-Augmented Generation) systems fail in the same few ways. The good news: each failure has a recognizable symptom and a simple fix. Work through this list before blaming the model.
 
 ## 1. Bad chunks
 

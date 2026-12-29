@@ -1,12 +1,12 @@
 # Choosing a GPU — A Simple Checklist
 
-GPU names change every year, and prices change every month. So this page will not rank models. Instead, it teaches the four specs that actually decide your experience. Compare any two GPUs with these, and you will choose well.
+[GPU](../../GLOSSARY.md#gpu-graphics-processing-unit) names change every year, and prices change every month. So this page will not rank models. Instead, it teaches the four specs that actually decide your experience. Compare any two [GPUs](../../GLOSSARY.md#gpu-graphics-processing-unit) with these, and you will choose well.
 
 ## The road analogy
 
 Generating text is like delivering packages from a warehouse, one truckload per word-piece.
 
-- **VRAM size** is the warehouse size — which models fit at all.
+- **[VRAM](../../GLOSSARY.md#vram-video-ram) size** is the warehouse size — which models fit at all.
 - **Memory bandwidth** is the road width — how fast data flows out. Wider road, faster answers. For chat, this matters more than raw computing power.
 - **Compute** is how fast the workers pack boxes. It matters most for reading long prompts and for training.
 - **Power and cooling** decide whether the road stays wide, or traffic slows when things heat up (**thermal throttling**).
@@ -23,7 +23,7 @@ flowchart LR
 | Your goal | What matters most | Simple guidance |
 |---|---|---|
 | Learn and experiment | Any GPU you already own | Start with small 1B–4B models at 4-bit. Spend nothing yet. |
-| Build a local SLM (Small Language Model) | 8–16 GB VRAM, good bandwidth | Fits 4B–14B models; enough to fine-tune small models with QLoRA. |
+| Build a local [SLM](../../GLOSSARY.md#slm-small-language-model) (Small Language Model) | 8–16 GB VRAM, good bandwidth | Fits 4B–14B models; enough to fine-tune small models with [QLoRA](../../GLOSSARY.md#qlora-quantized-low-rank-adaptation). |
 | Serve a team | 24 GB+ VRAM, high bandwidth | Bigger models, several users at once. Consider renting cloud GPUs first. |
 | Train models | Lots of VRAM + compute + fast links between GPUs | Usually cloud territory unless training is your daily job. |
 
@@ -35,7 +35,7 @@ flowchart LR
 | Memory bandwidth (GB/s) | | | Answer speed for chat |
 | Compute (TFLOPS) | | | Prompt reading, training |
 | Power draw (watts) | | | Heat, noise, electricity |
-| Software support | | | CUDA, ROCm, or Metal — check your tools run |
+| Software support | | | [CUDA](../../GLOSSARY.md#cuda), [ROCm](../../GLOSSARY.md#rocm), or Metal — check your tools run |
 
 **Software support** deserves a check before buying: NVIDIA GPUs use **CUDA**, AMD uses **ROCm**, Apple uses **Metal**. Most AI tools support CUDA first. Whatever you pick, confirm your favorite tool (Ollama, llama.cpp, PyTorch) runs well on it.
 

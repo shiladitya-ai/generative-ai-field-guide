@@ -17,9 +17,9 @@
   **parameters** or **weights**).
 - **Generative AI (GenAI)** — DL models that *generate* new content: text,
   code, images, audio.
-- **Large Language Model (LLM)** — a GenAI model trained on vast text to
+- **Large Language Model ([LLM](../GLOSSARY.md#llm-large-language-model))** — a GenAI model trained on vast text to
   predict the next **token** (see below). Chatbots, coding assistants, and
-  agents are mostly LLMs wrapped in software.
+  agents are mostly [LLMs](../GLOSSARY.md#llm-large-language-model) wrapped in software.
 
 ```mermaid
 flowchart TD
@@ -54,7 +54,7 @@ that places text in a "meaning space": similar meanings land near each other.
 
 Example: the embeddings of `"fix the null check"` and `"add a guard for null"`
 are close; both are far from `"quarterly revenue forecast"`. This powers
-semantic search and Retrieval-Augmented Generation (RAG) —
+semantic search and Retrieval-Augmented Generation ([RAG](../GLOSSARY.md#rag-retrieval-augmented-generation)) —
 see [06 RAG, Context, and Memory](06-rag-context-memory.md).
 
 ## Transformers and attention
@@ -75,7 +75,7 @@ Key transformer vocabulary:
 | Parameter / weight | One learned number in the network | A 4B model has ~4 billion |
 | Layer | One stacked block of attention + feed-forward math | 32–80 layers is typical |
 | Hidden size | Width of the vector representing each token | 2,560 numbers per token |
-| Positional encoding | How the model knows token order | RoPE (Rotary Position Embedding) |
+| Positional encoding | How the model knows token order | [RoPE](../GLOSSARY.md#rope-rotary-position-embedding) (Rotary Position Embedding) |
 | Logits | Raw scores for every possible next token | Converted to probabilities |
 | Softmax | Turns logits into probabilities summing to 1 | `the: 0.4, a: 0.2, …` |
 
@@ -123,7 +123,7 @@ You ask a local 4B model: *"Explain a race condition in one sentence."*
    **autoregressive generation**. ~25 tokens later it emits an end token:
    *"A race condition is a bug where correctness depends on the timing of
    concurrent operations."*
-5. At ~80 tokens/second on a laptop GPU, that reply takes well under a second
+5. At ~80 tokens/second on a laptop [GPU](../GLOSSARY.md#gpu-graphics-processing-unit), that reply takes well under a second
    after the first token.
 
 Everything else in this field guide — hardware, serving, RAG, agents — is about

@@ -22,7 +22,7 @@ when their quality bar is met. Propose changes via issue.
 - [ ] Deepen each concept guide with more worked examples and failure modes
 
 ## v0.3 — Labs + benchmarks
-- [x] Hands-on labs: local inference, RAG, agent loop, QLoRA fine-tune
+- [x] Hands-on labs: local inference, [RAG](GLOSSARY.md#rag-retrieval-augmented-generation), agent loop, [QLoRA](GLOSSARY.md#qlora-quantized-low-rank-adaptation) fine-tune
 - [ ] Reproducible benchmark recipes (hardware, quantization, context stated)
 - [ ] Eval starter kits: golden-set templates and gate scorecards
 

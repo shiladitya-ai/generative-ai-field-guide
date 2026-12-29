@@ -9,10 +9,10 @@
 
 | Class | Typical size | Runs where | Good at | Example use |
 |-------|-------------|------------|---------|-------------|
-| **Small Language Model (SLM)** | 0.5B–14B params | Laptop/phone GPU (Graphics Processing Unit), CPU (Central Processing Unit) | Narrow, well-specified tasks; private, offline, free per token | Build-break repair station, classification, extraction |
-| **Large Language Model (LLM)** | 30B–1T+ params | Server GPUs / cloud Application Programming Interfaces (APIs) | Broad reasoning, long context, open-ended tasks | Architecture review, hard debugging |
-| **Vision-Language Model (VLM)** | Any | Local or cloud | Text + images/screenshots/diagrams | UI (User Interface) review, document understanding |
-| **Embedding model** | 0.1B–1B | Anywhere, cheap | Turning text into vectors for search | RAG retrieval ([06](06-rag-context-memory.md)) |
+| **Small Language Model ([SLM](../GLOSSARY.md#slm-small-language-model))** | 0.5B–14B params | Laptop/phone [GPU](../GLOSSARY.md#gpu-graphics-processing-unit) (Graphics Processing Unit), [CPU](../GLOSSARY.md#cpu-central-processing-unit) (Central Processing Unit) | Narrow, well-specified tasks; private, offline, free per token | Build-break repair station, classification, extraction |
+| **Large Language Model ([LLM](../GLOSSARY.md#llm-large-language-model))** | 30B–1T+ params | Server [GPUs](../GLOSSARY.md#gpu-graphics-processing-unit) / cloud Application Programming Interfaces ([APIs](../GLOSSARY.md#api-application-programming-interface)) | Broad reasoning, long context, open-ended tasks | Architecture review, hard debugging |
+| **Vision-Language Model ([VLM](../GLOSSARY.md#vlm-vision-language-model))** | Any | Local or cloud | Text + images/screenshots/diagrams | UI (User Interface) review, document understanding |
+| **Embedding model** | 0.1B–1B | Anywhere, cheap | Turning text into vectors for search | [RAG](../GLOSSARY.md#rag-retrieval-augmented-generation) retrieval ([06](06-rag-context-memory.md)) |
 | **Reranker** | 0.1B–1B | Anywhere | Re-scoring retrieved candidates | Improving RAG precision |
 
 "B" = billions of **parameters**. Bigger is generally more capable and more
@@ -22,7 +22,7 @@ expensive; the engineering question is *smallest model that passes your eval*.
 
 - **Dense model**: every parameter is used for every token. Simple, predictable
   memory use. Example: a dense 8B model loads ~8B weights.
-- **Mixture of Experts (MoE)**: many specialist sub-networks ("experts"); a
+- **Mixture of Experts ([MoE](../GLOSSARY.md#moe-mixture-of-experts))**: many specialist sub-networks ("experts"); a
   router activates only a few per token. Example: a "235B-A22B" MoE has 235B
   total parameters (all must fit in memory) but only ~22B *active* per token
   (so it computes like a 22B model). MoE trades memory for speed/quality.
@@ -32,7 +32,7 @@ expensive; the engineering question is *smallest model that passes your eval*.
 | Variant | Trained to | Example behavior |
 |---------|-----------|------------------|
 | **Base model** | Continue text | Prompted with a question, may generate more questions |
-| **Instruct / chat model** | Follow instructions (Supervised Fine-Tuning (SFT) + preference tuning) | Answers the question, follows format |
+| **Instruct / chat model** | Follow instructions (Supervised [Fine-Tuning](../GLOSSARY.md#fine-tuning) ([SFT](../GLOSSARY.md#sft-supervised-fine-tuning)) + preference tuning) | Answers the question, follows format |
 | **Reasoning model** | Think step-by-step before answering (often trained with Reinforcement Learning (RL)) | Long internal chain-of-thought, better hard math/code, slower and pricier |
 
 > Practical note: "thinking" modes can help open-ended reasoning but hurt
@@ -45,7 +45,7 @@ expensive; the engineering question is *smallest model that passes your eval*.
   families) under a license — check it: Apache 2.0 and MIT are permissive;
   some licenses restrict commercial use, size, or distillation. You can run,
   fine-tune, and ship them yourself.
-- **Closed / proprietary**: only an API. You get frontier capability and zero
+- **Closed / proprietary**: only an [API](../GLOSSARY.md#api-application-programming-interface). You get frontier capability and zero
   ops; you accept pricing, data-policy, deprecation, and lock-in risk.
   See [10 Providers](10-providers-and-ecosystem.md).
 
@@ -58,7 +58,7 @@ expensive; the engineering question is *smallest model that passes your eval*.
 | Privacy | Data never leaves | Data leaves under provider policy | Sensitive → local |
 | Marginal cost | ~Electricity | Per-token pricing | Optimize per task |
 | Latency | No network; limited by your GPU | Network + queue; big GPUs | Best of both |
-| Capability ceiling | Your VRAM (Video RAM) | Frontier models | Escalate hard cases |
+| Capability ceiling | Your [VRAM](../GLOSSARY.md#vram-video-ram) (Video RAM) | Frontier models | Escalate hard cases |
 | Offline | Yes | No | Degrades gracefully |
 | Ops burden | You | Provider | You (the router) |
 

@@ -9,23 +9,23 @@
 
 | Stage | What happens | Who does it | Example |
 |-------|-------------|-------------|---------|
-| **Pretraining** | Learn language/world from trillions of tokens | Labs with GPU clusters | Base model creation |
-| **SFT** (Supervised Fine-Tuning) | Learn instruction→response from curated examples | Labs and you | Teaching a 4B model your repair-station JSON contract |
-| **Preference tuning** (DPO (Direct Preference Optimization), RLHF (Reinforcement Learning from Human Feedback)) | Prefer better of two answers | Labs; DPO is feasible for you | Prefer concise correct reviews over verbose wrong ones |
-| **Distillation** | Train a small student on a big teacher's outputs | You, carefully (licensing!) | Frontier model generates training data for your SLM |
+| **Pretraining** | Learn language/world from trillions of tokens | Labs with [GPU](../GLOSSARY.md#gpu-graphics-processing-unit) clusters | Base model creation |
+| **[SFT](../GLOSSARY.md#sft-supervised-fine-tuning)** (Supervised [Fine-Tuning](../GLOSSARY.md#fine-tuning)) | Learn instruction→response from curated examples | Labs and you | Teaching a 4B model your repair-station JSON contract |
+| **Preference tuning** ([DPO](../GLOSSARY.md#dpo-direct-preference-optimization) (Direct Preference Optimization), [RLHF](../GLOSSARY.md#rlhf-reinforcement-learning-from-human-feedback) (Reinforcement Learning from Human Feedback)) | Prefer better of two answers | Labs; DPO is feasible for you | Prefer concise correct reviews over verbose wrong ones |
+| **Distillation** | Train a small student on a big teacher's outputs | You, carefully (licensing!) | Frontier model generates training data for your [SLM](../GLOSSARY.md#slm-small-language-model) |
 
 ## LoRA and QLoRA: fine-tune big models on small GPUs
 
-**LoRA** (Low-Rank Adaptation) freezes the base model and trains small
-"adapter" matrices injected into layers — often <1% of parameters. **QLoRA**
+**[LoRA](../GLOSSARY.md#lora-low-rank-adaptation)** (Low-Rank Adaptation) freezes the base model and trains small
+"adapter" matrices injected into layers — often <1% of parameters. **[QLoRA](../GLOSSARY.md#qlora-quantized-low-rank-adaptation)**
 loads the base model in 4-bit quantization, so a 4B model fine-tunes in ~6–8GB
-VRAM (Video RAM) and an 8B model fits in ~12–16GB.
+[VRAM](../GLOSSARY.md#vram-video-ram) (Video RAM) and an 8B model fits in ~12–16GB.
 
 Key knobs: rank `r` (adapter capacity, e.g. 16–64), learning rate (~1e-4 to
 2e-4 for LoRA), epochs (passes over data, typically 2–3), batch size ×
 gradient accumulation, max sequence length, and which modules get adapters.
 
-After training: **merge** adapter into base weights → convert to **GGUF** →
+After training: **merge** adapter into base weights → convert to **[GGUF](../GLOSSARY.md#gguf)** →
 quantize (Q4_K_M) → register in Ollama with a Modelfile → evaluate against
 held-out tasks with the *same* harness you baselined with. An adapter you
 can't serve and score is a science project, not a release.
@@ -52,7 +52,7 @@ competing models. A safe pattern used by this field guide's sister project:
 **open-weight teacher with a permissive license** (e.g. an Apache 2.0 Qwen
 model) served by a provider whose terms permit it, with data-collection
 opt-outs enabled, a hard cost cap, and provenance logged per example.
-When in doubt, get advice; "the API let me" is not a license.
+When in doubt, get advice; "the [API](../GLOSSARY.md#api-application-programming-interface) let me" is not a license.
 
 ## Golden sets, holdout, and contamination
 
@@ -83,7 +83,7 @@ flowchart LR
 
 **Loss** falling (e.g. 4.0 → 1.0) means the model fits training data better;
 it does *not* prove generalization — only the held-out gate does. A 20-step
-**smoke train** first (minutes) verifies plumbing — CUDA (Compute Unified
+**smoke train** first (minutes) verifies plumbing — [CUDA](../GLOSSARY.md#cuda) (Compute Unified
 Device Architecture), data loading, checkpoint saving — before a real run.
 
 ## Worked example: QLoRA on an 8GB laptop (generic recipe)

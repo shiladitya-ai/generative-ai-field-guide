@@ -1,16 +1,16 @@
 # Lab 04 — QLoRA fine-tune a local SLM
 
 **Goal:** fine-tune a small open-weight model on a narrow skill with
-QLoRA (Quantized Low-Rank Adaptation), export it back to GGUF for
+[QLoRA](../GLOSSARY.md#qlora-quantized-low-rank-adaptation) (Quantized Low-Rank Adaptation), export it back to [GGUF](../GLOSSARY.md#gguf) for
 Ollama, and prove — on held-out evals, behind a gate — whether it
 actually improved.
 
 **Read first:** [05 Training & fine-tuning](../docs/05-training-and-fine-tuning.md),
 [09 Evaluation, safety & observability](../docs/09-evaluation-safety-observability.md).
-Glossary: *SFT, LoRA, QLoRA, adapter, distillation, dataset
+Glossary: *[SFT](../GLOSSARY.md#sft-supervised-fine-tuning), [LoRA](../GLOSSARY.md#lora-low-rank-adaptation), QLoRA, adapter, distillation, dataset
 contamination, golden dataset*.
 
-**Prerequisites:** NVIDIA GPU with 8 GB+ VRAM (the lab is sized for
+**Prerequisites:** NVIDIA [GPU](../GLOSSARY.md#gpu-graphics-processing-unit) with 8 GB+ [VRAM](../GLOSSARY.md#vram-video-ram) (the lab is sized for
 exactly that), Python 3.10+, ~20 GB disk, a base model whose license
 permits fine-tuning and redistribution of derivatives (check the model
 card — e.g. Apache-2.0 families). CPU-only: read along, run the dataset
@@ -57,10 +57,10 @@ minutes at this scale.
    schema; deduplicate; eyeball 20 at random.
 
 4. **Smoke-train.** 20 steps on a slice. You are testing plumbing —
-   CUDA, memory, checkpoint saving — not quality. Loss should fall;
+   [CUDA](../GLOSSARY.md#cuda), memory, checkpoint saving — not quality. Loss should fall;
    if it does not, stop and fix before the real run.
 
-5. **Train QLoRA.** Typical 8 GB recipe: base model in 4-bit NF4,
+5. **Train QLoRA.** Typical 8 GB recipe: base model in 4-bit [NF4](../GLOSSARY.md#nf4-normalfloat-4),
    LoRA rank 16–32, alpha 32–64, learning rate ~1e-4–2e-4 with cosine
    decay, 2–3 epochs, sequence length matched to your contract (not
    the model's max), gradient checkpointing on. Watch train vs eval
@@ -68,7 +68,7 @@ minutes at this scale.
    epochs or more data, not more hope.
 
 6. **Export: adapter → GGUF → Ollama.** Merge the adapter into the base
-   weights (in FP16), convert to GGUF, quantize to Q4_K_M, write a
+   weights (in [FP16](../GLOSSARY.md#fp16-16-bit-floating-point)), convert to GGUF, quantize to Q4_K_M, write a
    Modelfile with the *same* chat template and stop tokens as training,
    then `ollama create my-model -f Modelfile`. Template mismatch at
    this step silently destroys fine-tunes; diff it character by
@@ -93,7 +93,7 @@ minutes at this scale.
 | Overall pass rate | /50 | /50 | ≥ baseline | |
 | Target category | /5 | /5 | ≥ 3/5 | |
 | Injection resisted | /2 | /2 | 2/2 | |
-| p95 TTFT | | | | |
+| p95 [TTFT](../GLOSSARY.md#ttft-time-to-first-token) | | | | |
 | VRAM @ target context | | | fits card | |
 
 ## Expected observations
@@ -125,6 +125,6 @@ minutes at this scale.
 
 - Train a second adapter for a different skill; swap adapters on one
   base and measure both gates.
-- Preference-tune (DPO) on verifier-ranked pairs from Lab 03 traces.
+- Preference-tune ([DPO](../GLOSSARY.md#dpo-direct-preference-optimization)) on verifier-ranked pairs from Lab 03 traces.
 - Publish model card + dataset card with licenses, holdout method, and
   gate results — reproducibility is the contribution.

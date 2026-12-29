@@ -1,6 +1,6 @@
 # VRAM and Model Size — Will It Fit?
 
-**VRAM** means **Video RAM** — the GPU's own memory. Before you download any model, ask one question: *will it fit on the desk?*
+**[VRAM](../../GLOSSARY.md#vram-video-ram)** means **Video RAM** — the [GPU](../../GLOSSARY.md#gpu-graphics-processing-unit)'s own memory. Before you download any model, ask one question: *will it fit on the desk?*
 
 ## The desk analogy
 
@@ -8,7 +8,7 @@ Picture your desk.
 
 - The **model** is a huge book that must lie open on the desk. Bigger model, bigger book.
 - **VRAM** is the size of the desk. An 8 GB laptop GPU is a small desk. A 24 GB desktop GPU is a big table.
-- The **KV cache** (Key-Value cache) is your notebook of the conversation so far. The longer the chat or document, the more desk it eats.
+- The **[KV](../../GLOSSARY.md#kv-cache-key-value-cache) cache** (Key-Value cache) is your notebook of the conversation so far. The longer the chat or document, the more desk it eats.
 - **Quantization** is printing the book in smaller type. Same words, less space, tiny loss of sharpness.
 
 ![VRAM as a desk: the model book plus conversation notes must fit](../../assets/gpu-vram-desk.svg)

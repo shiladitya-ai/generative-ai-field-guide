@@ -1,6 +1,6 @@
 # Racks and Switches — When 72 GPUs Act Like One
 
-One GPU is a city of workshops (see [Inside a GPU](inside-a-gpu.md)). But the biggest AI models do not fit in one city. They need a whole country of GPUs, talking constantly.
+One [GPU](../../GLOSSARY.md#gpu-graphics-processing-unit) is a city of workshops (see [Inside a GPU](inside-a-gpu.md)). But the biggest AI models do not fit in one city. They need a whole country of [GPUs](../../GLOSSARY.md#gpu-graphics-processing-unit), talking constantly.
 
 That talking happens at two speeds. Learning those two speeds explains almost every AI data-center design.
 
@@ -18,7 +18,7 @@ The design rule is simple: keep the chattiest work inside scale-up. Cross to sca
 
 A **rack** is a tall cabinet, about the height of a door. A modern AI rack is not a pile of separate servers. It is one machine, sliced into trays:
 
-- **Compute trays** hold the GPUs and their host CPUs (Central Processing Units). Each tray is like one server drawer.
+- **Compute trays** hold the GPUs and their host [CPUs](../../GLOSSARY.md#cpu-central-processing-unit) (Central Processing Units). Each tray is like one server drawer.
 - **Switch trays** hold the NVLink switch chips. They are the building's phone exchange — see below.
 - **Power shelves and a busbar** feed electricity. A busbar is a thick copper bar running up the rack, like a water main for power. AI racks draw so much current that normal cables would be absurd.
 - **Liquid cooling** carries heat away. Cold plates sit on the hot chips; warm water flows to a **CDU** (Coolant Distribution Unit), which hands the heat to the building. Air alone cannot cool a rack this dense.
@@ -32,7 +32,7 @@ Without a switch, GPU A can only talk to the GPUs it is wired to. With an **NVLi
 
 Why does that matter? Splitting one model across GPUs — [tensor parallelism](../../GLOSSARY.md#tensor-parallelism) — makes GPUs swap partial results many times per token. That only works if every swap is fast. The switch is what lets 72 GPUs behave like one giant GPU with one giant memory.
 
-Scale-out switches do the same job one level up, between racks, over Ethernet or InfiniBand. Each server also has a **NIC** (Network Interface Card) for that network. Some systems use a **DPU** (Data Processing Unit) — a small computer on the network card that handles networking, storage, and security, so the main CPU and GPUs do not have to.
+Scale-out switches do the same job one level up, between racks, over Ethernet or InfiniBand. Each server also has a **NIC** (Network Interface Card) for that network. Some systems use a **[DPU](../../GLOSSARY.md#dpu-data-processing-unit)** (Data Processing Unit) — a small computer on the network card that handles networking, storage, and security, so the main [CPU](../../GLOSSARY.md#cpu-central-processing-unit) and GPUs do not have to.
 
 And the **CPU**? It is the host and conductor. It loads the model, runs the operating system, feeds work to the GPUs, and handles everything that is not giant parallel math. GPUs are the orchestra; the CPU holds the baton.
 
@@ -66,7 +66,7 @@ Practical payoff: a model far too big for one GPU spreads across all 72. Because
 - **Cables.** Thousands of copper cables are heavy, costly, and failure-prone. Newer designs use cableless trays that plug straight into a midplane, like drawers into a cabinet.
 - **One slow member.** In tightly coupled work, every GPU waits for the slowest. One sick tray can drag down the whole rack.
 
-Your laptop is the opposite extreme: one GPU, one CPU, no switch, no rack. Scale-up of exactly one. That is fine — an SLM (Small Language Model) fits in one city. Racks exist for models that need a country.
+Your laptop is the opposite extreme: one GPU, one CPU, no switch, no rack. Scale-up of exactly one. That is fine — an [SLM](../../GLOSSARY.md#slm-small-language-model) (Small Language Model) fits in one city. Racks exist for models that need a country.
 
 > **3 things to remember**
 > 1. Scale-up (NVLink, inside the rack) is shouting across the room; scale-out (Ethernet/InfiniBand) is mail between buildings.

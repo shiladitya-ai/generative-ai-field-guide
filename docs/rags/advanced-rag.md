@@ -1,12 +1,12 @@
 # Advanced RAG — When Plain Search Is Not Enough
 
-Plain RAG — embed, search, stuff top chunks into the prompt — handles most question-answering well. But some questions break it: "How are these two projects connected?" needs relationships, not passages. "Compare pricing across all regions" needs many lookups, not one. This page tours the upgrades, and ends with the most advanced skill of all: knowing when *not* to use RAG.
+Plain [RAG](../../GLOSSARY.md#rag-retrieval-augmented-generation) — embed, search, stuff top chunks into the prompt — handles most question-answering well. But some questions break it: "How are these two projects connected?" needs relationships, not passages. "Compare pricing across all regions" needs many lookups, not one. This page tours the upgrades, and ends with the most advanced skill of all: knowing when *not* to use RAG.
 
 ## GraphRAG: search the relationships
 
 [GraphRAG](../../GLOSSARY.md#graphrag) first extracts entities and relationships from your documents — people, products, teams, and how they connect — and builds a knowledge graph. Questions then search the graph as well as the text.
 
-It shines on global questions no single chunk can answer: "What are the main themes across 10,000 support tickets?" or "Which teams depend on the payments service?" The cost is real: building the graph takes many LLM calls up front, and keeping it fresh as documents change is ongoing work. Reach for it when relationships *are* the question, not as a default.
+It shines on global questions no single chunk can answer: "What are the main themes across 10,000 support tickets?" or "Which teams depend on the payments service?" The cost is real: building the graph takes many [LLM](../../GLOSSARY.md#llm-large-language-model) calls up front, and keeping it fresh as documents change is ongoing work. Reach for it when relationships *are* the question, not as a default.
 
 ## Agentic RAG: search as a tool the model drives
 
@@ -46,7 +46,7 @@ Modern models accept huge prompts — whole books in one [context window](../../
 |---|---|
 | Standard docs Q&A | Plain RAG + hybrid search + reranking |
 | Relationship / theme questions across a corpus | GraphRAG |
-| Multi-hop questions needing follow-up searches | Agentic RAG |
+| Multi-hop questions needing follow-up searches | [Agentic RAG](../../GLOSSARY.md#agentic-rag) |
 | Tables, charts, scanned PDFs | Multimodal RAG |
 | Precise hits but answers lack context | Parent-child retrieval |
 | Wrong answers are costly | Self-RAG / corrective RAG + evaluation gate |

@@ -28,11 +28,11 @@ The model matches queries against keys, turns matches into weights, and mixes th
 
 ![Attention flow](../../assets/attention-flow.gif)
 
-**MLP: thinking it over.** After gathering context, each token passes alone through a [Feed-Forward Network (FFN)](../../GLOSSARY.md#ffn-feed-forward-network), also called the MLP. It expands the numbers (say 4,096 → 14,336), applies a filter, and shrinks them back. This is where much of the model's stored knowledge lives — facts, patterns, associations. Attention moves information between tokens; the MLP processes information within one token.
+**[MLP](../../GLOSSARY.md#ffn-feed-forward-network): thinking it over.** After gathering context, each token passes alone through a [Feed-Forward Network (FFN)](../../GLOSSARY.md#ffn-feed-forward-network), also called the MLP. It expands the numbers (say 4,096 → 14,336), applies a filter, and shrinks them back. This is where much of the model's stored knowledge lives — facts, patterns, associations. Attention moves information between tokens; the MLP processes information within one token.
 
 Around both sits [Layer Normalization](../../GLOSSARY.md#layer-normalization), which keeps the numbers in a healthy range, like a volume knob preventing distortion as notes pile up.
 
-**MoE variant.** In a [Mixture of Experts (MoE)](../../GLOSSARY.md#moe-mixture-of-experts) model, the single MLP is replaced by many expert MLPs, and a router sends each token to only a few of them — say 8 of 256. Total parameters can be huge while the active parameters per token stay small. That is why MoE specs quote two numbers: "235B total, 22B active". You pay memory for the total, speed for the active.
+**[MoE](../../GLOSSARY.md#moe-mixture-of-experts) variant.** In a [Mixture of Experts (MoE)](../../GLOSSARY.md#moe-mixture-of-experts) model, the single MLP is replaced by many expert MLPs, and a router sends each token to only a few of them — say 8 of 256. Total parameters can be huge while the active parameters per token stay small. That is why MoE specs quote two numbers: "235B total, 22B active". You pay memory for the total, speed for the active.
 
 ## The exit: logits and softmax
 
@@ -52,7 +52,7 @@ So in most [dense models](../../GLOSSARY.md#dense-model), about two-thirds of th
 
 ## One token's journey, with numbers
 
-Follow the token "it" through an 8B model. It enters as one of 128,000 vocabulary entries and becomes 4,096 numbers. In each of 32 blocks, attention mixes in context (32 query heads, 8 shared KV heads, each 128 numbers wide), then the MLP expands to 14,336 numbers and back. By the last block, that vector encodes something like "the tired animal mentioned earlier, subject of this clause". The LM head multiplies it against all 128,000 token embeddings — a 128k × 4,096 matrix — producing 128,000 logits in one shot. "was" might score highest, "." low, "banana" near zero.
+Follow the token "it" through an 8B model. It enters as one of 128,000 vocabulary entries and becomes 4,096 numbers. In each of 32 blocks, attention mixes in context (32 query heads, 8 shared [KV](../../GLOSSARY.md#kv-cache-key-value-cache) heads, each 128 numbers wide), then the MLP expands to 14,336 numbers and back. By the last block, that vector encodes something like "the tired animal mentioned earlier, subject of this clause". The LM head multiplies it against all 128,000 token embeddings — a 128k × 4,096 matrix — producing 128,000 logits in one shot. "was" might score highest, "." low, "banana" near zero.
 
 Two consequences follow. First, compute per generated token is roughly 2 × parameters floating-point operations — about 16 billion for an 8B model — which is why decode speed tracks memory bandwidth: those weights must stream from [VRAM](../../GLOSSARY.md#vram-video-ram) every step. Second, depth beats width for reasoning: more blocks means more sequential editing passes, which is why models grow deeper as they scale, not just wider. Early layers tend to handle syntax and local patterns; middle layers build meaning; late layers prepare the actual prediction — a pattern [interpretability](../../GLOSSARY.md#interpretability) research keeps confirming.
 

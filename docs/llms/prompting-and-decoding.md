@@ -41,15 +41,15 @@ Use temperature **or** top-p as your main dial, not both aggressively; stacking 
 
 ## Thinking tokens and budgets
 
-[Reasoning models](../../GLOSSARY.md#reasoning-model) spend hidden [chain-of-thought](../../GLOSSARY.md#cot-chain-of-thought-reasoning) tokens before answering. More thinking usually means better hard-problem accuracy and higher cost/latency. APIs expose this as a reasoning-effort or thinking-budget setting. Practical rule: low effort for extraction and chat, high for math, code debugging, and planning. Watch the failure mode: tiny budgets can truncate mid-thought and produce no answer at all.
+[Reasoning models](../../GLOSSARY.md#reasoning-model) spend hidden [chain-of-thought](../../GLOSSARY.md#cot-chain-of-thought-reasoning) tokens before answering. More thinking usually means better hard-problem accuracy and higher cost/latency. [APIs](../../GLOSSARY.md#api-application-programming-interface) expose this as a reasoning-effort or thinking-budget setting. Practical rule: low effort for extraction and chat, high for math, code debugging, and planning. Watch the failure mode: tiny budgets can truncate mid-thought and produce no answer at all.
 
 ## The determinism myth
 
-Temperature 0 plus a fixed seed feels deterministic, but usually is not guaranteed: batched GPU math, floating-point order, and provider-side changes can flip near-tie tokens, and one flipped token changes everything after it. Design for near-determinism — schemas, validators, retries — not bit-identical output.
+Temperature 0 plus a fixed seed feels deterministic, but usually is not guaranteed: batched [GPU](../../GLOSSARY.md#gpu-graphics-processing-unit) math, floating-point order, and provider-side changes can flip near-tie tokens, and one flipped token changes everything after it. Design for near-determinism — schemas, validators, retries — not bit-identical output.
 
 ## Settings by task
 
-| Task | Temperature | Top-p | Notes |
+| Task | Temperature | [Top-p](../../GLOSSARY.md#top-p-nucleus-sampling) | Notes |
 |---|---|---|---|
 | Extraction, classification, JSON | 0–0.2 | 0.9 | Constrained decoding on; validate output |
 | Code generation | 0.2–0.6 | 0.95 | Lower for edits, higher for brainstorming |

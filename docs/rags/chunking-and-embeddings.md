@@ -1,6 +1,6 @@
 # Chunking and Embeddings — Cutting the Book into Cards
 
-Two quiet steps decide whether RAG (Retrieval-Augmented Generation) works: how you cut documents up, and how you label the pieces. Get these right and search feels smart. Get them wrong and even a great model answers from the wrong pages.
+Two quiet steps decide whether [RAG](../../GLOSSARY.md#rag-retrieval-augmented-generation) (Retrieval-Augmented Generation) works: how you cut documents up, and how you label the pieces. Get these right and search feels smart. Get them wrong and even a great model answers from the wrong pages.
 
 ## Chunking: cutting a book into index cards
 

@@ -1,17 +1,17 @@
 # Cheat Sheets — Quick References
 
-Copy-paste tables and checklists for sizing, sampling, RAG (Retrieval-Augmented Generation), agents, evals, and cost. Definitions in the [Glossary](../GLOSSARY.md); reasoning behind the numbers in [03 Hardware](03-hardware.md), [04 Inference and Serving](04-inference-and-serving.md), and [09 Evaluation, Safety, Observability](09-evaluation-safety-observability.md).
+Copy-paste tables and checklists for sizing, sampling, [RAG](../GLOSSARY.md#rag-retrieval-augmented-generation) (Retrieval-Augmented Generation), agents, evals, and cost. Definitions in the [Glossary](../GLOSSARY.md); reasoning behind the numbers in [03 Hardware](03-hardware.md), [04 Inference and Serving](04-inference-and-serving.md), and [09 Evaluation, Safety, Observability](09-evaluation-safety-observability.md).
 
 ## 1. Model sizing math
 
-**Weights size ≈ parameters × bits per weight (bpw) ÷ 8.** Q4_K_M ≈ 4.8 bpw, Q8_0 ≈ 8.5 bpw, FP16 (16-bit floating point) = 16 bpw. Add runtime overhead and KV cache (below) before declaring "it fits."
+**Weights size ≈ parameters × bits per weight (bpw) ÷ 8.** Q4_K_M ≈ 4.8 bpw, Q8_0 ≈ 8.5 bpw, [FP16](../GLOSSARY.md#fp16-16-bit-floating-point) (16-bit floating point) = 16 bpw. Add runtime overhead and [KV](../GLOSSARY.md#kv-cache-key-value-cache) cache (below) before declaring "it fits."
 
 | Parameters | Q4_K_M (~4.8 bpw) | Q8_0 (~8.5 bpw) | FP16 (16 bpw) | Fits where (weights only) |
 |---:|---:|---:|---:|---|
 | 1B | ~0.6 GB | ~1.1 GB | ~2 GB | Any modern laptop/phone-class device |
-| 4B | ~2.4 GB | ~4.3 GB | ~8 GB | 8 GB VRAM (Video RAM) at Q4 with context room |
+| 4B | ~2.4 GB | ~4.3 GB | ~8 GB | 8 GB [VRAM](../GLOSSARY.md#vram-video-ram) (Video RAM) at Q4 with context room |
 | 8B | ~4.8 GB | ~8.5 GB | ~16 GB | 8 GB VRAM at Q4, tight at long context |
-| 14B | ~8.4 GB | ~14.9 GB | ~28 GB | 16–24 GB GPU at Q4 |
+| 14B | ~8.4 GB | ~14.9 GB | ~28 GB | 16–24 GB [GPU](../GLOSSARY.md#gpu-graphics-processing-unit) at Q4 |
 | 32B | ~19.2 GB | ~34 GB | ~64 GB | 24 GB GPU at Q4; unified-memory desktops |
 | 70B | ~42 GB | ~74 GB | ~140 GB | Multi-GPU or large unified memory |
 
@@ -23,7 +23,7 @@ Example: 4B Q4_K_M (2.4 GB) + 16K context (~1–2 GB) + overhead ≈ 4.5–5.5 G
 Example: 8B Q4_K_M (4.8 GB) + 32K context (~2–4 GB) + overhead ≈ 8–10 GB → spills; shorten context or quantize cache.
 ```
 
-Watch out: MoE (Mixture of Experts) models size by **total** parameters, not active. See [Comparisons](comparisons.md).
+Watch out: [MoE](../GLOSSARY.md#moe-mixture-of-experts) (Mixture of Experts) models size by **total** parameters, not active. See [Comparisons](comparisons.md).
 
 ## 2. Quantization ladder (GGUF-style)
 
@@ -44,8 +44,8 @@ Rule: a larger model at Q4 often beats a smaller model at Q8 — but verify on y
 | Parameter | Range | Effect | Starting points |
 |---|---|---|---|
 | Temperature | 0–2 | Randomness of token choice | 0–0.2 factual/code/tools; 0.7–1.0 creative |
-| Top-p (nucleus) | 0–1 | Consider smallest token set covering p probability | 0.9 typical; tune temperature *or* top-p, not both aggressively |
-| Top-k | 0–100+ | Consider only k most likely tokens | 40 typical; 0/disabled in many engines |
+| [Top-p](../GLOSSARY.md#top-p-nucleus-sampling) (nucleus) | 0–1 | Consider smallest token set covering p probability | 0.9 typical; tune temperature *or* top-p, not both aggressively |
+| [Top-k](../GLOSSARY.md#top-k) | 0–100+ | Consider only k most likely tokens | 40 typical; 0/disabled in many engines |
 | Repetition penalty | ~1.0–1.3 | Discourages repeating tokens | 1.05–1.15 if loops appear; too high breaks code/JSON |
 | Max tokens | task-sized | Hard output cap | Always set: schema answers small, prose bounded |
 | Stop sequences | strings | End generation early | Match chat template stop tokens exactly |
@@ -123,11 +123,11 @@ Score 1–5 with evidence links; re-score quarterly — prices and policies move
 | Criterion | Weight | Evidence to collect |
 |---|---:|---|
 | Model quality on *your* golden set | ×3 | Eval run, not leaderboard |
-| Latency (TTFT + tok/s) from your region | ×2 | Measured, p50/p95 |
+| Latency ([TTFT](../GLOSSARY.md#ttft-time-to-first-token) + tok/s) from your region | ×2 | Measured, p50/p95 |
 | Price per 1M input/output tokens + cache/batch terms | ×2 | Dated pricing page snapshot |
 | Data policy: retention, training use, region, subprocessors | ×3 | Terms/DPA (Data Processing Agreement) clauses |
 | License of outputs (distillation/teacher use?) | ×2 | Terms section, quoted |
-| API compatibility (OpenAI-compatible?), tool/schema support | ×1 | Docs + smoke test |
+| [API](../GLOSSARY.md#api-application-programming-interface) compatibility (OpenAI-compatible?), tool/schema support | ×1 | Docs + smoke test |
 | Rate limits, quotas, SLA (Service-Level Agreement) | ×1 | Docs + load test |
 | Lock-in: export, fine-tune portability, exit cost | ×1 | Written exit plan |
 
@@ -154,6 +154,6 @@ Tokens per accepted change = total tokens across attempts ÷ verified-accepted o
 Local cost ≈ hardware amortization + electricity + your maintenance time, ÷ accepted outcomes
 ```
 
-Worked example: a repair station averages 3 attempts × (6K in + 0.5K out) per accepted fix = 19.5K tokens per accepted change. At illustrative cloud prices that is the number to compare against local SLM cost — not price per call, and never price per token alone. Replace prices with dated quotes from your provider scorecard (§8); this guide deliberately carries no live pricing.
+Worked example: a repair station averages 3 attempts × (6K in + 0.5K out) per accepted fix = 19.5K tokens per accepted change. At illustrative cloud prices that is the number to compare against local [SLM](../GLOSSARY.md#slm-small-language-model) cost — not price per call, and never price per token alone. Replace prices with dated quotes from your provider scorecard (§8); this guide deliberately carries no live pricing.
 
 **Honest measurement reminder:** report model + quant + engine + context + temperature + hardware + TTFT (Time To First Token) + tok/s together, or the number cannot be reproduced. See [FAQ](faq.md).

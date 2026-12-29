@@ -12,7 +12,7 @@ A model is billions of numbers, called [parameters](../../GLOSSARY.md#parameter)
 
 Two reasons, and both are about memory:
 
-1. **Fitting.** Our running example machine has an **8 GB laptop GPU** and 32 GB RAM. A 9B model at full precision needs about 18 GB. It simply does not fit. At 4-bit, it needs about 5.6 GB. Now it fits, with room to spare.
+1. **Fitting.** Our running example machine has an **8 GB laptop [GPU](../../GLOSSARY.md#gpu-graphics-processing-unit)** and 32 GB RAM. A 9B model at full precision needs about 18 GB. It simply does not fit. At 4-bit, it needs about 5.6 GB. Now it fits, with room to spare.
 2. **Speed.** Generating each token means reading almost every weight from memory once. Smaller weights mean fewer bytes to move. On a laptop GPU, memory speed — [memory bandwidth](../../GLOSSARY.md#memory-bandwidth) — is usually the bottleneck, not math. Halve the bytes, roughly double the speed.
 
 ## Bits per weight: the one number that matters
@@ -21,12 +21,12 @@ Two reasons, and both are about memory:
 
 | Format | Bits per weight | 4B model | 9B model | 27B model |
 |---|---|---|---|---|
-| [FP16](../../GLOSSARY.md#fp16-16-bit-floating-point) / BF16 | 16 | ~8 GB | ~18 GB | ~54 GB |
+| [FP16](../../GLOSSARY.md#fp16-16-bit-floating-point) / [BF16](../../GLOSSARY.md#bf16-brain-floating-point-16) | 16 | ~8 GB | ~18 GB | ~54 GB |
 | [INT8](../../GLOSSARY.md#int8) / Q8 | ~8.5 | ~4.3 GB | ~9.6 GB | ~29 GB |
 | Q5 | ~5.7 | ~2.9 GB | ~6.4 GB | ~19 GB |
 | Q4 | ~4.8 | ~2.5 GB | ~5.6 GB | ~16.5 GB |
 
-These are weights only. Add runtime overhead plus the [KV cache](../../GLOSSARY.md#kv-cache-key-value-cache) — the model's memory of your conversation so far. On 8 GB VRAM, a 9B at Q4 is comfortable. A 9B at Q8 does not fit. A 27B at Q4 needs CPU offload (see [Serving an SLM](serving-an-slm.md)) and will be much slower.
+These are weights only. Add runtime overhead plus the [KV cache](../../GLOSSARY.md#kv-cache-key-value-cache) — the model's memory of your conversation so far. On 8 GB [VRAM](../../GLOSSARY.md#vram-video-ram), a 9B at Q4 is comfortable. A 9B at Q8 does not fit. A 27B at Q4 needs [CPU](../../GLOSSARY.md#cpu-central-processing-unit) offload (see [Serving an SLM](serving-an-slm.md)) and will be much slower.
 
 ## Decoding GGUF names: Q4_K_M
 
@@ -40,13 +40,13 @@ Other names you will meet: `Q5_K_M` (a step up in quality), `Q8_0` (near-lossles
 
 ## The other families: AWQ, GPTQ, EXL2
 
-GGUF rules on laptops. On GPUs with proper CUDA support, three other families appear:
+GGUF rules on laptops. On [GPUs](../../GLOSSARY.md#gpu-graphics-processing-unit) with proper [CUDA](../../GLOSSARY.md#cuda) support, three other families appear:
 
 - **[AWQ](../../GLOSSARY.md#awq-activation-aware-weight-quantization)** protects the small fraction of weights that matter most, found by watching real activations. Fast, good quality at 4-bit.
 - **[GPTQ](../../GLOSSARY.md#gptq)** quantizes layer by layer, correcting errors as it goes. Older, widely supported.
 - **[EXL2](../../GLOSSARY.md#exl2)** mixes bit-widths per layer to hit an exact average, like 4.25 bpw. Popular for squeezing big models onto one card.
 
-Rule of thumb: laptop or CPU involved → GGUF. Pure NVIDIA GPU serving → AWQ or GPTQ with vLLM. Exact size target → EXL2.
+Rule of thumb: laptop or CPU involved → GGUF. Pure NVIDIA GPU serving → AWQ or GPTQ with [vLLM](../../GLOSSARY.md#vllm). Exact size target → EXL2.
 
 ## Imatrix: teaching the quantizer what matters
 
@@ -58,7 +58,7 @@ Quality loss is not linear. Going FP16 → Q8 is nearly invisible. Q8 → Q5 cos
 
 ## The KV cache can be quantized too
 
-Weights are not the only memory. At 16K context, a 9B model's KV cache can take 1–2 GB. [KV cache quantization](../../GLOSSARY.md#kv-cache-quantization) (for example, 8-bit cache) halves that, buying longer context on the same card. Quality impact is usually small. It is a great trade on an 8 GB GPU.
+Weights are not the only memory. At 16K context, a 9B model's [KV](../../GLOSSARY.md#kv-cache-key-value-cache) cache can take 1–2 GB. [KV cache quantization](../../GLOSSARY.md#kv-cache-quantization) (for example, 8-bit cache) halves that, buying longer context on the same card. Quality impact is usually small. It is a great trade on an 8 GB GPU.
 
 ## When quantization hurts
 

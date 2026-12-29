@@ -9,7 +9,7 @@ A model file on disk is a recipe book. **Serving** is the kitchen that cooks fro
 ## The runtimes, in one breath each
 
 - **[Ollama](../../GLOSSARY.md#ollama)** — the friendly installer. One command pulls a model and serves it. Best first step on our 8 GB laptop.
-- **[llama.cpp](../../GLOSSARY.md#llamacpp)** — the engine under Ollama and many others. Runs GGUF files on GPU, CPU, or both. Maximum control, more flags.
+- **[llama.cpp](../../GLOSSARY.md#llamacpp)** — the engine under Ollama and many others. Runs [GGUF](../../GLOSSARY.md#gguf) files on [GPU](../../GLOSSARY.md#gpu-graphics-processing-unit), [CPU](../../GLOSSARY.md#cpu-central-processing-unit), or both. Maximum control, more flags.
 - **[LM Studio](../../GLOSSARY.md#lm-studio)** — a desktop app with sliders instead of flags. Great for trying models and quants visually.
 - **[vLLM](../../GLOSSARY.md#vllm)** — the throughput machine for servers. [Continuous batching](../../GLOSSARY.md#continuous-batching) serves many users at once. Overkill for one laptop user, perfect for a team endpoint.
 - **[MLX](../../GLOSSARY.md#mlx)** — Apple's framework for Apple silicon, using [unified memory](../../GLOSSARY.md#unified-memory) well.
@@ -20,7 +20,7 @@ Almost every runtime exposes an **[OpenAI-compatible API](../../GLOSSARY.md#open
 
 ## Loading: layers, offload, and the 8 GB puzzle
 
-A model is a stack of layers. Each layer can live on GPU or CPU. **Offload** means putting as many layers as fit into VRAM and the rest in system RAM.
+A model is a stack of layers. Each layer can live on GPU or CPU. **Offload** means putting as many layers as fit into [VRAM](../../GLOSSARY.md#vram-video-ram) and the rest in system RAM.
 
 On our example machine (8 GB VRAM, 32 GB RAM):
 
@@ -34,7 +34,7 @@ Every CPU layer is a toll booth: data crosses to RAM and back each token. Prefer
 
 ## Context size is a memory dial
 
-The [context window](../../GLOSSARY.md#context-window) you configure reserves KV-cache memory up front. Setting 128K "just in case" on an 8 GB card can crowd out the model itself. Set context to what the task needs — 8K for chat, 16K for code help — and quantize the KV cache if you need more (see [Quantization Deep Dive](quantization-deep-dive.md)).
+The [context window](../../GLOSSARY.md#context-window) you configure reserves KV-cache memory up front. Setting 128K "just in case" on an 8 GB card can crowd out the model itself. Set context to what the task needs — 8K for chat, 16K for code help — and quantize the [KV](../../GLOSSARY.md#kv-cache-key-value-cache) cache if you need more (see [Quantization Deep Dive](quantization-deep-dive.md)).
 
 ## Batching and concurrency
 
@@ -64,7 +64,7 @@ First request after idle pays a [cold start](../../GLOSSARY.md#cold-start): load
 
 ## When it feels slow: a 60-second diagnosis
 
-Check four things in order. **Is it fully on GPU?** Runtime logs show how many layers offloaded; any CPU layers cost dearly. **Is context oversized?** A 128K setting reserves memory and slows attention. **Is something else eating VRAM?** A browser with many tabs or a second loaded model can force swapping. **Is the model reloading every request?** Set keep-alive. Most "my SLM is slow" reports are one of these four, not the model.
+Check four things in order. **Is it fully on GPU?** Runtime logs show how many layers offloaded; any CPU layers cost dearly. **Is context oversized?** A 128K setting reserves memory and slows attention. **Is something else eating VRAM?** A browser with many tabs or a second loaded model can force swapping. **Is the model reloading every request?** Set keep-alive. Most "my [SLM](../../GLOSSARY.md#slm-small-language-model) is slow" reports are one of these four, not the model.
 
 > **3 things to remember**
 > 1. Runtime choice is about audience: Ollama/LM Studio for you, vLLM for many users.

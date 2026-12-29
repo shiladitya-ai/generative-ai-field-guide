@@ -22,7 +22,7 @@ The vector alone is useless to a human — you cannot read 1,024 numbers. The te
 
 **Exact search** compares your question against every single vector. With 10,000 chunks that is instant. With 100 million, it is far too slow for a chat reply.
 
-**Approximate nearest neighbor (ANN)** search takes shortcuts. It may occasionally miss the true closest chunk, but it returns *nearly* the best matches in a few milliseconds. In RAG, that trade is almost always worth it: the reranker and the model only need the right passages *in* the candidate list, not a mathematically perfect ranking.
+**Approximate nearest neighbor ([ANN](../../GLOSSARY.md#ann-approximate-nearest-neighbor))** search takes shortcuts. It may occasionally miss the true closest chunk, but it returns *nearly* the best matches in a few milliseconds. In [RAG](../../GLOSSARY.md#rag-retrieval-augmented-generation), that trade is almost always worth it: the reranker and the model only need the right passages *in* the candidate list, not a mathematically perfect ranking.
 
 The most common shortcut structure is [HNSW](../../GLOSSARY.md#hnsw-hierarchical-navigable-small-world) (Hierarchical Navigable Small World). Picture a road network over the meaning map:
 

@@ -24,12 +24,12 @@ flowchart TD
 
 | Category | What they sell | Examples (illustrative) | Watch |
 |----------|---------------|------------------------|-------|
-| **Frontier labs** | Their own closed models via API (Application Programming Interface) | OpenAI, Anthropic, Google DeepMind | Capability, terms on training use, deprecation policy |
+| **Frontier labs** | Their own closed models via [API](../GLOSSARY.md#api-application-programming-interface) (Application Programming Interface) | OpenAI, Anthropic, Google DeepMind | Capability, terms on training use, deprecation policy |
 | **Cloud platforms** | Models + infra + compliance in your cloud tenant | Microsoft Azure AI Foundry, AWS Bedrock, Google Vertex AI | Data residency, IAM (Identity and Access Management), private networking |
 | **Inference providers / aggregators** | Many open-weight models behind one API | OpenRouter, Together, Fireworks, Groq | Which upstream actually serves you; data-collection settings; routing transparency |
-| **Local runtimes** | Run open-weight models yourself | Ollama, llama.cpp, LM Studio, MLX, vLLM | Hardware fit ([03](03-hardware.md)), license of the model |
+| **Local runtimes** | Run open-weight models yourself | Ollama, llama.cpp, LM Studio, [MLX](../GLOSSARY.md#mlx), [vLLM](../GLOSSARY.md#vllm) | Hardware fit ([03](03-hardware.md)), license of the model |
 | **Model/data hubs** | Weights, datasets, evals, demos | Hugging Face | License per artifact, provenance, security scanning |
-| **Tooling ecosystem** | Orchestration, evals, observability, MCP (Model Context Protocol) servers | LangChain/LangGraph, Semantic Kernel, OpenTelemetry | Abstraction cost vs lock-in |
+| **Tooling ecosystem** | Orchestration, evals, observability, [MCP](../GLOSSARY.md#mcp-model-context-protocol) (Model Context Protocol) servers | LangChain/LangGraph, Semantic Kernel, [OpenTelemetry](../GLOSSARY.md#opentelemetry) | Abstraction cost vs lock-in |
 
 ## Provider evaluation checklist
 
@@ -37,7 +37,7 @@ Score each candidate on *your* workload, not their leaderboard:
 
 1. **Capability on your eval**: run your golden set ([09](09-evaluation-safety-observability.md)).
    A model that's 2 points better globally can be worse on your station contract.
-2. **Latency**: TTFT (Time To First Token) and tok/s at your prompt sizes,
+2. **Latency**: [TTFT](../GLOSSARY.md#ttft-time-to-first-token) (Time To First Token) and tok/s at your prompt sizes,
    p50/p95, streaming support, rate limits at your tier.
 3. **Cost structure**: input vs output token price, cached-input price,
    batch discounts, minimums — compute **cost per accepted outcome**, and
@@ -56,7 +56,7 @@ Score each candidate on *your* workload, not their leaderboard:
 
 ## Example evaluation table (structure only — fill with your measurements)
 
-| Criterion | Provider A | Provider B | Local SLM |
+| Criterion | Provider A | Provider B | Local [SLM](../GLOSSARY.md#slm-small-language-model) |
 |-----------|-----------|-----------|-----------|
 | Golden-set score (repair /50) | measured | measured | measured |
 | p95 TTFT at 8K prompt | measured | measured | measured |

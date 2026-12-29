@@ -1,6 +1,6 @@
 # Generative AI Field Guide — Glossary
 
-**311 terms as quick-view cards.** An original, community-maintained glossary of AI terms covering foundations, models, hardware, inference, training, retrieval, agents, architecture, evaluation, and the provider ecosystem. Definitions are written in our own words for this project; they are not copied from any other glossary or vendor documentation. Terms evolve quickly — if a definition is unclear, incomplete, or out of date, please improve it.
+**314 terms as quick-view cards.** An original, community-maintained glossary of AI terms covering foundations, models, hardware, inference, training, retrieval, agents, architecture, evaluation, and the provider ecosystem. Definitions are written in our own words for this project; they are not copied from any other glossary or vendor documentation. Terms evolve quickly — if a definition is unclear, incomplete, or out of date, please improve it.
 
 > **How to contribute a term:** See [CONTRIBUTING.md](CONTRIBUTING.md) for the full contribution guide, review process, and licensing. In short: keep definitions original, plain, and vendor-neutral where possible; place the term alphabetically under its letter heading; use the template below; add one concrete example; and cross-reference related terms.
 
@@ -190,6 +190,18 @@
 **Example:** HNSW returns the top chunks from millions in milliseconds with tiny recall loss.
 
 **See also:** [HNSW (Hierarchical Navigable Small World)](#hnsw-hierarchical-navigable-small-world), [Vector Database](#vector-database)
+
+---
+
+### API (Application Programming Interface)
+
+`providers-formats`
+
+> The contract one program uses to call another: endpoints, inputs, outputs, errors. Most model access is an API call with tokens in and tokens out.
+
+**Example:** Your app sends messages to a chat API and streams tokens back.
+
+**See also:** [OpenAI-Compatible API](#openai-compatible-api), [Provider](#provider), [Rate Limit](#rate-limit)
 
 ---
 
@@ -730,6 +742,18 @@
 **Example:** Rubin and Blackwell packages join two GPU dies with HBM4/HBM3e stacks via CoWoS.
 
 **See also:** [Interposer](#interposer), [HBM (High Bandwidth Memory)](#hbm-high-bandwidth-memory)
+
+---
+
+### CPU (Central Processing Unit)
+
+`hardware`
+
+> The general-purpose processor running your operating system and application logic: few fast, flexible cores, unlike a GPU's thousands of simple ones.
+
+**Example:** The CPU tokenizes, schedules, and launches GPU kernels.
+
+**See also:** [GPU (Graphics Processing Unit)](#gpu-graphics-processing-unit), [CUDA](#cuda), [NPU (Neural Processing Unit)](#npu-neural-processing-unit)
 
 ---
 
@@ -1326,6 +1350,18 @@
 **Example:** GPTQ 4-bit builds are common for GPU serving with vLLM or TGI.
 
 **See also:** [AWQ](#awq-activation-aware-weight-quantization)
+
+---
+
+### GPU (Graphics Processing Unit)
+
+`hardware`
+
+> A processor with thousands of simple cores built for parallel math. The engine behind LLM training and inference, sized by VRAM and memory bandwidth.
+
+**Example:** An 8 GB laptop GPU runs a quantized 9B model at reading speed.
+
+**See also:** [VRAM (Video RAM)](#vram-video-ram), [CUDA](#cuda), [Tensor Core](#tensor-core), [HBM (High Bandwidth Memory)](#hbm-high-bandwidth-memory)
 
 ---
 

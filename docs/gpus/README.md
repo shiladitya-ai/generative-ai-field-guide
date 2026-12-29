@@ -1,12 +1,12 @@
 # GPUs for AI — The Simple Guide
 
-**GPU** means **Graphics Processing Unit**. It was built to draw game graphics. Today it is also the engine that runs most AI models.
+**[GPU](../../GLOSSARY.md#gpu-graphics-processing-unit)** means **Graphics Processing Unit**. It was built to draw game graphics. Today it is also the engine that runs most AI models.
 
 ## The one-picture idea
 
 Think of a restaurant kitchen.
 
-- A **CPU** (Central Processing Unit) is one brilliant head chef. Fast, flexible, great at tricky one-off jobs.
+- A **[CPU](../../GLOSSARY.md#cpu-central-processing-unit)** (Central Processing Unit) is one brilliant head chef. Fast, flexible, great at tricky one-off jobs.
 - A **GPU** is 10,000 cooks. Each cook is simple. But they all chop at the same time.
 
 AI math is mostly the same small calculation repeated billions of times. That is perfect work for 10,000 cooks, and slow work for one chef — no matter how brilliant.
@@ -22,7 +22,7 @@ flowchart LR
 
 Three things decide your AI experience, and the GPU controls all three:
 
-1. **Will the model fit?** The model must sit in the GPU's memory, called **VRAM** (Video RAM). Too big, and it will not run well — or at all.
+1. **Will the model fit?** The model must sit in the GPU's memory, called **[VRAM](../../GLOSSARY.md#vram-video-ram)** (Video RAM). Too big, and it will not run well — or at all.
 2. **How fast is the answer?** Speed is measured in **tokens per second**. More GPU memory speed usually means faster answers.
 3. **How much can it remember at once?** Long documents and long chats need extra memory on top of the model.
 
@@ -33,10 +33,10 @@ Three things decide your AI experience, and the GPU controls all three:
 | [CPU vs GPU vs NPU](cpu-vs-gpu-vs-npu.md) | Which chip does what — and when does each one win? |
 | [VRAM and model size](vram-and-model-size.md) | Will this model fit on my machine? |
 | [Choosing a GPU](choosing-a-gpu.md) | What should I look at before I buy or rent one? |
-| [How a GPU chip is made](how-a-gpu-chip-is-made.md) | Sand to rack: wafer, die, HBM, CoWoS packaging — the visual story |
+| [How a GPU chip is made](how-a-gpu-chip-is-made.md) | Sand to rack: wafer, die, [HBM](../../GLOSSARY.md#hbm-high-bandwidth-memory), [CoWoS](../../GLOSSARY.md#cowos-chip-on-wafer-on-substrate) packaging — the visual story |
 | [Inside a GPU](inside-a-gpu.md) | SM tiles, tensor cores, caches, memory controllers — the components picture |
-| [Racks and switches](racks-and-switches.md) | Scale-up vs scale-out, NVLink switches, liquid cooling, rack anatomy |
-| [NVIDIA Rubin vs AMD](nvidia-rubin-vs-amd.md) | Vera Rubin NVL72 vs Helios MI455X, CUDA vs ROCm (Dec 2026 snapshot) |
+| [Racks and switches](racks-and-switches.md) | Scale-up vs scale-out, [NVLink](../../GLOSSARY.md#nvlink) switches, liquid cooling, rack anatomy |
+| [NVIDIA Rubin vs AMD](nvidia-rubin-vs-amd.md) | Vera Rubin NVL72 vs Helios MI455X, [CUDA](../../GLOSSARY.md#cuda) vs [ROCm](../../GLOSSARY.md#rocm) (Dec 2026 snapshot) |
 | [CUDA: how it works](cuda-how-it-works.md) | Kernels, threads, warps, streams — the process, with code |
 
 ## A tiny example

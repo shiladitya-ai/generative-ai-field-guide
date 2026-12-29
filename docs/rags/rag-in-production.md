@@ -1,6 +1,6 @@
 # RAG in Production — The Unglamorous Parts That Decide Success
 
-A RAG demo takes an afternoon. A RAG system people trust takes the work on this page: keeping documents fresh, respecting permissions, resisting poisoned documents, and knowing exactly what each answer cost and where it came from. Think of it as the difference between a food truck and a restaurant — the cooking is the easy part; supply chain, hygiene, and bookkeeping decide whether you survive.
+A [RAG](../../GLOSSARY.md#rag-retrieval-augmented-generation) demo takes an afternoon. A RAG system people trust takes the work on this page: keeping documents fresh, respecting permissions, resisting poisoned documents, and knowing exactly what each answer cost and where it came from. Think of it as the difference between a food truck and a restaurant — the cooking is the easy part; supply chain, hygiene, and bookkeeping decide whether you survive.
 
 ![Diagram: production RAG pipeline from ingestion to traced, cited answers](../../assets/rag-production.svg)
 
@@ -49,7 +49,7 @@ Know your per-question bill. A typical breakdown:
 | Embed question | 10–50 ms | One small embedding call |
 | Hybrid search | 10–100 ms | Index size, filters |
 | Rerank top 50 | 50–300 ms | Cross-encoder size |
-| LLM answer | 0.5–5 s | Prompt tokens (chunks!) + output tokens |
+| [LLM](../../GLOSSARY.md#llm-large-language-model) answer | 0.5–5 s | Prompt tokens (chunks!) + output tokens |
 
 The prompt is usually the big cost: five chunks of 500 tokens each means 2,500 input tokens before the question. Trimming chunk size, reranking harder (top 3 instead of top 8), and [prompt caching](../../GLOSSARY.md#prompt-caching) the fixed instructions all cut the bill. This is [token economics](../../GLOSSARY.md#token-economics) applied to retrieval: every chunk in the prompt must earn its place.
 

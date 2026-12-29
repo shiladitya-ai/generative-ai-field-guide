@@ -7,7 +7,7 @@
 
 Imagine a friend who has read almost everything. You say half a sentence. They finish it the way the books would. They do not look anything up. They just have a strong feel for what comes next.
 
-An LLM works like that. The real name for the guessing step is **next-token prediction**.
+An [LLM](../../GLOSSARY.md#llm-large-language-model) works like that. The real name for the guessing step is **next-token prediction**.
 
 ![One token at a time](../../assets/llm-next-token.svg)
 

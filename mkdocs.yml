@@ -93,6 +93,13 @@ nav:
       - Distillation and Teacher Data: docs/slms/distillation-and-teacher-data.md
       - SLM on Device: docs/slms/slm-on-device.md
       - Evaluating an SLM: docs/slms/evaluating-an-slm.md
+      - Fine-Tuning Deep Dive: docs/slms/finetuning/README.md
+      - LoRA and QLoRA: docs/slms/finetuning/lora-and-qlora.md
+      - Dataset Design: docs/slms/finetuning/dataset-design.md
+      - Training Run Anatomy: docs/slms/finetuning/training-run-anatomy.md
+      - SFT vs Preference Tuning: docs/slms/finetuning/sft-vs-preference-tuning.md
+      - Fine-Tuning Stack: docs/slms/finetuning/finetuning-stack.md
+      - Merging and Export: docs/slms/finetuning/merging-and-export.md
       - GPUs: docs/gpus/README.md
       - CPU vs GPU vs NPU: docs/gpus/cpu-vs-gpu-vs-npu.md
       - VRAM and Model Size: docs/gpus/vram-and-model-size.md

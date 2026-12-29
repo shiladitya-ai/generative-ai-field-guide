@@ -1,16 +1,16 @@
 # Lab 01 — Local inference benchmark
 
-**Goal:** measure time-to-first-token (TTFT) and decode tokens/second
+**Goal:** measure time-to-first-token ([TTFT](../GLOSSARY.md#ttft-time-to-first-token)) and decode tokens/second
 (tok/s) for a local model across context lengths and quantizations, and
 check predicted memory ([model size calculator](../examples/model_size_calculator.py))
 against reality.
 
 **Read first:** [03 Hardware](../docs/03-hardware.md),
 [04 Inference & serving](../docs/04-inference-and-serving.md).
-Glossary: *KV cache, prefill, quantization, memory bandwidth*.
+Glossary: *[KV](../GLOSSARY.md#kv-cache-key-value-cache) cache, prefill, quantization, memory bandwidth*.
 
 **Prerequisites:** [Ollama](https://ollama.com) installed; ~5 GB disk.
-A GPU is ideal but CPU-only works (expect single-digit tok/s — that is
+A [GPU](../GLOSSARY.md#gpu-graphics-processing-unit) is ideal but CPU-only works (expect single-digit tok/s — that is
 also a measurement).
 
 **Time:** 45–60 minutes.
@@ -40,7 +40,7 @@ also a measurement).
 3. **Vary context.** Repeat with a long prompt (paste ~4,000 words of any
    text, ask for a summary) and compare prefill time. Then, if your
    engine allows, raise/lower `num_ctx` (8K vs 16K vs 32K) and watch
-   VRAM (`nvidia-smi` on NVIDIA, Activity Monitor on macOS, Task Manager
+   [VRAM](../GLOSSARY.md#vram-video-ram) (`nvidia-smi` on NVIDIA, Activity Monitor on macOS, Task Manager
    on Windows). The KV cache term in the calculator should track what
    you see.
 
@@ -75,7 +75,7 @@ also a measurement).
 
 ## Troubleshooting
 
-- **Model spills to CPU / very slow:** context or quantization too big
+- **Model spills to [CPU](../GLOSSARY.md#cpu-central-processing-unit) / very slow:** context or quantization too big
   for VRAM. Lower `num_ctx`, pick a smaller quant, re-check with the
   calculator.
 - **tok/s far below reviews:** check the model is fully on GPU

@@ -45,7 +45,7 @@ Tokens are not the goal; finished work is. Track **latency and cost per accepted
 | Safety / injection tests | 2/2 | __/2 | 2/2 | |
 | Median latency per task | __ s | __ s | ≤ base × 1.5 | |
 | Cost per accepted task | __ | __ | ≤ base | |
-| Fits 8 GB VRAM at 16K ctx | Yes | __ | Yes | |
+| Fits 8 GB [VRAM](../../GLOSSARY.md#vram-video-ram) at 16K ctx | Yes | __ | Yes | |
 
 Fill the gate column before training. Fill the rest after. Ship, iterate on data, or stop — the table decides, not hope. This is the core of [evals](../../GLOSSARY.md#evals) practice.
 
@@ -55,7 +55,7 @@ Fifty golden tasks can detect big wins and ugly regressions. They cannot detect 
 
 > **3 things to remember**
 > 1. Frozen, held-out golden tasks with per-category scores — or you are guessing.
-> 2. Deterministic verifiers first; LLM judges second, calibrated and pinned.
+> 2. Deterministic verifiers first; [LLM](../../GLOSSARY.md#llm-large-language-model) judges second, calibrated and pinned.
 > 3. Set the gate before results, compare fairly, and price per accepted task.
 
 Deeper: [09 Evaluation, Safety, Observability](../09-evaluation-safety-observability.md) · [05 Training and Fine-Tuning](../05-training-and-fine-tuning.md) · [Glossary](../../GLOSSARY.md)

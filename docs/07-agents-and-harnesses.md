@@ -50,17 +50,17 @@ as data the model can react to.
 
 ## MCP and A2A: standard interfaces
 
-- **Model Context Protocol (MCP)**: an open protocol (JSON-RPC over stdio or
+- **Model Context Protocol ([MCP](../GLOSSARY.md#mcp-model-context-protocol))**: an open protocol (JSON-RPC over stdio or
   HTTP) by which hosts (IDEs (Integrated Development Environments), agent
   harnesses) discover and call tools/resources/prompts from **MCP servers**.
   Example: one MCP server exposing `search_docs` works in every MCP host —
   write the integration once. Treat third-party MCP servers as untrusted
   code: pin versions, least-privilege credentials, review tool descriptions
   (they enter the model's context).
-- **Agent2Agent (A2A)**: protocol for agents to delegate tasks to other
+- **Agent2Agent ([A2A](../GLOSSARY.md#a2a-agent-to-agent-protocol))**: protocol for agents to delegate tasks to other
   agents across systems, with capability cards and task lifecycle.
 - Also standardize: `AGENTS.md` (repo instructions for agents), git, CI
-  (Continuous Integration), OpenTelemetry traces ([09](09-evaluation-safety-observability.md)).
+  (Continuous Integration), [OpenTelemetry](../GLOSSARY.md#opentelemetry) traces ([09](09-evaluation-safety-observability.md)).
 
 ## Planning, reflection, multi-agent patterns
 
@@ -107,7 +107,7 @@ teaches"). See the sister repo
 ## Worked example: build-break repair station
 
 1. Input: a repo whose build fails; golden task with known break.
-2. Station prompts a local SLM with compiler errors + file content, requiring
+2. Station prompts a local [SLM](../GLOSSARY.md#slm-small-language-model) with compiler errors + file content, requiring
    schema-constrained JSON: `{"root_cause": ..., "patched_file_content": ...}`.
 3. Policy: patch applies only inside the task workspace; human approval (or
    `--yes` in eval mode) before writing.

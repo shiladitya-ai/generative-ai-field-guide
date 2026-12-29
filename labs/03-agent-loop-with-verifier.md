@@ -86,7 +86,7 @@ for the live-model stretch.
 
 ## Stretch goals
 
-- Expose your tools over Model Context Protocol (MCP) and call them
+- Expose your tools over Model Context Protocol ([MCP](../GLOSSARY.md#mcp-model-context-protocol)) and call them
   from a second client.
 - Add a human-approval gate for write tools, with the diff shown.
 - Score the loop with [`../examples/eval_gate.py`](../examples/eval_gate.py):

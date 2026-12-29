@@ -8,7 +8,7 @@ Neither wins always. The job decides.
 
 ## Head to head
 
-| | SLM (small) | LLM (large) |
+| | [SLM](../../GLOSSARY.md#slm-small-language-model) (small) | [LLM](../../GLOSSARY.md#llm-large-language-model) (large) |
 |---|---|---|
 | Best at | Known, repeated tasks | Hard, new, open-ended tasks |
 | Runs on | Your laptop | Provider cloud |

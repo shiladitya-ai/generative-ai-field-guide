@@ -4,11 +4,11 @@
 
 ## The story in simple words
 
-Five years ago, you bought a **GPU chip** and put it in a server.
+Five years ago, you bought a **[GPU](../../GLOSSARY.md#gpu-graphics-processing-unit) chip** and put it in a server.
 
 That world is gone.
 
-Today, NVIDIA and AMD both sell you a **whole rack**. One tall cabinet. Inside it: 72 GPUs, dozens of CPUs, fast switches, network cards, and liquid cooling pipes. The rack acts like **one giant computer** with one giant memory.
+Today, NVIDIA and AMD both sell you a **whole rack**. One tall cabinet. Inside it: 72 [GPUs](../../GLOSSARY.md#gpu-graphics-processing-unit), dozens of [CPUs](../../GLOSSARY.md#cpu-central-processing-unit), fast switches, network cards, and liquid cooling pipes. The rack acts like **one giant computer** with one giant memory.
 
 The old way was hiring one brilliant cook. The new way is buying a whole restaurant kitchen, already wired together.
 
@@ -32,9 +32,9 @@ flowchart LR
 
 ## NVIDIA Vera Rubin NVL72
 
-**Rubin** is NVIDIA's GPU generation after Blackwell. **Vera** is its matching CPU. **NVL72** means 72 GPUs linked by NVLink in one rack.
+**Rubin** is NVIDIA's GPU generation after Blackwell. **Vera** is its matching [CPU](../../GLOSSARY.md#cpu-central-processing-unit). **NVL72** means 72 GPUs linked by NVLink in one rack.
 
-- **72 Rubin GPUs.** Each GPU is built from **2 dies** (two silicon pieces working as one chip). Each holds **288 GB of HBM4** memory — HBM means [High Bandwidth Memory](../../GLOSSARY.md#hbm-high-bandwidth-memory), memory stacked right next to the chip for speed. Bandwidth is about **19.2 TB/s** per GPU. In NVIDIA's NVFP4 format (a 4-bit number format for AI), each GPU claims **50 PFLOPS** for inference and **35 PFLOPS** for training. A PFLOP is a thousand trillion math operations per second.
+- **72 Rubin GPUs.** Each GPU is built from **2 dies** (two silicon pieces working as one chip). Each holds **288 GB of HBM4** memory — [HBM](../../GLOSSARY.md#hbm-high-bandwidth-memory) means [High Bandwidth Memory](../../GLOSSARY.md#hbm-high-bandwidth-memory), memory stacked right next to the chip for speed. Bandwidth is about **19.2 TB/s** per GPU. In NVIDIA's NVFP4 format (a 4-bit number format for AI), each GPU claims **50 PFLOPS** for inference and **35 PFLOPS** for training. A PFLOP is a thousand trillion math operations per second.
 - **36 Vera CPUs.** Each has **88 Olympus Arm cores** and up to **1.5 TB of LPDDR5X** system memory. The CPU is the manager: it runs your code, prepares data, and tells the GPUs what to do.
 - **[NVLink](../../GLOSSARY.md#nvlink) 6 fabric.** Every GPU talks to every other GPU at **3 TB/s**. Across the rack, that is **216 TB/s** of total GPU-to-GPU bandwidth. This is why the rack feels like one computer: no GPU waits long for another GPU's data.
 - **9 switch trays** hold the NVLink switches that route all that traffic.
@@ -50,7 +50,7 @@ flowchart LR
 
 - **72 Instinct MI455X GPUs.** Each holds **432 GB of HBM4** — half again as much memory per GPU as Rubin. AMD claims about **23.3 TB/s** of memory bandwidth and roughly **40 PFLOPS** in FP4. Treat these as claims until independent benchmarks land.
 - **EPYC Venice CPUs.** Familiar x86 server processors. If your team already runs AMD servers, this feels like home.
-- **UALink over Ethernet scale-up.** UALink is an **open standard** for linking GPUs inside a rack — not owned by one vendor. AMD claims around **260 TB/s** of total fabric bandwidth. The bet: open standards let many vendors compete, so prices fall and second sources exist.
+- **[UALink](../../GLOSSARY.md#ualink-ultra-accelerator-link) over Ethernet scale-up.** UALink is an **open standard** for linking GPUs inside a rack — not owned by one vendor. AMD claims around **260 TB/s** of total fabric bandwidth. The bet: open standards let many vendors compete, so prices fall and second sources exist.
 - **Pensando Vulcano network cards** connect racks together.
 - **[ROCm](../../GLOSSARY.md#rocm) open software.** AMD's answer to CUDA. It is open source and improving fast, but the ecosystem — libraries, tuned kernels, engineer familiarity — is still smaller than CUDA's.
 - **Reference design.** AMD designs the blueprint; partners manufacture and support the racks. More choice, but quality and support vary by partner.
@@ -72,7 +72,7 @@ flowchart LR
 | Maturity | Cableless tray design, shipping track record from Blackwell racks | Newer; flyover-cable era ending, partner systems ramping |
 | Cooling / power | Liquid cooling required; very high rack power | Liquid cooling required; very high rack power — compare measured watts, not brochures |
 
-Note **memory**: Helios packs ~50% more HBM per rack. For giant MoE models and million-token contexts, that can mean fewer GPUs per model copy — usually lower cost per answer, if the software can use it well.
+Note **memory**: Helios packs ~50% more HBM per rack. For giant [MoE](../../GLOSSARY.md#moe-mixture-of-experts) models and million-token contexts, that can mean fewer GPUs per model copy — usually lower cost per answer, if the software can use it well.
 
 ## Who picks which?
 
@@ -84,7 +84,7 @@ Note **memory**: Helios packs ~50% more HBM per rack. For giant MoE models and m
 
 **Pick AMD Helios when:**
 
-- Your workload is memory-bound: huge models, long context, big KV caches.
+- Your workload is memory-bound: huge models, long context, big [KV](../../GLOSSARY.md#kv-cache-key-value-cache) caches.
 - You want an open fabric and a second source, so one vendor cannot set your price.
 - Your stack is already ROCm-friendly, or you use frameworks that hide the difference.
 
@@ -96,7 +96,7 @@ Note **memory**: Helios packs ~50% more HBM per rack. For giant MoE models and m
 
 ## And the others?
 
-Google's **TPU (Tensor Processing Unit)** pods power its own models and cloud. Intel's **Gaudi** line targets inference value. Every hyperscaler — Microsoft, Amazon, Meta — also builds **custom silicon** for its own workloads. The pattern is the same everywhere: the rack, the fabric, and the software matter as much as the chip. See the [hardware deep guide](../03-hardware.md) and [providers guide](../10-providers-and-ecosystem.md).
+Google's **[TPU](../../GLOSSARY.md#tpu-tensor-processing-unit) (Tensor Processing Unit)** pods power its own models and cloud. Intel's **Gaudi** line targets inference value. Every hyperscaler — Microsoft, Amazon, Meta — also builds **custom silicon** for its own workloads. The pattern is the same everywhere: the rack, the fabric, and the software matter as much as the chip. See the [hardware deep guide](../03-hardware.md) and [providers guide](../10-providers-and-ecosystem.md).
 
 ## 3 things to remember
 

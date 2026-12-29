@@ -14,9 +14,9 @@ A closed model is a restaurant: you order, they cook, you never see the kitchen.
 
 ## Economics: rent vs own
 
-API pricing is per token, with input, cached input, and output priced separately; output and reasoning tokens usually cost several times input. Self-hosting replaces that with GPU cost: a rented datacenter GPU or your own hardware, plus engineering time.
+[API](../../GLOSSARY.md#api-application-programming-interface) pricing is per token, with input, cached input, and output priced separately; output and reasoning tokens usually cost several times input. Self-hosting replaces that with [GPU](../../GLOSSARY.md#gpu-graphics-processing-unit) cost: a rented datacenter GPU or your own hardware, plus engineering time.
 
-Rough intuition: at low or spiky volume, APIs win — no idle GPUs, no ops. At steady high volume, self-hosting an open model can win big, especially with batching and quantization, because one GPU serves many requests. The crossover depends on utilization: a GPU at 10% utilization is an expensive API; at 80%, it is usually cheap. Always measure cost per successful task, not cost per token — a stronger model that needs one try can beat a cheap model that needs three retries and a human fix.
+Rough intuition: at low or spiky volume, [APIs](../../GLOSSARY.md#api-application-programming-interface) win — no idle [GPUs](../../GLOSSARY.md#gpu-graphics-processing-unit), no ops. At steady high volume, self-hosting an open model can win big, especially with batching and quantization, because one GPU serves many requests. The crossover depends on utilization: a GPU at 10% utilization is an expensive API; at 80%, it is usually cheap. Always measure cost per successful task, not cost per token — a stronger model that needs one try can beat a cheap model that needs three retries and a human fix.
 
 ## Privacy, control, and risk
 
@@ -56,6 +56,6 @@ Plan the exit either way. Keep prompts and evals model-agnostic, hide the provid
 > **3 things to remember**
 > 1. Open-weight ≠ open-source: weights are shared, data and training code usually are not.
 > 2. Compare cost per successful task at your real utilization, not price per token.
-> 3. Mixing frontier API + local SLM behind a router is often the best answer.
+> 3. Mixing frontier API + local [SLM](../../GLOSSARY.md#slm-small-language-model) behind a router is often the best answer.
 
 Deeper: [02 Models](../02-models-llm-slm-local-cloud.md) · [10 Providers and ecosystem](../10-providers-and-ecosystem.md) · [Choosing an LLM](choosing-an-llm.md) · [Glossary](../../GLOSSARY.md)

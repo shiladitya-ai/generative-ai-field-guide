@@ -9,7 +9,7 @@ Do not start with model names. Start with your job.
 ## A simple checklist
 
 1. **The task.** Writing? Coding? Sorting support tickets? One clear job beats "do everything."
-2. **Where it runs.** Must data stay home? Then local or private cloud. Fine to send out? A provider API is simpler.
+2. **Where it runs.** Must data stay home? Then local or private cloud. Fine to send out? A provider [API](../../GLOSSARY.md#api-application-programming-interface) is simpler.
 3. **Size.** Bigger is usually smarter and slower and pricier. Try the smallest model that passes your tests.
 4. **Context window.** How much text must it hold at once? A [context window](../../GLOSSARY.md#context-window) is its desk size. Long documents need a big desk.
 5. **License.** Can you use it in your product? Can you train on its outputs? Read the license before you build on it.

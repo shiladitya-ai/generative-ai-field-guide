@@ -62,7 +62,7 @@ For most teams, this stack is enough:
 Start with files. They are inspectable, diffable, and version-controlled — three properties fancy memory stores struggle to match. Add databases when volume or concurrency demands it, not before.
 
 > **3 things to remember**
-> 1. Four memories: working (context), episodic (what happened), semantic (facts via RAG), procedural (playbooks). Each wants different storage.
+> 1. Four memories: working (context), episodic (what happened), semantic (facts via [RAG](../../GLOSSARY.md#rag-retrieval-augmented-generation)), procedural (playbooks). Each wants different storage.
 > 2. Policy beats storage: what to write, when to read, what to forget — with timestamps and provenance.
 > 3. Memory is an attack surface. Gate writes from untrusted sources, and keep every memory inspectable and deletable.
 

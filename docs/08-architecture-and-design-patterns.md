@@ -16,17 +16,17 @@ flowchart LR
     Harness --> Store["Local store: traces, memory, evals"]
 ```
 Example: SpindleHarness — C#/.NET harness core, Python ML lab, TypeScript/React
-control plane, model on an 8GB laptop GPU. Zero marginal cost, full privacy.
+control plane, model on an 8GB laptop [GPU](../GLOSSARY.md#gpu-graphics-processing-unit). Zero marginal cost, full privacy.
 
 ### B. Cloud AI feature (multi-user product)
-Client → API gateway (auth, rate limits) → orchestration service →
-provider LLM API + RAG service + tool services → observability (traces, cost).
+Client → [API](../GLOSSARY.md#api-application-programming-interface) gateway (auth, rate limits) → orchestration service →
+provider [LLM](../GLOSSARY.md#llm-large-language-model) API + [RAG](../GLOSSARY.md#rag-retrieval-augmented-generation) service + tool services → observability (traces, cost).
 Key concerns: per-tenant budgets, prompt/version management, provider failover.
 
 ### C. Hybrid router / gateway
 One internal gateway fronts local models and multiple providers behind an
 OpenAI-compatible API. Routing policy decides per request by task type,
-privacy class, latency budget, and cost. Example: classification → local SLM;
+privacy class, latency budget, and cost. Example: classification → local [SLM](../GLOSSARY.md#slm-small-language-model);
 architecture review → frontier cloud; provider outage → fallback provider.
 The gateway is where caching, redaction, and cost accounting live — once,
 not per feature team.
@@ -39,7 +39,7 @@ version the index like code.
 
 ### E. Agent platform / control plane
 Stations/agents registered with contracts; control plane manages model
-routing, MCP (Model Context Protocol) servers, approvals, eval gates,
+routing, [MCP](../GLOSSARY.md#mcp-model-context-protocol) (Model Context Protocol) servers, approvals, eval gates,
 schedules/triggers, and audit. Programmatic parity: UI, CLI, REST
 (Representational State Transfer) API, and MCP expose the same operations
 with the same security checks.
@@ -68,7 +68,7 @@ with the same security checks.
 - **Agent without budget**: unbounded loop, unbounded bill.
 - **Training on the eval set**: contamination ([05](05-training-and-fine-tuning.md)).
 - **Memory without governance**: ever-growing, uninspectable, poisonable.
-- **Provider lock-in by accident**: proprietary APIs everywhere, no gateway,
+- **Provider lock-in by accident**: proprietary [APIs](../GLOSSARY.md#api-application-programming-interface) everywhere, no gateway,
   no export path for prompts/evals/data.
 - **Human approval theater**: approving what no human can realistically review
   (10,000-line diffs). Make artifacts reviewable or automate the gate.

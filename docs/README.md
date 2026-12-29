@@ -7,7 +7,7 @@ New to a term? Check the [Glossary](../GLOSSARY.md). Want code? See
 [CONTRIBUTING.md](../CONTRIBUTING.md).
 
 Sister projects by the same author: [SpindleHarness](https://github.com/shiladitya-ai/slm-agent-harness)
-(a local Small Language Model (SLM) agent harness) and
+(a local Small Language Model ([SLM](../GLOSSARY.md#slm-small-language-model)) agent harness) and
 [ai-software-factory](https://github.com/shiladitya-ai/ai-software-factory)
 (a vendor-neutral AI Software Factory reference architecture). This field guide
 explains the concepts those projects apply.
@@ -16,11 +16,11 @@ explains the concepts those projects apply.
 
 Short, visual, analogy-first pages. Read these first, then dive into the numbered guides.
 
-- [LLMs](llms/README.md) — inside a transformer, training journey, KV cache, decoding, open vs closed
+- [LLMs](llms/README.md) — inside a transformer, training journey, [KV](../GLOSSARY.md#kv-cache-key-value-cache) cache, decoding, open vs closed
 - [SLMs](slms/README.md) — quantization, serving, distillation, on-device, evaluation
-- [GPUs](gpus/README.md) — VRAM as desk size, how chips are made, inside a GPU, racks & switches, Rubin vs AMD, CUDA
-- [RAGs](rags/README.md) — vector databases, hybrid search, evaluation, advanced + production RAG
-- [Agents](agents/README.md) — agent loop, tools, MCP, memory, multi-agent, harness/software factory, safety, evals
+- [GPUs](gpus/README.md) — [VRAM](../GLOSSARY.md#vram-video-ram) as desk size, how chips are made, inside a [GPU](../GLOSSARY.md#gpu-graphics-processing-unit), racks & switches, Rubin vs AMD, [CUDA](../GLOSSARY.md#cuda)
+- [RAGs](rags/README.md) — vector databases, hybrid search, evaluation, advanced + production [RAG](../GLOSSARY.md#rag-retrieval-augmented-generation)
+- [Agents](agents/README.md) — agent loop, tools, [MCP](../GLOSSARY.md#mcp-model-context-protocol), memory, multi-agent, harness/software factory, safety, evals
 
 ## The map
 
@@ -39,7 +39,7 @@ Short, visual, analogy-first pages. Read these first, then dive into the numbere
 
 ## Reference shelf
 
-- [Comparisons & decisions](comparisons.md) — 12 decision tables (RAG vs fine-tuning, GGUF vs AWQ vs GPTQ, local vs cloud vs hybrid…) with worked choices.
+- [Comparisons & decisions](comparisons.md) — 12 decision tables (RAG vs fine-tuning, [GGUF](../GLOSSARY.md#gguf) vs [AWQ](../GLOSSARY.md#awq-activation-aware-weight-quantization) vs [GPTQ](../GLOSSARY.md#gptq), local vs cloud vs hybrid…) with worked choices.
 - [Cheat sheets](cheat-sheets.md) — sizing math, quantization ladder, sampling, context budget, harness/eval/provider checklists.
 - [FAQ](faq.md) — 30 questions from "will a 4B model fit 8 GB?" to teacher-data licensing.
 - [References & reading](references.md) — annotated papers, specs, and how to read a model card.
@@ -50,7 +50,7 @@ Short, visual, analogy-first pages. Read these first, then dive into the numbere
 
 ### 1. Beginner — "I want to understand AI"
 1. [01 Foundations](01-foundations.md) — tokens, embeddings, transformers.
-2. [02 Models](02-models-llm-slm-local-cloud.md) — LLM vs SLM, local vs cloud.
+2. [02 Models](02-models-llm-slm-local-cloud.md) — [LLM](../GLOSSARY.md#llm-large-language-model) vs SLM, local vs cloud.
 3. [Glossary](../GLOSSARY.md) — keep it open while reading; every doc links terms there.
 4. [Examples](../examples/README.md) — run `ollama_chat.py` against a local model.
 5. [FAQ](faq.md) — the questions every beginner asks, answered with links deeper.
@@ -59,7 +59,7 @@ Short, visual, analogy-first pages. Read these first, then dive into the numbere
 1. [03 Hardware](03-hardware.md) — size a model for your GPU (Graphics Processing Unit).
 2. [04 Inference and Serving](04-inference-and-serving.md) — Ollama/llama.cpp, quantization.
 3. [02 Models](02-models-llm-slm-local-cloud.md) — pick an open-weight SLM.
-4. [05 Training and Fine-Tuning](05-training-and-fine-tuning.md) — QLoRA on consumer hardware.
+4. [05 Training and Fine-Tuning](05-training-and-fine-tuning.md) — [QLoRA](../GLOSSARY.md#qlora-quantized-low-rank-adaptation) on consumer hardware.
 5. [06 RAG, Context, and Memory](06-rag-context-memory.md) — chat with your documents.
 6. Labs: [01 Local inference benchmark](../labs/01-local-inference-benchmark.md), then [04 QLoRA fine-tune](../labs/04-qlora-fine-tune.md).
 

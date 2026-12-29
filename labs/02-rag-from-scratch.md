@@ -1,6 +1,6 @@
 # Lab 02 — RAG from scratch
 
-**Goal:** build a Retrieval-Augmented Generation (RAG) pipeline end to
+**Goal:** build a Retrieval-Augmented Generation ([RAG](../GLOSSARY.md#rag-retrieval-augmented-generation)) pipeline end to
 end — chunk, embed, retrieve, rerank, ground, cite — and measure
 retrieval quality with your own eyes before trusting any framework.
 
@@ -50,7 +50,7 @@ reranking, grounding*.
    inventing.
 
 6. **Break it on purpose.** Ask with synonyms the corpus never uses
-   ("VRAM" vs "video memory"), with typos, and with two-hop questions
+   ("[VRAM](../GLOSSARY.md#vram-video-ram)" vs "video memory"), with typos, and with two-hop questions
    needing two documents. Record which failure is retrieval, which is
    generation. They have different fixes.
 
@@ -66,8 +66,8 @@ reranking, grounding*.
 ## Expected observations
 
 - Semantic embeddings beat bag-of-words on synonym questions and lose
-  surprisingly often on exact identifiers (error codes, API names) —
-  which is why production systems use **hybrid search** (vector + BM25).
+  surprisingly often on exact identifiers (error codes, [API](../GLOSSARY.md#api-application-programming-interface) names) —
+  which is why production systems use **hybrid search** (vector + [BM25](../GLOSSARY.md#bm25-best-matching-25)).
 - Smaller chunks retrieve precisely but can sever the sentence that
   answers the question; overlap and heading-aware chunking mitigate.
 - Citation instructions help, but models still miscite; verification

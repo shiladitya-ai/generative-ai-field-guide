@@ -5,7 +5,7 @@ Meaning-based search is brilliant at paraphrases and terrible at exact strings. 
 The fix is to hire two librarians and a judge:
 
 - **Dense search** (embeddings) finds passages with similar *meaning*.
-- **Keyword search** (BM25) finds passages with the exact *words* — names, IDs, codes, rare terms.
+- **Keyword search** ([BM25](../../GLOSSARY.md#bm25-best-matching-25)) finds passages with the exact *words* — names, IDs, codes, rare terms.
 - A **reranker** reads the combined candidates carefully and picks the true best few.
 
 ![Diagram: dense and keyword search lists fused, then reranked to the final top passages](../../assets/hybrid-search.svg)
@@ -41,7 +41,7 @@ The standard funnel:
 2. The reranker scores all 50 pairs — still fast, because 50 is small.
 3. The top **5** go into the prompt.
 
-In the example above, the reranker reads chunk B and sees it literally resolves `ERR-4021` during checkout, so B jumps to first place where it belongs. [Reranking](../../GLOSSARY.md#reranking) is usually the single cheapest quality upgrade in a RAG system: no re-indexing, just one extra model call on a short list.
+In the example above, the reranker reads chunk B and sees it literally resolves `ERR-4021` during checkout, so B jumps to first place where it belongs. [Reranking](../../GLOSSARY.md#reranking) is usually the single cheapest quality upgrade in a [RAG](../../GLOSSARY.md#rag-retrieval-augmented-generation) system: no re-indexing, just one extra model call on a short list.
 
 ```mermaid
 flowchart LR
@@ -57,7 +57,7 @@ flowchart LR
 
 Sometimes users ask vague, misspelled, or multi-part questions. Three helpers:
 
-- **Query rewriting:** an LLM cleans the question up first — expanding abbreviations, adding context from the chat history ("what about the second one?" becomes a standalone question).
+- **Query rewriting:** an [LLM](../../GLOSSARY.md#llm-large-language-model) cleans the question up first — expanding abbreviations, adding context from the chat history ("what about the second one?" becomes a standalone question).
 - **Multi-query:** generate 3–4 phrasings of the question, search with each, fuse the results. More nets catch more fish.
 - **[HyDE](../../GLOSSARY.md#hyde-hypothetical-document-embeddings)** (Hypothetical Document Embeddings): ask the model to *invent* a plausible answer paragraph, embed that, and search with it. A fake answer often sits closer to the real passage than the question does. Powerful, but it can also drift toward the model's imagination — measure it.
 

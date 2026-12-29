@@ -2,7 +2,7 @@
 
 ## The one-picture idea
 
-An LLM is a giant generalist. It knows a bit of everything. An **SLM (Small Language Model)** is a pocket specialist. It knows less overall. But for one known job, it can be just as good, and much easier to carry.
+An [LLM](../../GLOSSARY.md#llm-large-language-model) is a giant generalist. It knows a bit of everything. An **[SLM](../../GLOSSARY.md#slm-small-language-model) (Small Language Model)** is a pocket specialist. It knows less overall. But for one known job, it can be just as good, and much easier to carry.
 
 ![A small model living on your laptop](../../assets/slm-on-laptop.svg)
 
@@ -23,11 +23,12 @@ An LLM is a giant generalist. It knows a bit of everything. An **SLM (Small Lang
 | [Run an SLM locally](run-an-slm-locally.md) | How do I try one on my own computer? |
 | [Fine-tune an SLM](fine-tune-an-slm.md) | How do I teach it my exact job? |
 | [SLM vs LLM](slm-vs-llm.md) | Which one does my job need? |
-| [Quantization deep dive](quantization-deep-dive.md) | GGUF Q4_K_M decoded, size tables vs 8 GB VRAM |
-| [Serving an SLM](serving-an-slm.md) | Ollama, llama.cpp, vLLM, local API, offload |
+| [Quantization deep dive](quantization-deep-dive.md) | [GGUF](../../GLOSSARY.md#gguf) Q4_K_M decoded, size tables vs 8 GB [VRAM](../../GLOSSARY.md#vram-video-ram) |
+| [Serving an SLM](serving-an-slm.md) | Ollama, llama.cpp, [vLLM](../../GLOSSARY.md#vllm), local [API](../../GLOSSARY.md#api-application-programming-interface), offload |
 | [Distillation and teacher data](distillation-and-teacher-data.md) | Verified lessons from a big model, license-safe |
-| [SLM on device](slm-on-device.md) | Phone, laptop, NPU, privacy, hybrid routing |
+| [SLM on device](slm-on-device.md) | Phone, laptop, [NPU](../../GLOSSARY.md#npu-neural-processing-unit), privacy, hybrid routing |
 | [Evaluating an SLM](evaluating-an-slm.md) | Golden tasks, gates, copyable scorecard |
+| [Fine-tuning deep dive](finetuning/README.md) | [LoRA](../../GLOSSARY.md#lora-low-rank-adaptation)/QLoRA, datasets, training runs, stack, merging & export |
 
 Deep version: [02 Models](../02-models-llm-slm-local-cloud.md). Terms: [Glossary](../../GLOSSARY.md).
 

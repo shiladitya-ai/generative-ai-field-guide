@@ -6,7 +6,7 @@
 > Terms in **bold** are defined in the [Glossary](../GLOSSARY.md).
 
 **Inference** is running a trained model to get outputs. **Serving** is
-exposing it reliably (API (Application Programming Interface), queueing,
+exposing it reliably ([API](../GLOSSARY.md#api-application-programming-interface) (Application Programming Interface), queueing,
 batching, metrics) to callers.
 
 ```mermaid
@@ -24,16 +24,16 @@ flowchart LR
 
 | Tool | What it is | Best for |
 |------|-----------|----------|
-| **llama.cpp** | C/C++ engine; GGUF format; CPU/GPU/Metal/Vulkan | Maximum portability, embedding in apps |
+| **llama.cpp** | C/C++ engine; [GGUF](../GLOSSARY.md#gguf) format; [CPU](../GLOSSARY.md#cpu-central-processing-unit)/GPU/Metal/Vulkan | Maximum portability, embedding in apps |
 | **Ollama** | Friendly wrapper over llama.cpp + model registry + HTTP API | Local dev: `ollama run <model>` |
 | **LM Studio** | Desktop GUI (Graphical User Interface) over llama.cpp/MLX | Exploring models interactively |
-| **vLLM** | High-throughput server; PagedAttention; continuous batching | Serving many concurrent users on GPUs |
-| **TGI** (Text Generation Inference) | Hugging Face serving stack | Hugging Face ecosystem deployments |
-| **MLX** | Apple Silicon framework + `mlx-lm` | Mac-native inference and fine-tuning |
-| **ONNX Runtime / TensorRT-LLM** | Optimized graph compilers/runtimes | Production latency-critical serving |
+| **[vLLM](../GLOSSARY.md#vllm)** | High-throughput server; [PagedAttention](../GLOSSARY.md#pagedattention); continuous batching | Serving many concurrent users on [GPUs](../GLOSSARY.md#gpu-graphics-processing-unit) |
+| **[TGI](../GLOSSARY.md#tgi-text-generation-inference)** (Text Generation Inference) | Hugging Face serving stack | Hugging Face ecosystem deployments |
+| **[MLX](../GLOSSARY.md#mlx)** | Apple Silicon framework + `mlx-lm` | Mac-native inference and fine-tuning |
+| **[ONNX](../GLOSSARY.md#onnx-open-neural-network-exchange) Runtime / TensorRT-LLM** | Optimized graph compilers/runtimes | Production latency-critical serving |
 
 Example choice: prototype with Ollama; embed llama.cpp when shipping a desktop
-app; move to vLLM when 50 concurrent users share one GPU.
+app; move to vLLM when 50 concurrent users share one [GPU](../GLOSSARY.md#gpu-graphics-processing-unit).
 
 ## Quantization: smaller weights, tiny quality cost
 
@@ -43,13 +43,13 @@ app; move to vLLM when 50 concurrent users share one GPU.
 | Format | Where | Notes |
 |--------|-------|-------|
 | **GGUF** | llama.cpp/Ollama/LM Studio | Single-file format; levels like Q4_K_M, Q5_K_M, Q8_0 |
-| **AWQ** (Activation-aware Weight Quantization) | vLLM etc. | 4-bit, protects salient weights |
-| **GPTQ** | GPU servers | Older 4-bit post-training method |
-| **FP8 / INT8** | Datacenter GPUs | Near-lossless, needs hardware support |
+| **[AWQ](../GLOSSARY.md#awq-activation-aware-weight-quantization)** (Activation-aware Weight Quantization) | vLLM etc. | 4-bit, protects salient weights |
+| **[GPTQ](../GLOSSARY.md#gptq)** | GPU servers | Older 4-bit post-training method |
+| **[FP8](../GLOSSARY.md#fp8-8-bit-floating-point) / [INT8](../GLOSSARY.md#int8)** | Datacenter GPUs | Near-lossless, needs hardware support |
 | **MLX quant** | Apple Silicon | 4/8-bit for unified memory |
 
 Reading a name: `Q4_K_M` ≈ 4-bit, K-quant scheme, Medium variant. Rule of
-thumb: Q4_K_M for tight VRAM (Video RAM), Q5/Q6 when you have headroom, Q8
+thumb: Q4_K_M for tight [VRAM](../GLOSSARY.md#vram-video-ram) (Video RAM), Q5/Q6 when you have headroom, Q8
 when quality matters more than size. Always eval *your* task at the chosen
 quantization — a code-repair model can lose more from quantization than a
 chat model does.
@@ -61,8 +61,8 @@ The model outputs probabilities; **sampling** picks the next token.
 | Parameter | Effect | Example setting |
 |-----------|--------|-----------------|
 | **Temperature** | Randomness: 0 = greedy/deterministic-ish | 0–0.2 for tools/code; 0.7–1.0 for brainstorming |
-| **Top-p** (nucleus) | Only consider tokens covering p of probability mass | 0.9 |
-| **Top-k** | Only consider k most likely tokens | 40 |
+| **[Top-p](../GLOSSARY.md#top-p-nucleus-sampling)** (nucleus) | Only consider tokens covering p of probability mass | 0.9 |
+| **[Top-k](../GLOSSARY.md#top-k)** | Only consider k most likely tokens | 40 |
 | **Max tokens** | Hard cap on output length | 1,024 for a tool call; prevents runaway verbosity |
 | **Stop sequences** | Strings that end generation | `"\n\n"` for single-paragraph answers |
 | **Seed** | Reproducibility where supported | Fixed seed in evals |
@@ -85,7 +85,7 @@ scored 0/3 — then a deterministic verifier (does it compile?) decides acceptan
   latency drops even if total time is identical.
 - **Continuous batching** (vLLM): new requests join the running batch each
   step; throughput multiplies under concurrency.
-- **TTFT** (Time To First Token): prompt processing + queueing. Dominated by
+- **[TTFT](../GLOSSARY.md#ttft-time-to-first-token)** (Time To First Token): prompt processing + queueing. Dominated by
   prompt length (prefill) — long "thinking" modes inflate it.
 - **Tok/s** (tokens per second): decode speed; bandwidth-bound ([03](03-hardware.md)).
 - **Measure honestly**: report median + p95, state context length, quantization,

@@ -1,6 +1,6 @@
 # RAG Evaluation — Grade the Librarian and the Writer Separately
 
-A RAG answer can be wrong in two completely different ways. The librarian fetched the wrong pages. Or the writer read the right pages and still made things up. If you only score final answers, you cannot tell which half to fix — so evaluation splits the system in two and grades each half on its own report card.
+A [RAG](../../GLOSSARY.md#rag-retrieval-augmented-generation) answer can be wrong in two completely different ways. The librarian fetched the wrong pages. Or the writer read the right pages and still made things up. If you only score final answers, you cannot tell which half to fix — so evaluation splits the system in two and grades each half on its own report card.
 
 Think of a restaurant: bad food could mean bad ingredients arrived, or a good ingredient was cooked badly. You would not fix the chef for a delivery problem.
 

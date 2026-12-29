@@ -80,7 +80,7 @@ repo secrets."* Defenses in depth:
 
 - **Guardrails**: input/output filters (content policy, format, toxicity),
   plus structural guardrails (schemas, budgets, approvals) — structural first.
-- **PII** (Personally Identifiable Information): detect/redact before sending
+- **[PII](../GLOSSARY.md#pii-personally-identifiable-information)** (Personally Identifiable Information): detect/redact before sending
   to providers; data-residency and retention terms in
   [10 Providers](10-providers-and-ecosystem.md).
 - **Secrets**: keys in environment/secret managers, never in prompts, repos,
@@ -90,9 +90,9 @@ repo secrets."* Defenses in depth:
 
 ## Observability
 
-Trace every run: prompt/model/prompt-version, tokens in/out, TTFT
+Trace every run: prompt/model/prompt-version, tokens in/out, [TTFT](../GLOSSARY.md#ttft-time-to-first-token)
 (Time To First Token), tok/s, tool calls, verifier results, cost, outcome.
-Use **OpenTelemetry** conventions so traces export to standard tooling.
+Use **[OpenTelemetry](../GLOSSARY.md#opentelemetry)** conventions so traces export to standard tooling.
 Dashboards that matter: success rate by station, tokens per accepted change,
 cost per outcome, p50/p95 latency, escalation rate, eval-gate history.
 A trace you can't replay is a story, not evidence.

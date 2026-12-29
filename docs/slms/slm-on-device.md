@@ -6,9 +6,9 @@ Cloud AI is a power station: huge, shared, far away. [On-device AI](../../GLOSSA
 
 ## Where the model runs: CPU, GPU, NPU
 
-- **CPU** — runs anything, slowly. Fine for tiny models and background tasks.
-- **GPU** — the laptop workhorse. Our 8 GB example GPU runs a 4B model at reading-plus speed.
-- **[NPU (Neural Processing Unit)](../../GLOSSARY.md#npu-neural-processing-unit)** — a chip built only for AI math, common in phones and new laptops. Very power-efficient, but each vendor's NPU speaks its own software dialect, so model support varies.
+- **[CPU](../../GLOSSARY.md#cpu-central-processing-unit)** — runs anything, slowly. Fine for tiny models and background tasks.
+- **[GPU](../../GLOSSARY.md#gpu-graphics-processing-unit)** — the laptop workhorse. Our 8 GB example GPU runs a 4B model at reading-plus speed.
+- **[NPU (Neural Processing Unit)](../../GLOSSARY.md#npu-neural-processing-unit)** — a chip built only for AI math, common in phones and new laptops. Very power-efficient, but each vendor's [NPU](../../GLOSSARY.md#npu-neural-processing-unit) speaks its own software dialect, so model support varies.
 
 In practice, frameworks pick the best available chip and fall back gracefully. Your job is choosing a model size the device can feed.
 
@@ -18,14 +18,14 @@ Generating a token means reading the model's weights. So speed ≈ [memory bandw
 
 ## Unified memory changes the game
 
-On Apple silicon, CPU and GPU share one pool of [unified memory](../../GLOSSARY.md#unified-memory). A 32 GB Mac can hold a model that needs 24 GB — no separate VRAM wall. The trade: that memory is shared with everything else, and bandwidth is lower than a big discrete GPU. Big models fit; they just read slower. On our Windows example (8 GB VRAM + 32 GB RAM), the wall is real: what does not fit in VRAM spills to slower RAM.
+On Apple silicon, CPU and GPU share one pool of [unified memory](../../GLOSSARY.md#unified-memory). A 32 GB Mac can hold a model that needs 24 GB — no separate [VRAM](../../GLOSSARY.md#vram-video-ram) wall. The trade: that memory is shared with everything else, and bandwidth is lower than a big discrete GPU. Big models fit; they just read slower. On our Windows example (8 GB VRAM + 32 GB RAM), the wall is real: what does not fit in VRAM spills to slower RAM.
 
 ## Why bother? Four wins
 
 1. **Privacy.** Health notes, private code, family photos — processed locally, nothing uploaded. [PII](../../GLOSSARY.md#pii-personally-identifiable-information) never leaves the device.
 2. **Offline.** Planes, tunnels, rural sites, disaster zones. The model works with zero signal.
 3. **Latency.** No network round trip. First token in milliseconds, which matters for voice and autocomplete.
-4. **Cost.** No per-token bill. A million local tokens cost electricity, not API fees.
+4. **Cost.** No per-token bill. A million local tokens cost electricity, not [API](../../GLOSSARY.md#api-application-programming-interface) fees.
 
 ## The costs: battery and heat
 
@@ -33,7 +33,7 @@ AI math is hungry. Sustained generation warms phones and triggers [thermal throt
 
 ## The hybrid pattern: local first, cloud when needed
 
-The winning architecture is usually both. A [model router](../../GLOSSARY.md#model-router) sends easy, private, urgent work to the local SLM and hard reasoning to the cloud:
+The winning architecture is usually both. A [model router](../../GLOSSARY.md#model-router) sends easy, private, urgent work to the local [SLM](../../GLOSSARY.md#slm-small-language-model) and hard reasoning to the cloud:
 
 ```mermaid
 flowchart LR

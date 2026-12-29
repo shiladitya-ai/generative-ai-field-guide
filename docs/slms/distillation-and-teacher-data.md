@@ -31,7 +31,7 @@ Expect to throw away a lot. Keeping 1,000 verified examples beats training on 10
 
 [Licensing of model outputs](../../GLOSSARY.md#licensing-of-model-outputs) is a real constraint, not fine print:
 
-- Many **closed-model** terms forbid using outputs to train competing models. Distilling a closed frontier model into your published SLM can violate those terms.
+- Many **closed-model** terms forbid using outputs to train competing models. Distilling a closed frontier model into your published [SLM](../../GLOSSARY.md#slm-small-language-model) can violate those terms.
 - **Open-weight teachers** under permissive licenses (Apache 2.0, MIT) are the safer path: the license travels with the model, and distillation is generally allowed. Still read the exact license and the hosting provider's terms.
 - Employer tools are not personal teachers. Keep work accounts and personal projects separate.
 
@@ -55,7 +55,7 @@ Goal: given a broken C# file and compiler errors, output the root cause and a fi
 
 1. **Generate tasks.** A script creates 50 broken projects across 10 break categories — these become the held-out golden set. Locked away.
 2. **Teacher data.** An open-weight teacher generates *different* broken files plus fixes. Each fix is verified by actually running the build. Only green builds survive.
-3. **Train.** Fine-tune the 4B student (QLoRA fits on an 8 GB laptop GPU) on ~2,000 verified examples in the exact output format the tool expects.
+3. **Train.** Fine-tune the 4B student ([QLoRA](../../GLOSSARY.md#qlora-quantized-low-rank-adaptation) fits on an 8 GB laptop [GPU](../../GLOSSARY.md#gpu-graphics-processing-unit)) on ~2,000 verified examples in the exact output format the tool expects.
 4. **Gate.** Run the frozen 50 golden tasks. Ship only if the student matches or beats the base model's score — and fixes the category the base model scored 0/5 on.
 
 Notice what made this work: verification by compiler, format matched to the tool, and an exam the student never studied.

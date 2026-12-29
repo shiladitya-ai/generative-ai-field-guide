@@ -1,7 +1,7 @@
 # C# + Ollama: local chat from .NET
 
 A minimal console program that chats with a **local** model through
-[Ollama](https://ollama.com)'s HTTP API — `HttpClient` and
+[Ollama](https://ollama.com)'s HTTP [API](../../GLOSSARY.md#api-application-programming-interface) — `HttpClient` and
 `System.Text.Json` only, **zero NuGet dependencies**, .NET 8+.
 
 Concept: local inference and serving
@@ -55,7 +55,7 @@ Expected output: the model's answer, then a timing line such as
   contract cloud providers use; local vs cloud is a base-URL decision
   (see [docs/02](../../docs/02-models-llm-slm-local-cloud.md)).
 - **Sampling + context options** — `temperature 0.2` for factual answers;
-  `num_ctx 16384` sizes the KV cache explicitly instead of accepting a
+  `num_ctx 16384` sizes the [KV](../../GLOSSARY.md#kv-cache-key-value-cache) cache explicitly instead of accepting a
   silent default (memory math: [`../model_size_calculator.py`](../model_size_calculator.py)).
 - **Honest metrics** — Ollama returns nanosecond timings; the program
   derives prefill latency (≈ time-to-first-token) and decode tok/s,

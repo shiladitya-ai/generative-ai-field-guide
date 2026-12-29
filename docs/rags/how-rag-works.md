@@ -3,7 +3,7 @@
 
 ![Animation: the RAG pipeline, documents to cited answer](../../assets/rag-pipeline.gif)
 
-**RAG (Retrieval-Augmented Generation)** sounds complex. It is really just a librarian and a writer working together. The librarian finds the right pages. The writer turns them into an answer.
+**[RAG](../../GLOSSARY.md#rag-retrieval-augmented-generation) (Retrieval-Augmented Generation)** sounds complex. It is really just a librarian and a writer working together. The librarian finds the right pages. The writer turns them into an answer.
 
 ![RAG as an open-book exam: find the page, then answer](../../assets/rag-open-book.svg)
 

@@ -1,7 +1,7 @@
 # 06 · RAG, Context, and Memory
 
 
-> **In simple words:** RAG is an open-book exam. Instead of memorizing your documents, the model looks up the right pages and answers with citations.
+> **In simple words:** [RAG](../GLOSSARY.md#rag-retrieval-augmented-generation) is an open-book exam. Instead of memorizing your documents, the model looks up the right pages and answers with citations.
 
 > Terms in **bold** are defined in the [Glossary](../GLOSSARY.md).
 
@@ -35,7 +35,7 @@ flowchart LR
    **vector database** or library.
 4. **Retrieval**: embed the question, fetch top-k nearest chunks.
    **Hybrid search** combines vector similarity with keyword search
-   (BM25) — keywords win on exact identifiers like `CS8803` or error codes,
+   ([BM25](../GLOSSARY.md#bm25-best-matching-25)) — keywords win on exact identifiers like `CS8803` or error codes,
    vectors win on paraphrase. Production systems usually use both.
 5. **Reranking**: a cross-encoder **reranker** re-scores top candidates
    against the question; big precision gain, small cost.

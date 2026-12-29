@@ -17,7 +17,7 @@ ollama run qwen3:4b      # start chatting
 
 That is it. Type a question. The answer streams in, word by word, computed on your own machine. Press Ctrl+D to stop. Your text went nowhere. There is no account and no bill.
 
-Want your own program to call it? Ollama also serves a local API at `http://localhost:11434`. See the [examples](../../examples/README.md).
+Want your own program to call it? Ollama also serves a local [API](../../GLOSSARY.md#api-application-programming-interface) at `http://localhost:11434`. See the [examples](../../examples/README.md).
 
 ## What happens, step by step
 
@@ -35,12 +35,12 @@ The model file sits on your disk. When you run it, it loads into [VRAM](../../GL
 
 Rule of thumb: a quantized model needs about 0.6 GB per billion parameters, plus room for context.
 
-| Model size | Memory needed | Fits on 8 GB GPU? |
+| Model size | Memory needed | Fits on 8 GB [GPU](../../GLOSSARY.md#gpu-graphics-processing-unit)? |
 |---|---|---|
 | 1B | ~1 GB | Easily |
 | 4B | ~3 GB | Yes, comfortably |
 | 8B | ~5-6 GB | Yes, with care |
-| 14B | ~9-10 GB | No. Use CPU or a smaller quant. |
+| 14B | ~9-10 GB | No. Use [CPU](../../GLOSSARY.md#cpu-central-processing-unit) or a smaller quant. |
 
 No graphics card? It still runs on the CPU, just slower. A small model on CPU is fine for learning.
 

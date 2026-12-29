@@ -13,7 +13,7 @@ The [KV cache (Key-Value Cache)](../../GLOSSARY.md#kv-cache-key-value-cache) is 
 Generation has two phases, together called [prefill and decode](../../GLOSSARY.md#prefill-and-decode):
 
 - **Prefill:** your whole prompt is processed in parallel. This is compute-heavy and sets the [time to first token](../../GLOSSARY.md#ttft-time-to-first-token). A 100k-token prompt can take seconds before anything appears.
-- **Decode:** new tokens are produced one at a time. Each step reads all the model weights and the whole KV cache from memory, so decode is memory-bandwidth-bound. This sets your [tokens per second](../../GLOSSARY.md#tokens-per-second-tok-s).
+- **Decode:** new tokens are produced one at a time. Each step reads all the model weights and the whole [KV](../../GLOSSARY.md#kv-cache-key-value-cache) cache from memory, so decode is memory-bandwidth-bound. This sets your [tokens per second](../../GLOSSARY.md#tokens-per-second-tok-s).
 
 That split explains a common surprise: pasting a huge document makes the first token slow, and then every following token is also slower, because the notebook it must scan is bigger.
 
@@ -27,7 +27,7 @@ Worked example, a typical 8B model: 32 layers, 8 KV heads (GQA), head dimension 
 - At 8k context: ≈ **1 GB**
 - At 128k context: ≈ **16 GB** — more than the 4-bit weights of the model itself (~4.5 GB)
 
-Without GQA (32 KV heads instead of 8), multiply by four: 64 GB at 128k. That is why GQA exists. It is also why "1M context" marketing needs care: the cache for one such request can exceed a whole GPU, so providers limit concurrency, charge more, or compress aggressively. [Long context](../../GLOSSARY.md#long-context) is never free; you pay in memory, latency, and price per token.
+Without GQA (32 KV heads instead of 8), multiply by four: 64 GB at 128k. That is why GQA exists. It is also why "1M context" marketing needs care: the cache for one such request can exceed a whole [GPU](../../GLOSSARY.md#gpu-graphics-processing-unit), so providers limit concurrency, charge more, or compress aggressively. [Long context](../../GLOSSARY.md#long-context) is never free; you pay in memory, latency, and price per token.
 
 Quality also drops before the desk is full: models show [lost in the middle](../../GLOSSARY.md#lost-in-the-middle) effects and [context rot](../../GLOSSARY.md#context-rot), where relevant facts buried in a huge prompt get used less reliably.
 

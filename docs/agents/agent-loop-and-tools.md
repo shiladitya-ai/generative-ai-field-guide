@@ -65,7 +65,7 @@ So harness code should catch tool failures and return them as text the model can
 
 ## Stopping: budgets and loop guards
 
-An agent that cannot stop is a liability with an API key. Every serious harness enforces:
+An agent that cannot stop is a liability with an [API](../../GLOSSARY.md#api-application-programming-interface) key. Every serious harness enforces:
 
 - **Step budget:** max tool calls (say 30). Hit it → stop and report progress.
 - **Token/cost budget:** max spend per run. Agents can burn $10 discovering a $0.10 answer.

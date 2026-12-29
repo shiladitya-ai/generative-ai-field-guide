@@ -2,7 +2,7 @@
 
 ## Start with an analogy
 
-A fresh SLM is a smart new hire. It knows the field, but not your job. Fine-tuning is training week. You show it examples of your work, done your way. It comes back doing the job your way.
+A fresh [SLM](../../GLOSSARY.md#slm-small-language-model) is a smart new hire. It knows the field, but not your job. Fine-tuning is training week. You show it examples of your work, done your way. It comes back doing the job your way.
 
 The real term is [fine-tuning](../../GLOSSARY.md#fine-tuning). You keep training the model, a little, on your examples.
 
@@ -13,7 +13,7 @@ The real term is [fine-tuning](../../GLOSSARY.md#fine-tuning). You keep training
 3. **Test honestly.** Run the tuned model on cases it never saw. Compare with before.
 4. **Ship it.** Merge the adapter in, shrink the file, run it locally like any SLM.
 
-The popular recipe is [QLoRA](../../GLOSSARY.md#qlora-quantized-low-rank-adaptation). In plain words: squeeze the base model small so it fits your GPU, then train only the tiny adapter on top. A laptop graphics card can do it.
+The popular recipe is [QLoRA](../../GLOSSARY.md#qlora-quantized-low-rank-adaptation). In plain words: squeeze the base model small so it fits your [GPU](../../GLOSSARY.md#gpu-graphics-processing-unit), then train only the tiny adapter on top. A laptop graphics card can do it.
 
 ```mermaid
 flowchart LR

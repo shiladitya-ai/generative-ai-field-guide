@@ -138,6 +138,18 @@
     ]
   },
   {
+    "term": "API",
+    "full_form_or_null": "Application Programming Interface",
+    "category": "providers-formats",
+    "definition": "The contract one program uses to call another: endpoints, inputs, outputs, errors. Most model access is an API call with tokens in and tokens out.",
+    "example": "Your app sends messages to a chat API and streams tokens back.",
+    "see_also": [
+      "OpenAI-Compatible API",
+      "Provider",
+      "Rate Limit"
+    ]
+  },
+  {
     "term": "Approval Gate",
     "full_form_or_null": null,
     "category": "agents",
@@ -620,6 +632,18 @@
     "see_also": [
       "Interposer",
       "HBM (High Bandwidth Memory)"
+    ]
+  },
+  {
+    "term": "CPU",
+    "full_form_or_null": "Central Processing Unit",
+    "category": "hardware",
+    "definition": "The general-purpose processor running your operating system and application logic: few fast, flexible cores, unlike a GPU's thousands of simple ones.",
+    "example": "The CPU tokenizes, schedules, and launches GPU kernels.",
+    "see_also": [
+      "GPU (Graphics Processing Unit)",
+      "CUDA",
+      "NPU (Neural Processing Unit)"
     ]
   },
   {
@@ -1149,6 +1173,19 @@
     "example": "GPTQ 4-bit builds are common for GPU serving with vLLM or TGI.",
     "see_also": [
       "AWQ"
+    ]
+  },
+  {
+    "term": "GPU",
+    "full_form_or_null": "Graphics Processing Unit",
+    "category": "hardware",
+    "definition": "A processor with thousands of simple cores built for parallel math. The engine behind LLM training and inference, sized by VRAM and memory bandwidth.",
+    "example": "An 8 GB laptop GPU runs a quantized 9B model at reading speed.",
+    "see_also": [
+      "VRAM (Video RAM)",
+      "CUDA",
+      "Tensor Core",
+      "HBM (High Bandwidth Memory)"
     ]
   },
   {

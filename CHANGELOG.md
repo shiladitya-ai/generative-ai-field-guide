@@ -59,6 +59,12 @@ version for corrections.
   approvals, evaluating agents — 6 diagrams + animated agent-loop GIF.
 - Glossary grown to 311 terms.
 
+- Fine-tuning deep-dive subfolder under docs/slms (7 pages: LoRA/QLoRA,
+  dataset design, training-run anatomy, SFT vs preference, stack,
+  merging/export) with diagrams and animated loss curve.
+- Glossary cross-references: first use of each abbreviation in every page
+  now links to its glossary card. Glossary grown to 314 terms (GPU/CPU/API).
+
 ### Fixed
 
 - Glossary alphabetical ordering (three entries) and `.gitignore` no longer

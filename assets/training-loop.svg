@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" font-family="Segoe UI, Arial, sans-serif"><rect width="1200" height="675" rx="24" fill="#0f172a"/>
+<text x="56" y="72" font-size="40" font-weight="700" fill="#f8fafc">Anatomy of a training run</text><text x="56" y="114" font-size="23" fill="#cbd5e1">Batches in, loss down, checkpoints saved, gate at the end.</text>
+<rect x="40" y="250" width="133" height="170" rx="16" fill="#2563eb"/><text x="106.5" y="331.0" font-size="23" font-weight="700" fill="#fff" text-anchor="middle">Batches</text><text x="106.5" y="365.0" font-size="17" fill="#e0f2fe" text-anchor="middle">packed sequences</text>
+<path d="M 177 335 L 211 335" stroke="#facc15" stroke-width="7"/><polygon points="211,324 211,346 233,335" fill="#facc15"/>
+<rect x="237" y="250" width="133" height="170" rx="16" fill="#7c3aed"/><text x="303.5" y="331.0" font-size="23" font-weight="700" fill="#fff" text-anchor="middle">Forward</text><text x="303.5" y="365.0" font-size="17" fill="#e0f2fe" text-anchor="middle">predict tokens</text>
+<path d="M 374 335 L 408 335" stroke="#facc15" stroke-width="7"/><polygon points="408,324 408,346 430,335" fill="#facc15"/>
+<rect x="434" y="250" width="133" height="170" rx="16" fill="#db2777"/><text x="500.5" y="331.0" font-size="23" font-weight="700" fill="#fff" text-anchor="middle">Loss</text><text x="500.5" y="365.0" font-size="17" fill="#e0f2fe" text-anchor="middle">how wrong</text>
+<path d="M 571 335 L 605 335" stroke="#facc15" stroke-width="7"/><polygon points="605,324 605,346 627,335" fill="#facc15"/>
+<rect x="631" y="250" width="133" height="170" rx="16" fill="#ea580c"/><text x="697.5" y="331.0" font-size="23" font-weight="700" fill="#fff" text-anchor="middle">Backward</text><text x="697.5" y="365.0" font-size="17" fill="#e0f2fe" text-anchor="middle">gradients flow</text>
+<path d="M 768 335 L 802 335" stroke="#facc15" stroke-width="7"/><polygon points="802,324 802,346 824,335" fill="#facc15"/>
+<rect x="828" y="250" width="133" height="170" rx="16" fill="#0891b2"/><text x="894.5" y="331.0" font-size="23" font-weight="700" fill="#fff" text-anchor="middle">Checkpoint</text><text x="894.5" y="365.0" font-size="17" fill="#e0f2fe" text-anchor="middle">save adapter</text>
+<path d="M 965 335 L 999 335" stroke="#facc15" stroke-width="7"/><polygon points="999,324 999,346 1021,335" fill="#facc15"/>
+<rect x="1025" y="250" width="133" height="170" rx="16" fill="#059669"/><text x="1091.5" y="331.0" font-size="23" font-weight="700" fill="#fff" text-anchor="middle">Gate</text><text x="1091.5" y="365.0" font-size="17" fill="#e0f2fe" text-anchor="middle">held-out eval</text>
+<text x="56" y="632" font-size="21" fill="#94a3b8">LR = Learning Rate. Healthy loss falls fast, then flattens. Rising eval loss means overfitting.</text></svg>

@@ -4,7 +4,7 @@
 
 Think of a phone keyboard that suggests the next word. Now imagine it read a whole library first. It got very, very good at guessing what word comes next.
 
-That is an **LLM (Large Language Model)**. It reads your text. It guesses the next small piece of text. Then it guesses again. And again. A full answer is just many small guesses in a row.
+That is an **[LLM](../../GLOSSARY.md#llm-large-language-model) (Large Language Model)**. It reads your text. It guesses the next small piece of text. Then it guesses again. And again. A full answer is just many small guesses in a row.
 
 ![How an LLM writes, one token at a time](../../assets/llm-next-token.svg)
 
@@ -19,8 +19,8 @@ The small pieces are called [tokens](../../GLOSSARY.md#token). A token is often 
 | [How LLMs work](how-llms-work.md) | What happens inside, in plain words? |
 | [Local vs cloud LLMs](local-vs-cloud-llms.md) | Should the model run on my computer, or on a provider's? |
 | [Choosing an LLM](choosing-an-llm.md) | How do I pick one without guessing? |
-| [Inside a transformer](inside-a-transformer.md) | Components picture: embedding, attention, MLP, logits |
-| [How LLMs are trained](how-llms-are-trained.md) | Data to pretraining to SFT to RLHF/RLVR journey |
+| [Inside a transformer](inside-a-transformer.md) | Components picture: embedding, attention, [MLP](../../GLOSSARY.md#ffn-feed-forward-network), logits |
+| [How LLMs are trained](how-llms-are-trained.md) | Data to pretraining to [SFT](../../GLOSSARY.md#sft-supervised-fine-tuning) to [RLHF](../../GLOSSARY.md#rlhf-reinforcement-learning-from-human-feedback)/RLVR journey |
 | [Context window and KV cache](context-window-and-kv-cache.md) | Prefill vs decode, and why long context costs memory |
 | [Prompting and decoding](prompting-and-decoding.md) | Temperature, top-p, structured output, thinking tokens |
 | [Open vs closed models](open-vs-closed-models.md) | Licenses, rent vs own, when each wins |
@@ -29,7 +29,7 @@ Want the deep version? Read [01 Foundations](../01-foundations.md) and [02 Model
 
 ## LLM or SLM?
 
-An **SLM (Small Language Model)** is the same idea, but smaller. Think giant generalist versus pocket specialist.
+An **[SLM](../../GLOSSARY.md#slm-small-language-model) (Small Language Model)** is the same idea, but smaller. Think giant generalist versus pocket specialist.
 
 | | LLM | SLM |
 |---|---|---|
@@ -48,4 +48,4 @@ You type: "The capital of France is". The model scores likely next tokens. "Pari
 > **3 things to remember**
 > 1. An LLM is a next-token guesser, trained on a library of text.
 > 2. Large means billions of settings: more skill, more cost.
-> 3. Small models (SLMs) trade broad skill for privacy, price, and offline use.
+> 3. Small models ([SLMs](../../GLOSSARY.md#slm-small-language-model)) trade broad skill for privacy, price, and offline use.

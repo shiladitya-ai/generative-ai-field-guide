@@ -2,18 +2,18 @@
 
 **An open, community-built field guide to generative AI concepts — every term explained in plain language, with an example.**
 
-Large Language Models (LLMs), Small Language Models (SLMs), local and cloud models, Retrieval-Augmented Generation (RAG), agents and agent harnesses, AI hardware, training and fine-tuning, architecture and design patterns, evaluation and safety — mapped in one place, for builders at every level.
+Large Language Models ([LLMs](GLOSSARY.md#llm-large-language-model)), Small Language Models ([SLMs](GLOSSARY.md#slm-small-language-model)), local and cloud models, Retrieval-Augmented Generation ([RAG](GLOSSARY.md#rag-retrieval-augmented-generation)), agents and agent harnesses, AI hardware, training and fine-tuning, architecture and design patterns, evaluation and safety — mapped in one place, for builders at every level.
 
 > **New here?** Start with the [Glossary](GLOSSARY.md) for any term you meet, then follow a [learning path](docs/README.md).
 
 ## Why this exists
 
-AI vocabulary moves faster than any one person's reading list. Terms like *quantization*, *KV cache*, *QLoRA*, *context engineering*, and *agent harness* decide real architecture — what fits on an 8 GB laptop GPU, what must go to a cloud provider, what an agent may do unsupervised — yet they are scattered across papers, vendor docs, and forum threads.
+AI vocabulary moves faster than any one person's reading list. Terms like *quantization*, *[KV](GLOSSARY.md#kv-cache-key-value-cache) cache*, *[QLoRA](GLOSSARY.md#qlora-quantized-low-rank-adaptation)*, *context engineering*, and *agent harness* decide real architecture — what fits on an 8 GB laptop [GPU](GLOSSARY.md#gpu-graphics-processing-unit), what must go to a cloud provider, what an agent may do unsupervised — yet they are scattered across papers, vendor docs, and forum threads.
 
 This field guide collects them into one maintained, example-first reference:
 
 - **Every concept gets an example.** A definition you cannot picture is not finished.
-- **Local and cloud, side by side.** Running a 4B SLM on your own hardware and calling a frontier provider model are both first-class; the trade-offs are the lesson.
+- **Local and cloud, side by side.** Running a 4B [SLM](GLOSSARY.md#slm-small-language-model) on your own hardware and calling a frontier provider model are both first-class; the trade-offs are the lesson.
 - **Software and hardware together.** Model choices are memory-bandwidth choices; agent choices are budget and verifier choices.
 - **Built in public, corrected in public.** Definitions are original, community-maintained, and open to pull requests.
 
@@ -21,7 +21,7 @@ This field guide collects them into one maintained, example-first reference:
 
 ### 📖 [Glossary](GLOSSARY.md) — the centerpiece
 
-**311 terms as quick-view cards**, A–Z, across ten categories: Foundations · Models · Hardware · Inference & Serving · Training & Fine-Tuning · RAG / Context / Memory · Agents & Harnesses · Architecture & Design · Evaluation / Safety / Observability · Providers / Formats / Ecosystem. Each card: full-form acronym, plain definition, concrete example, cross-references — spacious and scannable, one term per card.
+**314 terms as quick-view cards**, A–Z, across ten categories: Foundations · Models · Hardware · Inference & Serving · Training & [Fine-Tuning](GLOSSARY.md#fine-tuning) · RAG / Context / Memory · Agents & Harnesses · Architecture & Design · Evaluation / Safety / Observability · Providers / Formats / Ecosystem. Each card: full-form acronym, plain definition, concrete example, cross-references — spacious and scannable, one term per card.
 
 ### 🌱 Start simple — dedicated folders
 
@@ -31,19 +31,19 @@ New to this? Start here. Short pages, everyday analogies, pictures and animation
 |---|---|
 | [LLMs](docs/llms/README.md) | Autocomplete that read a library — how big models write, local vs cloud, choosing one |
 | [SLMs](docs/slms/README.md) | A pocket specialist on your own laptop — run it, fine-tune it, when small beats big |
-| [GPUs](docs/gpus/README.md) | 10,000 cooks and a desk called VRAM — how chips are made, racks & switches, Rubin vs AMD, CUDA |
+| [GPUs](docs/gpus/README.md) | 10,000 cooks and a desk called [VRAM](GLOSSARY.md#vram-video-ram) — how chips are made, racks & switches, Rubin vs AMD, [CUDA](GLOSSARY.md#cuda) |
 | [RAGs](docs/rags/README.md) | An open-book exam for AI — look it up, then answer with citations |
-| [Agents](docs/agents/README.md) | An intern with a laptop — loop, tools, MCP, memory, harness, safety, evals |
+| [Agents](docs/agents/README.md) | An intern with a laptop — loop, tools, [MCP](GLOSSARY.md#mcp-model-context-protocol), memory, harness, safety, evals |
 
 ### 🧭 [Concept guides](docs/README.md)
 
 | # | Guide | What you will be able to do |
 |---|-------|------------------------------|
 | 01 | [Foundations](docs/01-foundations.md) | Explain tokens, embeddings, transformers, training vs inference |
-| 02 | [Models: LLM, SLM, local, cloud](docs/02-models-llm-slm-local-cloud.md) | Choose dense vs Mixture of Experts (MoE), open-weight vs closed, local vs provider vs hybrid |
+| 02 | [Models: LLM, SLM, local, cloud](docs/02-models-llm-slm-local-cloud.md) | Choose dense vs Mixture of Experts ([MoE](GLOSSARY.md#moe-mixture-of-experts)), open-weight vs closed, local vs provider vs hybrid |
 | 03 | [Hardware](docs/03-hardware.md) | Size a model to Video RAM (VRAM): parameters × bits per weight + KV cache |
-| 04 | [Inference & serving](docs/04-inference-and-serving.md) | Pick an engine (llama.cpp, Ollama, vLLM…), quantization, sampling, structured output |
-| 05 | [Training & fine-tuning](docs/05-training-and-fine-tuning.md) | Design Supervised Fine-Tuning (SFT) / LoRA / QLoRA data without contaminating your evals |
+| 04 | [Inference & serving](docs/04-inference-and-serving.md) | Pick an engine (llama.cpp, Ollama, [vLLM](GLOSSARY.md#vllm)…), quantization, sampling, structured output |
+| 05 | [Training & fine-tuning](docs/05-training-and-fine-tuning.md) | Design Supervised Fine-Tuning ([SFT](GLOSSARY.md#sft-supervised-fine-tuning)) / [LoRA](GLOSSARY.md#lora-low-rank-adaptation) / QLoRA data without contaminating your evals |
 | 06 | [RAG, context & memory](docs/06-rag-context-memory.md) | Build retrieval that grounds answers, and memory an agent can trust |
 | 07 | [Agents & harnesses](docs/07-agents-and-harnesses.md) | Design the loop, tools, Model Context Protocol (MCP), approvals, deterministic verifiers |
 | 08 | [Architecture & design patterns](docs/08-architecture-and-design-patterns.md) | Compose routers, cascades, eval gates, control planes; avoid the anti-patterns |
@@ -54,11 +54,11 @@ Four guided routes through the guides — **Beginner**, **Local AI Builder**, **
 
 ### 📚 Reference shelf
 
-- [Comparisons & decisions](docs/comparisons.md) — 12 decision tables with worked choices: RAG vs fine-tuning vs long context, local vs cloud vs hybrid, GGUF vs AWQ vs GPTQ, agent vs workflow…
+- [Comparisons & decisions](docs/comparisons.md) — 12 decision tables with worked choices: RAG vs fine-tuning vs long context, local vs cloud vs hybrid, [GGUF](GLOSSARY.md#gguf) vs [AWQ](GLOSSARY.md#awq-activation-aware-weight-quantization) vs [GPTQ](GLOSSARY.md#gptq), agent vs workflow…
 - [Cheat sheets](docs/cheat-sheets.md) — sizing math, quantization ladder, sampling table, context-budget worksheet, harness/eval/provider checklists
 - [FAQ](docs/faq.md) — 30 questions, beginner to principal
 - [References & reading](docs/references.md) — annotated papers and specs, what to read first
-- [Glossary as data](data/README.md) — all 311 terms as JSON/CSV, regenerated and freshness-checked in CI
+- [Glossary as data](data/README.md) — all 314 terms as JSON/CSV, regenerated and freshness-checked in CI
 
 ### 🧪 [Examples](examples/README.md)
 

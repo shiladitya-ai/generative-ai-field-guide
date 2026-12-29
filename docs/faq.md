@@ -5,7 +5,7 @@ Short answers, deeper links. Terms in the [Glossary](../GLOSSARY.md); tables in 
 ## Getting started
 
 ### 1. Will a 4B model fit in 8 GB of VRAM (Video RAM)?
-Yes, comfortably at Q4_K_M: weights ≈ 2.4 GB, plus KV cache and overhead ≈ 4.5–5.5 GB total at 16K context. An 8B at Q4_K_M (~4.8 GB weights) also fits but gets tight at long context. Do the math in [Cheat Sheets §1](cheat-sheets.md) and [03 Hardware](03-hardware.md).
+Yes, comfortably at Q4_K_M: weights ≈ 2.4 GB, plus [KV](../GLOSSARY.md#kv-cache-key-value-cache) cache and overhead ≈ 4.5–5.5 GB total at 16K context. An 8B at Q4_K_M (~4.8 GB weights) also fits but gets tight at long context. Do the math in [Cheat Sheets §1](cheat-sheets.md) and [03 Hardware](03-hardware.md).
 
 ### 2. What do "4B", "Q4_K_M", and "16K context" actually mean?
 4B = ~4 billion parameters. Q4_K_M = a ~4.8-bits-per-weight quantization of those parameters. 16K context = the model can attend to ~16,000 tokens of input plus output combined. All three decide fit and quality together — see the [Glossary](../GLOSSARY.md).
@@ -22,7 +22,7 @@ The one that passes *your* golden set within your latency/cost/privacy budget �
 ## Running models
 
 ### 6. Why is local inference sometimes slower — and sometimes faster — than cloud?
-Slower: consumer GPU memory bandwidth caps tokens/second, and big models spill to RAM (Random-Access Memory). Faster: no network round trip, no queue, small model, short prompt — time to first token can beat a distant API (Application Programming Interface). Measure TTFT (Time To First Token) and tok/s separately; they fail for different reasons.
+Slower: consumer [GPU](../GLOSSARY.md#gpu-graphics-processing-unit) memory bandwidth caps tokens/second, and big models spill to RAM (Random-Access Memory). Faster: no network round trip, no queue, small model, short prompt — time to first token can beat a distant [API](../GLOSSARY.md#api-application-programming-interface) (Application Programming Interface). Measure [TTFT](../GLOSSARY.md#ttft-time-to-first-token) (Time To First Token) and tok/s separately; they fail for different reasons.
 
 ### 7. How do I measure TTFT and tok/s honestly?
 Record model + quantization + engine + context length + temperature + hardware + prompt size, run warm (after first load), report median of several runs, and separate prefill (prompt processing) from decode (generation). A tok/s number without that context cannot be reproduced. See [04 Inference and Serving](04-inference-and-serving.md).
@@ -42,7 +42,7 @@ The model must simultaneously reason, remember the schema, and emit exact syntax
 ## RAG and knowledge
 
 ### 12. RAG (Retrieval-Augmented Generation) or fine-tuning?
-RAG for knowledge that changes or needs citations; fine-tuning for stable behavior/format/skill; prompt engineering first for both. They compose — retrieve facts, fine-tune the answer shape. Full table: [Comparisons §5](comparisons.md).
+[RAG](../GLOSSARY.md#rag-retrieval-augmented-generation) for knowledge that changes or needs citations; fine-tuning for stable behavior/format/skill; prompt engineering first for both. They compose — retrieve facts, fine-tune the answer shape. Full table: [Comparisons §5](comparisons.md).
 
 ### 13. My RAG answers are wrong. Is the model bad?
 Usually retrieval is. Check recall@k: was the right chunk retrieved and ranked into the prompt? Classify failures as retrieval vs generation before touching the model. Checklist: [Cheat Sheets §5](cheat-sheets.md).
@@ -65,10 +65,10 @@ Only if that provider's terms and the model license permit distillation/derivati
 Training on your evaluation set (or near-duplicates) inflates scores and destroys the gate's meaning. Keep golden/eval sets held out from day one, deduplicate against them, and treat any leak as invalidating the result. See [09 Evaluation](09-evaluation-safety-observability.md).
 
 ### 19. My fine-tune got worse at everything else. What happened?
-Catastrophic forgetting or overfitting: too many epochs, too-high learning rate, or data too narrow. Lower epochs/LR, mix general instruction data, prefer LoRA/QLoRA adapters you can dial back, and gate on both target and regression sets.
+Catastrophic forgetting or overfitting: too many epochs, too-high learning rate, or data too narrow. Lower epochs/LR, mix general instruction data, prefer [LoRA](../GLOSSARY.md#lora-low-rank-adaptation)/QLoRA adapters you can dial back, and gate on both target and regression sets.
 
 ### 20. LoRA, QLoRA, or full fine-tuning on an 8 GB GPU?
-QLoRA — it exists for exactly this constraint. LoRA if the base fits comfortably in higher precision; full fine-tuning needs far more memory and data than a laptop station justifies. Table: [Comparisons §10](comparisons.md).
+[QLoRA](../GLOSSARY.md#qlora-quantized-low-rank-adaptation) — it exists for exactly this constraint. LoRA if the base fits comfortably in higher precision; full fine-tuning needs far more memory and data than a laptop station justifies. Table: [Comparisons §10](comparisons.md).
 
 ## Agents and architecture
 
@@ -79,7 +79,7 @@ Stopping. Loops, repeated tool calls, and unbounded token spend — followed by 
 Chatbot to answer, workflow when steps are known, agent when the path depends on intermediate results. Autonomy is earned per station behind a verifier and an eval gate. See [Comparisons §9](comparisons.md).
 
 ### 23. MCP (Model Context Protocol) or plain function calling?
-Function calling for one app's own tools; MCP when tools should be reusable across clients/models or come from third parties. Remember an MCP server is code execution — allowlist and sandbox it. See [Comparisons §12](comparisons.md).
+Function calling for one app's own tools; [MCP](../GLOSSARY.md#mcp-model-context-protocol) when tools should be reusable across clients/models or come from third parties. Remember an MCP server is code execution — allowlist and sandbox it. See [Comparisons §12](comparisons.md).
 
 ### 24. How do I stop prompt injection?
 You do not stop it with a sterner system prompt. Treat tool/document output as untrusted data: fence it, sanitize it deterministically, least-privilege the tools, require approval for irreversible actions, and test with injection evals. See [09 Evaluation, Safety, Observability](09-evaluation-safety-observability.md).

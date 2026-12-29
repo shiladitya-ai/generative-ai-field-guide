@@ -4,9 +4,9 @@ Your computer has several kinds of "brains." Each is good at a different job. AI
 
 ## The kitchen analogy, again
 
-- **CPU (Central Processing Unit)** — one brilliant head chef. Handles anything, one complex job at a time. Runs your operating system, apps, and logic.
-- **GPU (Graphics Processing Unit)** — 10,000 cooks chopping in parallel. Built for graphics; perfect for AI math.
-- **NPU (Neural Processing Unit)** — a small specialist appliance, like a rice cooker. It does one AI job very efficiently, using little battery. Common in new laptops and phones.
+- **[CPU](../../GLOSSARY.md#cpu-central-processing-unit) (Central Processing Unit)** — one brilliant head chef. Handles anything, one complex job at a time. Runs your operating system, apps, and logic.
+- **[GPU](../../GLOSSARY.md#gpu-graphics-processing-unit) (Graphics Processing Unit)** — 10,000 cooks chopping in parallel. Built for graphics; perfect for AI math.
+- **[NPU](../../GLOSSARY.md#npu-neural-processing-unit) (Neural Processing Unit)** — a small specialist appliance, like a rice cooker. It does one AI job very efficiently, using little battery. Common in new laptops and phones.
 
 ```mermaid
 flowchart TD
@@ -22,9 +22,9 @@ flowchart TD
 |---|---|---|---|
 | Workers | A few strong cores | Thousands of small cores | Fixed AI circuits |
 | Best at | Logic, variety | Big AI models | Small, always-on AI |
-| Memory | Uses system RAM (Random Access Memory), often 16–64 GB | Own VRAM (Video RAM), often 8–24 GB | Shares system RAM |
+| Memory | Uses system RAM (Random Access Memory), often 16–64 GB | Own [VRAM](../../GLOSSARY.md#vram-video-ram) (Video RAM), often 8–24 GB | Shares system RAM |
 | Power use | Medium | High | Very low |
-| Example job | Running your apps and the agent's code | Chatting with a local LLM (Large Language Model) | Blurring your webcam background |
+| Example job | Running your apps and the agent's code | Chatting with a local [LLM](../../GLOSSARY.md#llm-large-language-model) (Large Language Model) | Blurring your webcam background |
 
 ## When does each one win?
 
