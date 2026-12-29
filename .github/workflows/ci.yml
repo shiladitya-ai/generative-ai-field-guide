@@ -1,0 +1,54 @@
+name: CI
+
+# Quality gates for the field guide: repository validation, glossary data
+# freshness, and example compilation. No deployment happens here; the
+# docs site (mkdocs.yml) is not published yet.
+
+"on":
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Validate repository
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate structure, glossary, and links
+        run: python3 scripts/validate_repo.py
+
+      - name: Regenerate glossary data exports
+        run: python3 scripts/build_glossary_data.py
+
+      - name: Fail if committed glossary data is stale
+        run: |
+          git diff --exit-code -- data/ || {
+            echo "::error::data/glossary.json or data/glossary.csv is stale."
+            echo "Run: python3 scripts/build_glossary_data.py"
+            echo "Then commit the regenerated files in data/."
+            exit 1
+          }
+          # git diff ignores untracked files; catch a never-committed export too.
+          if [ -n "$(git status --porcelain -- data/)" ]; then
+            echo "::error::data/ has uncommitted generated files."
+            git status --porcelain -- data/
+            exit 1
+          fi
+
+      - name: Compile examples and scripts
+        run: python3 -m compileall -q examples scripts
