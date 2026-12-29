@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this field guide in your work, please cite it as below."
+title: "Generative AI Field Guide"
+abstract: >-
+  An open, vendor-neutral field guide to generative AI: concepts, hardware, models,
+  agents, architecture, and design, with a glossary and runnable examples.
+type: software
+authors:
+  - name: "Shiladitya Srivastava"
+  - name: "Generative AI Field Guide contributors"
+license: MIT
+repository-code: "https://github.com/shiladitya-ai/generative-ai-field-guide"
+keywords:
+  - artificial-intelligence
+  - large-language-models
+  - small-language-models
+  - agents
+  - rag
+  - glossary

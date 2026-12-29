@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Environments / secrets — never commit keys
+.env
+.env.*
+!.env.example
+
+# Models and data (large; download, don't commit)
+*.gguf
+*.safetensors
+*.bin
+models/
+data/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Build / site output
+dist/
+build/
+_site/

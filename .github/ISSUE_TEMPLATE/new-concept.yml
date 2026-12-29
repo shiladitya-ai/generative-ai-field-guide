@@ -1,0 +1,36 @@
+name: New concept / doc
+description: Propose a concept page or doc section
+title: "[Concept] "
+labels: ["concept"]
+body:
+  - type: input
+    id: concept
+    attributes:
+      label: Concept name
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it matters / who it's for
+      description: Which learning path (Beginner, Local AI Builder, Agent Architect, Principal/Platform)?
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: Planned concrete example
+      description: Every concept ships with an example — sketch yours.
+    validations:
+      required: true
+  - type: textarea
+    id: outline
+    attributes:
+      label: Outline
+      description: Headings you plan to write (see templates/concept-template.md).
+  - type: checkboxes
+    id: volunteer
+    attributes:
+      label: Contribution
+      options:
+        - label: I would like to write this myself

@@ -1,0 +1,109 @@
+# 04 · Inference and Serving
+
+> Terms in **bold** are defined in the [Glossary](../GLOSSARY.md).
+
+**Inference** is running a trained model to get outputs. **Serving** is
+exposing it reliably (API (Application Programming Interface), queueing,
+batching, metrics) to callers.
+
+## Inference engines and runtimes
+
+| Tool | What it is | Best for |
+|------|-----------|----------|
+| **llama.cpp** | C/C++ engine; GGUF format; CPU/GPU/Metal/Vulkan | Maximum portability, embedding in apps |
+| **Ollama** | Friendly wrapper over llama.cpp + model registry + HTTP API | Local dev: `ollama run <model>` |
+| **LM Studio** | Desktop GUI (Graphical User Interface) over llama.cpp/MLX | Exploring models interactively |
+| **vLLM** | High-throughput server; PagedAttention; continuous batching | Serving many concurrent users on GPUs |
+| **TGI** (Text Generation Inference) | Hugging Face serving stack | Hugging Face ecosystem deployments |
+| **MLX** | Apple Silicon framework + `mlx-lm` | Mac-native inference and fine-tuning |
+| **ONNX Runtime / TensorRT-LLM** | Optimized graph compilers/runtimes | Production latency-critical serving |
+
+Example choice: prototype with Ollama; embed llama.cpp when shipping a desktop
+app; move to vLLM when 50 concurrent users share one GPU.
+
+## Quantization: smaller weights, tiny quality cost
+
+**Quantization** stores weights in fewer bits. 16-bit → 4-bit shrinks a model
+~4× with usually small quality loss; below 4-bit, quality falls faster.
+
+| Format | Where | Notes |
+|--------|-------|-------|
+| **GGUF** | llama.cpp/Ollama/LM Studio | Single-file format; levels like Q4_K_M, Q5_K_M, Q8_0 |
+| **AWQ** (Activation-aware Weight Quantization) | vLLM etc. | 4-bit, protects salient weights |
+| **GPTQ** | GPU servers | Older 4-bit post-training method |
+| **FP8 / INT8** | Datacenter GPUs | Near-lossless, needs hardware support |
+| **MLX quant** | Apple Silicon | 4/8-bit for unified memory |
+
+Reading a name: `Q4_K_M` ≈ 4-bit, K-quant scheme, Medium variant. Rule of
+thumb: Q4_K_M for tight VRAM (Video RAM), Q5/Q6 when you have headroom, Q8
+when quality matters more than size. Always eval *your* task at the chosen
+quantization — a code-repair model can lose more from quantization than a
+chat model does.
+
+## Sampling parameters
+
+The model outputs probabilities; **sampling** picks the next token.
+
+| Parameter | Effect | Example setting |
+|-----------|--------|-----------------|
+| **Temperature** | Randomness: 0 = greedy/deterministic-ish | 0–0.2 for tools/code; 0.7–1.0 for brainstorming |
+| **Top-p** (nucleus) | Only consider tokens covering p of probability mass | 0.9 |
+| **Top-k** | Only consider k most likely tokens | 40 |
+| **Max tokens** | Hard cap on output length | 1,024 for a tool call; prevents runaway verbosity |
+| **Stop sequences** | Strings that end generation | `"\n\n"` for single-paragraph answers |
+| **Seed** | Reproducibility where supported | Fixed seed in evals |
+
+## Structured output and constrained decoding
+
+When software consumes the output, require a schema. **Constrained decoding**
+masks invalid tokens during generation so output *cannot* violate a JSON
+(JavaScript Object Notation) schema or grammar — far stronger than asking
+nicely in the prompt.
+
+Example: a repair station requires
+`{"root_cause": string, "patched_file_content": string}`. With schema-constrained
+decoding a small model can hit 3/3 valid tool JSON where free-form prompting
+scored 0/3 — then a deterministic verifier (does it compile?) decides acceptance.
+
+## Batching, streaming, and the metrics that matter
+
+- **Streaming**: send tokens as generated (Server-Sent Events). Perceived
+  latency drops even if total time is identical.
+- **Continuous batching** (vLLM): new requests join the running batch each
+  step; throughput multiplies under concurrency.
+- **TTFT** (Time To First Token): prompt processing + queueing. Dominated by
+  prompt length (prefill) — long "thinking" modes inflate it.
+- **Tok/s** (tokens per second): decode speed; bandwidth-bound ([03](03-hardware.md)).
+- **Measure honestly**: report median + p95, state context length, quantization,
+  temperature, and whether thinking was on. A tok/s number without those is marketing.
+
+## Serving APIs
+
+The de-facto standard is the **OpenAI-compatible API**: `POST /v1/chat/completions`
+with `messages`, `model`, `temperature`, `tools`. Ollama, llama.cpp server,
+vLLM, LM Studio, and most cloud providers/aggregators speak it — so code
+written against it ports between local and cloud by changing base URL + key.
+See `examples/openai_compatible_chat.py`.
+
+## Worked example: local Ollama + curl
+
+```bash
+ollama pull qwen3:4b          # download a 4B-class open-weight SLM
+ollama serve                  # if not already running; API on :11434
+
+curl http://localhost:11434/api/chat -d '{
+  "model": "qwen3:4b",
+  "stream": false,
+  "options": {"temperature": 0.1, "num_ctx": 16384, "num_predict": 256},
+  "messages": [
+    {"role": "system", "content": "Answer in one sentence."},
+    {"role": "user", "content": "What is a KV cache?"}
+  ]
+}'
+```
+
+Read the response fields: `eval_count` (tokens generated) ÷
+`eval_duration` (nanoseconds) = your real tok/s on your hardware.
+Then run `examples/ollama_chat.py` for the same call from Python.
+
+**Next:** [05 Training and Fine-Tuning](05-training-and-fine-tuning.md)

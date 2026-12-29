@@ -1,0 +1,73 @@
+# Generative AI Field Guide
+
+**An open, community-built field guide to generative AI concepts — every term explained in plain language, with an example.**
+
+Large Language Models (LLMs), Small Language Models (SLMs), local and cloud models, Retrieval-Augmented Generation (RAG), agents and agent harnesses, AI hardware, training and fine-tuning, architecture and design patterns, evaluation and safety — mapped in one place, for builders at every level.
+
+> **New here?** Start with the [Glossary](GLOSSARY.md) for any term you meet, then follow a [learning path](docs/README.md).
+
+## Why this exists
+
+AI vocabulary moves faster than any one person's reading list. Terms like *quantization*, *KV cache*, *QLoRA*, *context engineering*, and *agent harness* decide real architecture — what fits on an 8 GB laptop GPU, what must go to a cloud provider, what an agent may do unsupervised — yet they are scattered across papers, vendor docs, and forum threads.
+
+This field guide collects them into one maintained, example-first reference:
+
+- **Every concept gets an example.** A definition you cannot picture is not finished.
+- **Local and cloud, side by side.** Running a 4B SLM on your own hardware and calling a frontier provider model are both first-class; the trade-offs are the lesson.
+- **Software and hardware together.** Model choices are memory-bandwidth choices; agent choices are budget and verifier choices.
+- **Built in public, corrected in public.** Definitions are original, community-maintained, and open to pull requests.
+
+## What's inside
+
+### 📖 [Glossary](GLOSSARY.md) — the centerpiece
+
+195+ terms, A–Z, across ten categories: Foundations · Models · Hardware · Inference & Serving · Training & Fine-Tuning · RAG / Context / Memory · Agents & Harnesses · Architecture & Design · Evaluation / Safety / Observability · Providers / Formats / Ecosystem. Each entry: full-form acronym, plain definition, concrete example, cross-references.
+
+### 🧭 [Concept guides](docs/README.md)
+
+| # | Guide | What you will be able to do |
+|---|-------|------------------------------|
+| 01 | [Foundations](docs/01-foundations.md) | Explain tokens, embeddings, transformers, training vs inference |
+| 02 | [Models: LLM, SLM, local, cloud](docs/02-models-llm-slm-local-cloud.md) | Choose dense vs Mixture of Experts (MoE), open-weight vs closed, local vs provider vs hybrid |
+| 03 | [Hardware](docs/03-hardware.md) | Size a model to Video RAM (VRAM): parameters × bits per weight + KV cache |
+| 04 | [Inference & serving](docs/04-inference-and-serving.md) | Pick an engine (llama.cpp, Ollama, vLLM…), quantization, sampling, structured output |
+| 05 | [Training & fine-tuning](docs/05-training-and-fine-tuning.md) | Design Supervised Fine-Tuning (SFT) / LoRA / QLoRA data without contaminating your evals |
+| 06 | [RAG, context & memory](docs/06-rag-context-memory.md) | Build retrieval that grounds answers, and memory an agent can trust |
+| 07 | [Agents & harnesses](docs/07-agents-and-harnesses.md) | Design the loop, tools, Model Context Protocol (MCP), approvals, deterministic verifiers |
+| 08 | [Architecture & design patterns](docs/08-architecture-and-design-patterns.md) | Compose routers, cascades, eval gates, control planes; avoid the anti-patterns |
+| 09 | [Evaluation, safety & observability](docs/09-evaluation-safety-observability.md) | Golden sets, regression gates, prompt-injection defense, tracing, cost control |
+| 10 | [Providers & ecosystem](docs/10-providers-and-ecosystem.md) | Evaluate any provider on price, latency, data policy, license, and lock-in |
+
+Four guided routes through the guides — **Beginner**, **Local AI Builder**, **Agent Architect**, **Principal / Platform** — live in [docs/README.md](docs/README.md).
+
+### 🧪 [Examples](examples/README.md)
+
+Runnable, standard-library-only Python — no installs:
+
+- [`ollama_chat.py`](examples/ollama_chat.py) — chat with a local model via Ollama, prints tokens/second
+- [`openai_compatible_chat.py`](examples/openai_compatible_chat.py) — the same call against any OpenAI-compatible endpoint, cloud or local
+- [`toy_rag.py`](examples/toy_rag.py) — chunk → retrieve → grounded prompt with citations, in ~100 lines
+- [`agent_loop.py`](examples/agent_loop.py) — a toy agent loop with a tool registry, step budget, and trace log
+
+### 🛠 Templates
+
+[Concept](templates/concept-template.md) · [Glossary term](templates/glossary-term-template.md) · [Example](templates/example-template.md) · [Architecture Decision Record (ADR)](templates/adr-template.md)
+
+## Companion projects
+
+This field guide is the map; these are two territories being built with it:
+
+- **[slm-agent-harness](https://github.com/shiladitya-ai/slm-agent-harness)** — SpindleHarness: a local-first agent harness around a fine-tuned principal-expert SLM. Agents propose, deterministic systems decide.
+- **[ai-software-factory](https://github.com/shiladitya-ai/ai-software-factory)** — a vendor-neutral reference architecture for agentic software engineering.
+
+## Contributing
+
+This is a community reference — corrections and additions are the point. A good first contribution is one glossary term, one clearer example, or one correction with a source. See [CONTRIBUTING.md](CONTRIBUTING.md) for the style guide (original definitions, example required, acronyms expanded) and the pull-request checklist. The [roadmap](ROADMAP.md) shows where the field guide is heading.
+
+## License
+
+[MIT](LICENSE) — use it, teach from it, build on it. Attribution appreciated via [CITATION.cff](CITATION.cff).
+
+---
+
+*Maintained by [Shiladitya Srivastava](https://github.com/shiladitya-ai) and contributors. Found a term that's missing or wrong? [Open an issue](https://github.com/shiladitya-ai/generative-ai-field-guide/issues) or send a pull request.*

@@ -1,0 +1,28 @@
+name: Correction
+description: Report an error, stale claim, or unclear explanation
+title: "[Correction] "
+labels: ["correction", "good first issue"]
+body:
+  - type: input
+    id: location
+    attributes:
+      label: File and section
+      placeholder: "e.g. docs/03-hardware.md, Sizing math"
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong or unclear?
+    validations:
+      required: true
+  - type: textarea
+    id: fix
+    attributes:
+      label: Suggested correction
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Sources supporting the correction

@@ -1,0 +1,61 @@
+# Documentation — Generative AI Field Guide
+
+An open, vendor-neutral field guide to generative AI: concepts, hardware, models,
+agents, architecture, and design — every concept with a concrete example.
+New to a term? Check the [Glossary](../GLOSSARY.md). Want code? See
+[Examples](../examples/README.md). Want to contribute? See
+[CONTRIBUTING.md](../CONTRIBUTING.md).
+
+Sister projects by the same author: [SpindleHarness](https://github.com/shiladitya-ai/slm-agent-harness)
+(a local Small Language Model (SLM) agent harness) and
+[ai-software-factory](https://github.com/shiladitya-ai/ai-software-factory)
+(a vendor-neutral AI Software Factory reference architecture). This field guide
+explains the concepts those projects apply.
+
+## The map
+
+| # | Doc | Question it answers |
+|---|-----|---------------------|
+| 01 | [Foundations](01-foundations.md) | What is AI, and how does a model actually turn text into text? |
+| 02 | [Models: LLM, SLM, Local, Cloud](02-models-llm-slm-local-cloud.md) | Which kind of model should I use, and where should it run? |
+| 03 | [Hardware](03-hardware.md) | What hardware do I need, and why does memory decide everything? |
+| 04 | [Inference and Serving](04-inference-and-serving.md) | How do I run a model fast and measure it honestly? |
+| 05 | [Training and Fine-Tuning](05-training-and-fine-tuning.md) | How do I teach a model my task without fooling myself? |
+| 06 | [RAG, Context, and Memory](06-rag-context-memory.md) | How does a model use *my* documents and remember things? |
+| 07 | [Agents and Harnesses](07-agents-and-harnesses.md) | How does a model become a reliable worker, not just a chatbot? |
+| 08 | [Architecture and Design Patterns](08-architecture-and-design-patterns.md) | How do I design an AI system that survives production? |
+| 09 | [Evaluation, Safety, Observability](09-evaluation-safety-observability.md) | How do I prove it works and keep it safe? |
+| 10 | [Providers and Ecosystem](10-providers-and-ecosystem.md) | How do I choose a provider without lock-in or surprises? |
+
+## Learning paths
+
+### 1. Beginner — "I want to understand AI"
+1. [01 Foundations](01-foundations.md) — tokens, embeddings, transformers.
+2. [02 Models](02-models-llm-slm-local-cloud.md) — LLM vs SLM, local vs cloud.
+3. [Glossary](../GLOSSARY.md) — keep it open while reading; every doc links terms there.
+4. [Examples](../examples/README.md) — run `ollama_chat.py` against a local model.
+
+### 2. Local AI Builder — "I want AI on my own machine"
+1. [03 Hardware](03-hardware.md) — size a model for your GPU (Graphics Processing Unit).
+2. [04 Inference and Serving](04-inference-and-serving.md) — Ollama/llama.cpp, quantization.
+3. [02 Models](02-models-llm-slm-local-cloud.md) — pick an open-weight SLM.
+4. [05 Training and Fine-Tuning](05-training-and-fine-tuning.md) — QLoRA on consumer hardware.
+5. [06 RAG, Context, and Memory](06-rag-context-memory.md) — chat with your documents.
+
+### 3. Agent Architect — "I want agents that do real work"
+1. [07 Agents and Harnesses](07-agents-and-harnesses.md) — loop, tools, Model Context Protocol (MCP).
+2. [06 RAG, Context, and Memory](06-rag-context-memory.md) — context engineering, memory types.
+3. [08 Architecture and Design Patterns](08-architecture-and-design-patterns.md) — verifier-gated autonomy.
+4. [09 Evaluation, Safety, Observability](09-evaluation-safety-observability.md) — eval gates, injection defense.
+5. Examples: `agent_loop.py`, then `toy_rag.py`.
+
+### 4. Principal / Platform — "I own the AI platform decision"
+1. [08 Architecture and Design Patterns](08-architecture-and-design-patterns.md) — reference architectures, cost budgets.
+2. [10 Providers and Ecosystem](10-providers-and-ecosystem.md) — provider evaluation checklist.
+3. [09 Evaluation, Safety, Observability](09-evaluation-safety-observability.md) — regression gates, tracing, tokens per accepted change.
+4. [02 Models](02-models-llm-slm-local-cloud.md) — hybrid local/cloud routing economics.
+5. [05 Training and Fine-Tuning](05-training-and-fine-tuning.md) — distillation and licensing.
+
+> **How to read:** each doc is self-contained, expands acronyms on first use,
+> and ends with a worked example and "try it" pointers. Terms in **bold** on
+> first use are defined in the [Glossary](../GLOSSARY.md).

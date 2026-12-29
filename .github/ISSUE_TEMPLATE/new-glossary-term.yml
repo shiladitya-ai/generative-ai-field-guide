@@ -1,0 +1,31 @@
+name: New glossary term
+description: Propose a term for GLOSSARY.md
+title: "[Glossary] Add term: "
+labels: ["glossary", "good first issue"]
+body:
+  - type: input
+    id: term
+    attributes:
+      label: Term (with acronym expanded)
+      placeholder: "e.g. Retrieval-Augmented Generation (RAG)"
+    validations:
+      required: true
+  - type: textarea
+    id: definition
+    attributes:
+      label: Proposed definition (your own words)
+      description: One or two sentences. Do not copy from other glossaries or docs.
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: Concrete example
+      description: One sentence showing the term in use.
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Sources
+      description: Paper, spec, or official documentation supporting the definition.
