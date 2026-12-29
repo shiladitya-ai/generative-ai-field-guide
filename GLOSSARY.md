@@ -1,6 +1,6 @@
 # Generative AI Field Guide — Glossary
 
-**271 terms as quick-view cards.** An original, community-maintained glossary of AI terms covering foundations, models, hardware, inference, training, retrieval, agents, architecture, evaluation, and the provider ecosystem. Definitions are written in our own words for this project; they are not copied from any other glossary or vendor documentation. Terms evolve quickly — if a definition is unclear, incomplete, or out of date, please improve it.
+**290 terms as quick-view cards.** An original, community-maintained glossary of AI terms covering foundations, models, hardware, inference, training, retrieval, agents, architecture, evaluation, and the provider ecosystem. Definitions are written in our own words for this project; they are not copied from any other glossary or vendor documentation. Terms evolve quickly — if a definition is unclear, incomplete, or out of date, please improve it.
 
 > **How to contribute a term:** See [CONTRIBUTING.md](CONTRIBUTING.md) for the full contribution guide, review process, and licensing. In short: keep definitions original, plain, and vendor-neutral where possible; place the term alphabetically under its letter heading; use the template below; add one concrete example; and cross-reference related terms.
 
@@ -313,6 +313,18 @@
 
 ---
 
+### Binning
+
+`hardware`
+
+> Sorting tested dies by speed, leakage, and working units, then selling each bin as a different product tier.
+
+**Example:** A die with a few defective SMs becomes a cheaper GPU model with those units disabled.
+
+**See also:** [Yield](#yield), [Die](#die)
+
+---
+
 ### Bits Per Weight (bpw)
 
 `inference`
@@ -406,6 +418,18 @@
 **Example:** Keeping the checkpoint with the best held-out loss rather than the final one.
 
 **See also:** [Epoch](#epoch)
+
+---
+
+### Chiplet
+
+`hardware`
+
+> A small specialized die designed to be combined with other chiplets in one package instead of building one giant die.
+
+**Example:** AMD server CPUs and GPUs mix compute, cache, and I/O chiplets on one package.
+
+**See also:** [Die](#die), [CoWoS (Chip-on-Wafer-on-Substrate)](#cowos-chip-on-wafer-on-substrate)
 
 ---
 
@@ -601,6 +625,18 @@
 
 ---
 
+### CoWoS (Chip-on-Wafer-on-Substrate)
+
+`hardware`
+
+> TSMC advanced packaging that mounts GPU dies and HBM stacks side by side on an interposer, then on a substrate, creating one huge package.
+
+**Example:** Rubin and Blackwell packages join two GPU dies with HBM4/HBM3e stacks via CoWoS.
+
+**See also:** [Interposer](#interposer), [HBM (High Bandwidth Memory)](#hbm-high-bandwidth-memory)
+
+---
+
 ### Cross-Entropy
 
 `foundations`
@@ -721,6 +757,18 @@
 
 ---
 
+### Die
+
+`hardware`
+
+> One rectangular piece of silicon cut from a wafer, containing one chip's circuits. A package may contain several dies.
+
+**Example:** A Rubin GPU package contains two GPU dies that act as one GPU.
+
+**See also:** [Wafer](#wafer), [Chiplet](#chiplet)
+
+---
+
 ### Diffusion Model
 
 `models`
@@ -766,6 +814,18 @@
 **Example:** Preferring concise, schema-valid tool calls over verbose ones via DPO pairs.
 
 **See also:** [RLHF](#rlhf-reinforcement-learning-from-human-feedback)
+
+---
+
+### DPU (Data Processing Unit)
+
+`hardware`
+
+> A processor on the network card that offloads networking, storage, and security work from the host CPU.
+
+**Example:** BlueField DPUs handle storage and security so Vera CPUs can feed the GPUs.
+
+**See also:** [Scale-Out](#scale-out), [Provider](#provider)
 
 ---
 
@@ -874,6 +934,18 @@
 **Example:** 2,096 SFT rows × 3 epochs at batch 8 is roughly 786 optimizer steps.
 
 **See also:** [Checkpoint](#checkpoint)
+
+---
+
+### EUV Lithography (Extreme Ultraviolet Lithography)
+
+`hardware`
+
+> Printing circuit patterns with 13.5 nm extreme-ultraviolet light from ASML machines, enabling the finest transistor features.
+
+**Example:** Leading-edge GPU dies need EUV layers printed at a TSMC fab.
+
+**See also:** [Foundry](#foundry), [Wafer](#wafer)
 
 ---
 
@@ -1006,6 +1078,18 @@
 **Example:** A GPU advertised at hundreds of TFLOPS can still generate tokens slowly if its memory bandwidth is low.
 
 **See also:** [Compute (FLOP)](#compute-flop), [Memory Bandwidth](#memory-bandwidth)
+
+---
+
+### Foundry
+
+`hardware`
+
+> A factory company that manufactures chips designed by others, such as TSMC fabricating NVIDIA and AMD GPUs.
+
+**Example:** NVIDIA designs Rubin; TSMC fabricates its dies and CoWoS packages.
+
+**See also:** [EUV Lithography (Extreme Ultraviolet Lithography)](#euv-lithography-extreme-ultraviolet-lithography), [Yield](#yield)
 
 ---
 
@@ -1363,6 +1447,18 @@
 
 ---
 
+### Interposer
+
+`hardware`
+
+> A silicon or organic layer inside a package carrying thousands of fine wires between dies and HBM stacks.
+
+**Example:** The interposer is the highway letting a GPU die talk to HBM at terabytes per second.
+
+**See also:** [CoWoS (Chip-on-Wafer-on-Substrate)](#cowos-chip-on-wafer-on-substrate), [Die](#die)
+
+---
+
 ### Interpretability
 
 `evaluation-safety`
@@ -1398,6 +1494,18 @@
 **See also:** [Structured Output](#structured-output), [Constrained Decoding](#constrained-decoding)
 
 ## K
+
+### Kernel (GPU Kernel)
+
+`inference`
+
+> One function launched from the CPU and executed by thousands of GPU threads at once, each handling a slice of the data.
+
+**Example:** A matmul kernel multiplies weight and activation tiles across every SM.
+
+**See also:** [CUDA](#cuda), [Warp](#warp), [Streaming Multiprocessor (SM)](#streaming-multiprocessor-sm)
+
+---
 
 ### KV Cache (Key-Value Cache)
 
@@ -1840,6 +1948,18 @@
 **Example:** Tensor-parallel serving of a 70B model across NVLink-connected GPUs.
 
 **See also:** [Tensor Parallelism](#tensor-parallelism)
+
+---
+
+### NVLink Switch
+
+`hardware`
+
+> A switch chip connecting many GPUs so every GPU can talk directly to every other GPU at full speed inside a rack.
+
+**Example:** Nine NVLink switch trays wire 72 Rubin GPUs into one scale-up domain.
+
+**See also:** [Scale-Up](#scale-up), [NVLink](#nvlink)
 
 ## O
 
@@ -2383,6 +2503,18 @@
 
 ---
 
+### Reticle Limit
+
+`hardware`
+
+> The largest pattern a lithography scanner can print in one exposure, about 830 mm², capping single-die size.
+
+**Example:** AI GPUs exceed one reticle by joining two dies in a CoWoS package.
+
+**See also:** [Die](#die), [CoWoS (Chip-on-Wafer-on-Substrate)](#cowos-chip-on-wafer-on-substrate)
+
+---
+
 ### RFT (Rejection Sampling Fine-Tuning)
 
 `training`
@@ -2476,6 +2608,30 @@
 **Example:** Repairs run in a jailed workspace; only approved diffs leave it.
 
 **See also:** [Approval Gate](#approval-gate)
+
+---
+
+### Scale-Out
+
+`architecture`
+
+> Growing by adding more machines connected over a network such as Ethernet or InfiniBand.
+
+**Example:** Training across 100 racks scales out; GPUs inside one rack scale up.
+
+**See also:** [Scale-Up](#scale-up), [InfiniBand](#infiniband)
+
+---
+
+### Scale-Up
+
+`architecture`
+
+> Growing inside one tightly coupled domain where accelerators share fast links and act almost like one big GPU.
+
+**Example:** An NVL72 rack is a 72-GPU scale-up domain joined by NVLink switches.
+
+**See also:** [Scale-Out](#scale-out), [NVLink Switch](#nvlink-switch)
 
 ---
 
@@ -2719,6 +2875,18 @@
 
 ---
 
+### Streaming Multiprocessor (SM)
+
+`hardware`
+
+> The repeated compute tile inside an NVIDIA GPU, holding CUDA cores, tensor cores, registers, and shared memory. AMD's equivalent is the Compute Unit.
+
+**Example:** A kernel's thread blocks are scheduled across the GPU's SMs.
+
+**See also:** [Tensor Core](#tensor-core), [Warp](#warp), [CUDA](#cuda)
+
+---
+
 ### Structured Output
 
 `architecture`
@@ -2836,6 +3004,18 @@
 **Example:** Temperature 0 for tool calls, 0.8 for naming brainstorms.
 
 **See also:** [Sampling](#sampling), [Top-k](#top-k)
+
+---
+
+### Tensor Core
+
+`hardware`
+
+> A matrix-math unit inside each SM/CU that multiplies small matrix tiles in one operation, the engine of LLM training and inference.
+
+**Example:** FP4 tensor cores do the matmuls behind every generated token.
+
+**See also:** [Streaming Multiprocessor (SM)](#streaming-multiprocessor-sm), [FLOPS (Floating-Point Operations Per Second)](#flops-floating-point-operations-per-second)
 
 ---
 
@@ -3091,6 +3271,18 @@
 
 ## U
 
+### UALink (Ultra Accelerator Link)
+
+`hardware`
+
+> An open-standard scale-up interconnect for linking accelerators from different vendors, AMD's answer to proprietary NVLink.
+
+**Example:** Helios racks carry UALink protocol over Ethernet (UALoE) between MI455X GPUs.
+
+**See also:** [NVLink](#nvlink), [Scale-Up](#scale-up)
+
+---
+
 ### Unified Memory
 
 `hardware`
@@ -3199,6 +3391,30 @@
 
 ## W
 
+### Wafer
+
+`hardware`
+
+> A polished 300 mm disc of single-crystal silicon on which dozens to hundreds of dies are fabricated at once.
+
+**Example:** Only about 60 H100-sized dies fit on one leading-edge wafer.
+
+**See also:** [Die](#die), [Foundry](#foundry), [Yield](#yield)
+
+---
+
+### Warp
+
+`inference`
+
+> A group of 32 GPU threads that execute the same instruction together in lockstep on an SM.
+
+**Example:** Divergent branches inside a warp serialize, wasting lanes.
+
+**See also:** [Kernel (GPU Kernel)](#kernel-gpu-kernel), [Streaming Multiprocessor (SM)](#streaming-multiprocessor-sm)
+
+---
+
 ### Watermarking
 
 `evaluation-safety`
@@ -3232,6 +3448,18 @@
 **Example:** A planning agent imagines three deployment orders in its world model and picks the one that never takes the database offline.
 
 **See also:** [Planning](#planning), [Vision-Language-Action Model (VLA)](#vision-language-action-model-vla), [Tree of Thoughts](#tree-of-thoughts)
+
+## Y
+
+### Yield
+
+`hardware`
+
+> The fraction of dies on a wafer that pass testing. Low yield on huge dies is a core reason AI GPUs cost so much.
+
+**Example:** A defect in one large die scraps more value than in a small phone chip.
+
+**See also:** [Binning](#binning), [Wafer](#wafer), [Foundry](#foundry)
 
 ## Z
 

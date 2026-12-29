@@ -87,6 +87,11 @@ nav:
       - CPU vs GPU vs NPU: docs/gpus/cpu-vs-gpu-vs-npu.md
       - VRAM and Model Size: docs/gpus/vram-and-model-size.md
       - Choosing a GPU: docs/gpus/choosing-a-gpu.md
+      - How a GPU Chip Is Made: docs/gpus/how-a-gpu-chip-is-made.md
+      - Inside a GPU: docs/gpus/inside-a-gpu.md
+      - Racks and Switches: docs/gpus/racks-and-switches.md
+      - NVIDIA Rubin vs AMD: docs/gpus/nvidia-rubin-vs-amd.md
+      - CUDA How It Works: docs/gpus/cuda-how-it-works.md
       - RAGs: docs/rags/README.md
       - How RAG Works: docs/rags/how-rag-works.md
       - Chunking and Embeddings: docs/rags/chunking-and-embeddings.md

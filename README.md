@@ -21,7 +21,7 @@ This field guide collects them into one maintained, example-first reference:
 
 ### 📖 [Glossary](GLOSSARY.md) — the centerpiece
 
-**271 terms as quick-view cards**, A–Z, across ten categories: Foundations · Models · Hardware · Inference & Serving · Training & Fine-Tuning · RAG / Context / Memory · Agents & Harnesses · Architecture & Design · Evaluation / Safety / Observability · Providers / Formats / Ecosystem. Each card: full-form acronym, plain definition, concrete example, cross-references — spacious and scannable, one term per card.
+**290 terms as quick-view cards**, A–Z, across ten categories: Foundations · Models · Hardware · Inference & Serving · Training & Fine-Tuning · RAG / Context / Memory · Agents & Harnesses · Architecture & Design · Evaluation / Safety / Observability · Providers / Formats / Ecosystem. Each card: full-form acronym, plain definition, concrete example, cross-references — spacious and scannable, one term per card.
 
 ### 🌱 Start simple — dedicated folders
 
@@ -31,7 +31,7 @@ New to this? Start here. Short pages, everyday analogies, pictures and animation
 |---|---|
 | [LLMs](docs/llms/README.md) | Autocomplete that read a library — how big models write, local vs cloud, choosing one |
 | [SLMs](docs/slms/README.md) | A pocket specialist on your own laptop — run it, fine-tune it, when small beats big |
-| [GPUs](docs/gpus/README.md) | 10,000 cooks and a desk called VRAM — sizing and choosing hardware without the jargon |
+| [GPUs](docs/gpus/README.md) | 10,000 cooks and a desk called VRAM — how chips are made, racks & switches, Rubin vs AMD, CUDA |
 | [RAGs](docs/rags/README.md) | An open-book exam for AI — look it up, then answer with citations |
 
 ### 🧭 [Concept guides](docs/README.md)
@@ -57,7 +57,7 @@ Four guided routes through the guides — **Beginner**, **Local AI Builder**, **
 - [Cheat sheets](docs/cheat-sheets.md) — sizing math, quantization ladder, sampling table, context-budget worksheet, harness/eval/provider checklists
 - [FAQ](docs/faq.md) — 30 questions, beginner to principal
 - [References & reading](docs/references.md) — annotated papers and specs, what to read first
-- [Glossary as data](data/README.md) — all 271 terms as JSON/CSV, regenerated and freshness-checked in CI
+- [Glossary as data](data/README.md) — all 290 terms as JSON/CSV, regenerated and freshness-checked in CI
 
 ### 🧪 [Examples](examples/README.md)
 

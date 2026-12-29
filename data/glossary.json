@@ -244,6 +244,17 @@
     ]
   },
   {
+    "term": "Binning",
+    "full_form_or_null": null,
+    "category": "hardware",
+    "definition": "Sorting tested dies by speed, leakage, and working units, then selling each bin as a different product tier.",
+    "example": "A die with a few defective SMs becomes a cheaper GPU model with those units disabled.",
+    "see_also": [
+      "Yield",
+      "Die"
+    ]
+  },
+  {
     "term": "Bits Per Weight",
     "full_form_or_null": "bpw",
     "category": "inference",
@@ -326,6 +337,17 @@
     "example": "Keeping the checkpoint with the best held-out loss rather than the final one.",
     "see_also": [
       "Epoch"
+    ]
+  },
+  {
+    "term": "Chiplet",
+    "full_form_or_null": null,
+    "category": "hardware",
+    "definition": "A small specialized die designed to be combined with other chiplets in one package instead of building one giant die.",
+    "example": "AMD server CPUs and GPUs mix compute, cache, and I/O chiplets on one package.",
+    "see_also": [
+      "Die",
+      "CoWoS (Chip-on-Wafer-on-Substrate)"
     ]
   },
   {
@@ -501,6 +523,17 @@
     ]
   },
   {
+    "term": "CoWoS",
+    "full_form_or_null": "Chip-on-Wafer-on-Substrate",
+    "category": "hardware",
+    "definition": "TSMC advanced packaging that mounts GPU dies and HBM stacks side by side on an interposer, then on a substrate, creating one huge package.",
+    "example": "Rubin and Blackwell packages join two GPU dies with HBM4/HBM3e stacks via CoWoS.",
+    "see_also": [
+      "Interposer",
+      "HBM (High Bandwidth Memory)"
+    ]
+  },
+  {
     "term": "Cross-Entropy",
     "full_form_or_null": null,
     "category": "foundations",
@@ -607,6 +640,17 @@
     ]
   },
   {
+    "term": "Die",
+    "full_form_or_null": null,
+    "category": "hardware",
+    "definition": "One rectangular piece of silicon cut from a wafer, containing one chip's circuits. A package may contain several dies.",
+    "example": "A Rubin GPU package contains two GPU dies that act as one GPU.",
+    "see_also": [
+      "Wafer",
+      "Chiplet"
+    ]
+  },
+  {
     "term": "Diffusion Model",
     "full_form_or_null": null,
     "category": "models",
@@ -647,6 +691,17 @@
     "example": "Preferring concise, schema-valid tool calls over verbose ones via DPO pairs.",
     "see_also": [
       "RLHF"
+    ]
+  },
+  {
+    "term": "DPU",
+    "full_form_or_null": "Data Processing Unit",
+    "category": "hardware",
+    "definition": "A processor on the network card that offloads networking, storage, and security work from the host CPU.",
+    "example": "BlueField DPUs handle storage and security so Vera CPUs can feed the GPUs.",
+    "see_also": [
+      "Scale-Out",
+      "Provider"
     ]
   },
   {
@@ -742,6 +797,17 @@
     "example": "2,096 SFT rows × 3 epochs at batch 8 is roughly 786 optimizer steps.",
     "see_also": [
       "Checkpoint"
+    ]
+  },
+  {
+    "term": "EUV Lithography",
+    "full_form_or_null": "Extreme Ultraviolet Lithography",
+    "category": "hardware",
+    "definition": "Printing circuit patterns with 13.5 nm extreme-ultraviolet light from ASML machines, enabling the finest transistor features.",
+    "example": "Leading-edge GPU dies need EUV layers printed at a TSMC fab.",
+    "see_also": [
+      "Foundry",
+      "Wafer"
     ]
   },
   {
@@ -861,6 +927,17 @@
     "see_also": [
       "Compute (FLOP)",
       "Memory Bandwidth"
+    ]
+  },
+  {
+    "term": "Foundry",
+    "full_form_or_null": null,
+    "category": "hardware",
+    "definition": "A factory company that manufactures chips designed by others, such as TSMC fabricating NVIDIA and AMD GPUs.",
+    "example": "NVIDIA designs Rubin; TSMC fabricates its dies and CoWoS packages.",
+    "see_also": [
+      "EUV Lithography (Extreme Ultraviolet Lithography)",
+      "Yield"
     ]
   },
   {
@@ -1174,6 +1251,17 @@
     "see_also": []
   },
   {
+    "term": "Interposer",
+    "full_form_or_null": null,
+    "category": "hardware",
+    "definition": "A silicon or organic layer inside a package carrying thousands of fine wires between dies and HBM stacks.",
+    "example": "The interposer is the highway letting a GPU die talk to HBM at terabytes per second.",
+    "see_also": [
+      "CoWoS (Chip-on-Wafer-on-Substrate)",
+      "Die"
+    ]
+  },
+  {
     "term": "Interpretability",
     "full_form_or_null": null,
     "category": "evaluation-safety",
@@ -1204,6 +1292,18 @@
     "see_also": [
       "Structured Output",
       "Constrained Decoding"
+    ]
+  },
+  {
+    "term": "Kernel",
+    "full_form_or_null": "GPU Kernel",
+    "category": "inference",
+    "definition": "One function launched from the CPU and executed by thousands of GPU threads at once, each handling a slice of the data.",
+    "example": "A matmul kernel multiplies weight and activation tiles across every SM.",
+    "see_also": [
+      "CUDA",
+      "Warp",
+      "Streaming Multiprocessor (SM)"
     ]
   },
   {
@@ -1600,6 +1700,17 @@
     "example": "Tensor-parallel serving of a 70B model across NVLink-connected GPUs.",
     "see_also": [
       "Tensor Parallelism"
+    ]
+  },
+  {
+    "term": "NVLink Switch",
+    "full_form_or_null": null,
+    "category": "hardware",
+    "definition": "A switch chip connecting many GPUs so every GPU can talk directly to every other GPU at full speed inside a rack.",
+    "example": "Nine NVLink switch trays wire 72 Rubin GPUs into one scale-up domain.",
+    "see_also": [
+      "Scale-Up",
+      "NVLink"
     ]
   },
   {
@@ -2091,6 +2202,17 @@
     ]
   },
   {
+    "term": "Reticle Limit",
+    "full_form_or_null": null,
+    "category": "hardware",
+    "definition": "The largest pattern a lithography scanner can print in one exposure, about 830 mm², capping single-die size.",
+    "example": "AI GPUs exceed one reticle by joining two dies in a CoWoS package.",
+    "see_also": [
+      "Die",
+      "CoWoS (Chip-on-Wafer-on-Substrate)"
+    ]
+  },
+  {
     "term": "RFT",
     "full_form_or_null": "Rejection Sampling Fine-Tuning",
     "category": "training",
@@ -2174,6 +2296,28 @@
     "example": "Repairs run in a jailed workspace; only approved diffs leave it.",
     "see_also": [
       "Approval Gate"
+    ]
+  },
+  {
+    "term": "Scale-Out",
+    "full_form_or_null": null,
+    "category": "architecture",
+    "definition": "Growing by adding more machines connected over a network such as Ethernet or InfiniBand.",
+    "example": "Training across 100 racks scales out; GPUs inside one rack scale up.",
+    "see_also": [
+      "Scale-Up",
+      "InfiniBand"
+    ]
+  },
+  {
+    "term": "Scale-Up",
+    "full_form_or_null": null,
+    "category": "architecture",
+    "definition": "Growing inside one tightly coupled domain where accelerators share fast links and act almost like one big GPU.",
+    "example": "An NVL72 rack is a 72-GPU scale-up domain joined by NVLink switches.",
+    "see_also": [
+      "Scale-Out",
+      "NVLink Switch"
     ]
   },
   {
@@ -2394,6 +2538,18 @@
     ]
   },
   {
+    "term": "Streaming Multiprocessor",
+    "full_form_or_null": "SM",
+    "category": "hardware",
+    "definition": "The repeated compute tile inside an NVIDIA GPU, holding CUDA cores, tensor cores, registers, and shared memory. AMD's equivalent is the Compute Unit.",
+    "example": "A kernel's thread blocks are scheduled across the GPU's SMs.",
+    "see_also": [
+      "Tensor Core",
+      "Warp",
+      "CUDA"
+    ]
+  },
+  {
     "term": "Structured Output",
     "full_form_or_null": null,
     "category": "architecture",
@@ -2504,6 +2660,17 @@
     "see_also": [
       "Sampling",
       "Top-k"
+    ]
+  },
+  {
+    "term": "Tensor Core",
+    "full_form_or_null": null,
+    "category": "hardware",
+    "definition": "A matrix-math unit inside each SM/CU that multiplies small matrix tiles in one operation, the engine of LLM training and inference.",
+    "example": "FP4 tensor cores do the matmuls behind every generated token.",
+    "see_also": [
+      "Streaming Multiprocessor (SM)",
+      "FLOPS (Floating-Point Operations Per Second)"
     ]
   },
   {
@@ -2733,6 +2900,17 @@
     ]
   },
   {
+    "term": "UALink",
+    "full_form_or_null": "Ultra Accelerator Link",
+    "category": "hardware",
+    "definition": "An open-standard scale-up interconnect for linking accelerators from different vendors, AMD's answer to proprietary NVLink.",
+    "example": "Helios racks carry UALink protocol over Ethernet (UALoE) between MI455X GPUs.",
+    "see_also": [
+      "NVLink",
+      "Scale-Up"
+    ]
+  },
+  {
     "term": "Unified Memory",
     "full_form_or_null": null,
     "category": "hardware",
@@ -2834,6 +3012,29 @@
     ]
   },
   {
+    "term": "Wafer",
+    "full_form_or_null": null,
+    "category": "hardware",
+    "definition": "A polished 300 mm disc of single-crystal silicon on which dozens to hundreds of dies are fabricated at once.",
+    "example": "Only about 60 H100-sized dies fit on one leading-edge wafer.",
+    "see_also": [
+      "Die",
+      "Foundry",
+      "Yield"
+    ]
+  },
+  {
+    "term": "Warp",
+    "full_form_or_null": null,
+    "category": "inference",
+    "definition": "A group of 32 GPU threads that execute the same instruction together in lockstep on an SM.",
+    "example": "Divergent branches inside a warp serialize, wasting lanes.",
+    "see_also": [
+      "Kernel (GPU Kernel)",
+      "Streaming Multiprocessor (SM)"
+    ]
+  },
+  {
     "term": "Watermarking",
     "full_form_or_null": null,
     "category": "evaluation-safety",
@@ -2866,6 +3067,18 @@
       "Planning",
       "Vision-Language-Action Model (VLA)",
       "Tree of Thoughts"
+    ]
+  },
+  {
+    "term": "Yield",
+    "full_form_or_null": null,
+    "category": "hardware",
+    "definition": "The fraction of dies on a wafer that pass testing. Low yield on huge dies is a core reason AI GPUs cost so much.",
+    "example": "A defect in one large die scraps more value than in a small phone chip.",
+    "see_also": [
+      "Binning",
+      "Wafer",
+      "Foundry"
     ]
   },
   {

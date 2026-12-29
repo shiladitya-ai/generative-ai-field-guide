@@ -39,6 +39,14 @@ version for corrections.
 - Visual assets in `assets/`: four SVG diagrams and two animated GIFs
   (token-by-token generation, RAG pipeline).
 
+- GPU deep-dive pages: how a GPU chip is made (wafer/die/HBM/CoWoS),
+  inside a GPU (components), racks and switches (scale-up/out, NVLink),
+  NVIDIA Rubin vs AMD Helios (dated Dec 2026 snapshot), and CUDA how it
+  works — with four new SVG diagrams and two animated GIFs.
+- Glossary grown to 290 terms with 19 hardware cards (die, wafer, EUV,
+  foundry, CoWoS, interposer, chiplet, yield, SM, tensor core, warp,
+  kernel, NVLink switch, scale-up/out, UALink, DPU, and more).
+
 ### Fixed
 
 - Glossary alphabetical ordering (three entries) and `.gitignore` no longer

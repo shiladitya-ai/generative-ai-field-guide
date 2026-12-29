@@ -33,6 +33,11 @@ Three things decide your AI experience, and the GPU controls all three:
 | [CPU vs GPU vs NPU](cpu-vs-gpu-vs-npu.md) | Which chip does what — and when does each one win? |
 | [VRAM and model size](vram-and-model-size.md) | Will this model fit on my machine? |
 | [Choosing a GPU](choosing-a-gpu.md) | What should I look at before I buy or rent one? |
+| [How a GPU chip is made](how-a-gpu-chip-is-made.md) | Sand to rack: wafer, die, HBM, CoWoS packaging — the visual story |
+| [Inside a GPU](inside-a-gpu.md) | SM tiles, tensor cores, caches, memory controllers — the components picture |
+| [Racks and switches](racks-and-switches.md) | Scale-up vs scale-out, NVLink switches, liquid cooling, rack anatomy |
+| [NVIDIA Rubin vs AMD](nvidia-rubin-vs-amd.md) | Vera Rubin NVL72 vs Helios MI455X, CUDA vs ROCm (Dec 2026 snapshot) |
+| [CUDA: how it works](cuda-how-it-works.md) | Kernels, threads, warps, streams — the process, with code |
 
 ## A tiny example
 

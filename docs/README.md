@@ -18,7 +18,7 @@ Short, visual, analogy-first pages. Read these first, then dive into the numbere
 
 - [LLMs](llms/README.md) — how big models write, local vs cloud, choosing one
 - [SLMs](slms/README.md) — small models on your laptop: run, fine-tune, compare
-- [GPUs](gpus/README.md) — VRAM as desk size, CPU vs GPU vs NPU, choosing hardware
+- [GPUs](gpus/README.md) — VRAM as desk size, how chips are made, inside a GPU, racks & switches, Rubin vs AMD, CUDA
 - [RAGs](rags/README.md) — open-book AI: pipeline, chunking, embeddings, mistakes
 
 ## The map
