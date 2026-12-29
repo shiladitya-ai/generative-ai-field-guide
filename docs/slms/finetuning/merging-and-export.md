@@ -6,7 +6,7 @@ Training produced sticky notes. Serving wants a finished book.
 
 Merging writes the notes into the pages. Export prints the book in the format your reader — [Ollama](../../../GLOSSARY.md#ollama) or [llama.cpp](../../../GLOSSARY.md#llamacpp) — can open: [GGUF](../../../GLOSSARY.md#gguf), quantized to fit your desk.
 
-![Export pipeline: adapter merge, GGUF conversion, Ollama create, gate check](../../../assets/export-pipeline.svg)
+![Merge flow: base weights plus adapter become merged model, quantized to GGUF, served by Ollama](../../../assets/merge-export-flow.svg)
 
 ## Step 1: Merge the adapter into the base
 

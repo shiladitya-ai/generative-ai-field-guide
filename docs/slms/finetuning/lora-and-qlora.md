@@ -8,7 +8,11 @@ Full fine-tuning is rewriting the whole textbook. Every page changes. You need a
 
 [QLoRA (Quantized Low-Rank Adaptation)](../../../GLOSSARY.md#qlora-quantized-low-rank-adaptation) adds one trick: the textbook itself is printed in tiny type ([quantization](../../../GLOSSARY.md#quantization)) so it fits a small desk — your 8 GB [VRAM (Video RAM)](../../../GLOSSARY.md#vram-video-ram). You still write the sticky notes in normal size.
 
-![LoRA adapter beside a frozen quantized base model](../../../assets/lora-adapter.svg)
+![LoRA matrices: frozen W plus thin trainable A and B whose product is the update](../../../assets/lora-matrices.svg)
+
+![Memory anatomy: full fine-tuning versus QLoRA against an 8 GB VRAM limit](../../../assets/qlora-memory.svg)
+
+![Animated: adapter matrices brighten as loss falls while the base stays frozen](../../../assets/lora-training.gif)
 
 ## The math, in plain words
 

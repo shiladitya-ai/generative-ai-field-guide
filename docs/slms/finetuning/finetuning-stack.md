@@ -75,4 +75,6 @@ Verify in order: GPU visible → 4-bit base loads → 20-step smoke train → ad
 > 2. Train in WSL2 on Windows; serve natively with Ollama. Pin matched versions.
 > 3. Verify `torch.cuda.is_available()` first. Half of all "slow training" is a CPU build.
 
+![Fine-tuning stack layers from driver and GPU up to framework and training script](../../../assets/finetuning-stack-layers.svg)
+
 Deeper: [Merging and export](merging-and-export.md) · [Serving an SLM](../serving-an-slm.md) · [Glossary](../../../GLOSSARY.md)

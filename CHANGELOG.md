@@ -65,6 +65,12 @@ version for corrections.
 - Glossary cross-references: first use of each abbreviation in every page
   now links to its glossary card. Glossary grown to 314 terms (GPU/CPU/API).
 
+- Fine-tuning visuals upgraded from flow boxes to illustrated component
+  diagrams: LoRA matrix shapes, QLoRA memory anatomy, dataset funnel,
+  SFT/DPO/RLVR paths, stack layers, circular training loop, merge flow,
+  plus animated LoRA-training and dataset-funnel GIFs. Every fine-tuning
+  page now carries a visual.
+
 ### Fixed
 
 - Glossary alphabetical ordering (three entries) and `.gitignore` no longer

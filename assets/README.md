@@ -23,6 +23,10 @@ text (easy to review in a pull request); GIFs are generated animations.
 | `multi-agent.svg` / `software-factory.svg` / `agent-safety.svg` | Multi-agent, factory stations, safety layers | docs/agents |
 | `lora-adapter.svg` / `dataset-recipe.svg` | LoRA/QLoRA adapter; dataset recipe | docs/slms/finetuning |
 | `training-loop.svg` / `training-loss.gif` / `export-pipeline.svg` | Training run; loss curve; merge/export | docs/slms/finetuning |
+| `lora-matrices.svg` / `qlora-memory.svg` / `lora-training.gif` | LoRA matrix shapes; memory anatomy bars; adapter learning animation | docs/slms/finetuning/lora-and-qlora |
+| `dataset-funnel.svg` / `dataset-funnel.gif` | Dataset funnel with locked held-out eval | docs/slms/finetuning/dataset-design |
+| `sft-dpo-rlvr.svg` / `finetuning-stack-layers.svg` | Three teaching paths; stack layers | docs/slms/finetuning |
+| `training-loop-circle.svg` / `merge-export-flow.svg` | Circular training loop; merge/quantize/serve flow | docs/slms/finetuning |
 | `gpu-vram-desk.svg` | VRAM as desk size | docs/gpus |
 | `rag-open-book.svg` | RAG as an open-book exam | docs/rags |
 | `rag-pipeline.gif` | Animated RAG pipeline | docs/rags/how-rag-works |

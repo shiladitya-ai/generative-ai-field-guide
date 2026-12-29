@@ -6,7 +6,9 @@ Training is an oven. The dataset is the ingredients. A great oven cannot save sp
 
 Most fine-tuning failures are dataset failures wearing a training costume. This page is how to cook the ingredients right.
 
-![Dataset recipe: sources, filter, format, split](../../../assets/dataset-recipe.svg)
+![Dataset funnel: generate wide, dedupe, verify, balance, with held-out eval locked away](../../../assets/dataset-funnel.svg)
+
+![Animated dataset funnel filtering examples down to a verified training set](../../../assets/dataset-funnel.gif)
 
 ## What one example looks like
 

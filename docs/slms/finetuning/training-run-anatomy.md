@@ -6,7 +6,7 @@ Training is teaching with flashcards. Show an example, let the model guess, meas
 
 That measured wrongness is the [loss](../../../GLOSSARY.md#loss). Everything in this page is about nudging well: not too hard, not too soft, not too long.
 
-![The training loop: batch, predict, loss, update](../../../assets/training-loop.svg)
+![Circular training loop: batch, forward, loss, backward, update, checkpoint](../../../assets/training-loop-circle.svg)
 
 ![Loss curve falling over training steps](../../../assets/training-loss.gif)
 

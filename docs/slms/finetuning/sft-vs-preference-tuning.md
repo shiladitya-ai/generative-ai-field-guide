@@ -70,4 +70,6 @@ Repair station, 50 held-out tasks. Base 4B model: 31/50, messy format. After SFT
 > 2. Rejection sampling is the cheap, stable middle when you have a checker.
 > 3. Every stage is judged on the same frozen gate. Stop when the gate passes.
 
+![Three teaching paths from a base model: SFT imitate, DPO prefer, RLVR reward verified success](../../../assets/sft-dpo-rlvr.svg)
+
 Deeper: [The fine-tuning stack](finetuning-stack.md) · [Distillation and teacher data](../distillation-and-teacher-data.md) · [Glossary](../../../GLOSSARY.md)
