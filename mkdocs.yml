@@ -57,6 +57,9 @@ theme:
 plugins:
   - search
 
+extra_javascript:
+  - https://unpkg.com/mermaid@11.12.0/dist/mermaid.min.js
+
 markdown_extensions:
   - admonition
   - tables
