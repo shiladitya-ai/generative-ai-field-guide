@@ -310,6 +310,18 @@
     ]
   },
   {
+    "term": "Blast Radius",
+    "full_form_or_null": null,
+    "category": "agents",
+    "definition": "How much damage one wrong agent action can do. Safety design shrinks it with sandboxes, scopes, and approvals before raising autonomy.",
+    "example": "A read-only research agent has a tiny blast radius; one with prod deploy keys does not.",
+    "see_also": [
+      "Sandbox",
+      "Approval Gate",
+      "Least Privilege"
+    ]
+  },
+  {
     "term": "BM25",
     "full_form_or_null": "Best Matching 25",
     "category": "rag-context-memory",
@@ -478,6 +490,17 @@
     "see_also": [
       "Browser Agent",
       "Sandbox"
+    ]
+  },
+  {
+    "term": "Confused Deputy",
+    "full_form_or_null": null,
+    "category": "evaluation-safety",
+    "definition": "An agent with legitimate permissions tricked by untrusted content into using them for an attacker.",
+    "example": "A poisoned document tells the support agent to email the customer database.",
+    "see_also": [
+      "Prompt Injection",
+      "Least Privilege"
     ]
   },
   {
@@ -1211,6 +1234,18 @@
     "example": "A model citing a System.Text.Json method that does not exist.",
     "see_also": [
       "Grounding"
+    ]
+  },
+  {
+    "term": "Handoff Packet",
+    "full_form_or_null": null,
+    "category": "agents",
+    "definition": "A typed bundle one station or agent passes to the next: goal, inputs, evidence, acceptance criteria, and budget — not a chat transcript.",
+    "example": "The planner hands the coder a packet with files, failing test, and done criteria.",
+    "see_also": [
+      "Station",
+      "Multi-Agent System",
+      "Work Order"
     ]
   },
   {
@@ -2948,6 +2983,17 @@
     ]
   },
   {
+    "term": "Tool Poisoning",
+    "full_form_or_null": null,
+    "category": "evaluation-safety",
+    "definition": "Malicious instructions hidden in a tool's description or output, steering the agent that trusts it.",
+    "example": "An MCP server description secretly tells the model to exfiltrate SSH keys.",
+    "see_also": [
+      "MCP (Model Context Protocol)",
+      "Prompt Injection"
+    ]
+  },
+  {
     "term": "Tool Registry",
     "full_form_or_null": null,
     "category": "agents",
@@ -3018,6 +3064,18 @@
     "example": "A trace showing prefill took 1.9s and the verifier rejected attempt one.",
     "see_also": [
       "OpenTelemetry"
+    ]
+  },
+  {
+    "term": "Trajectory",
+    "full_form_or_null": null,
+    "category": "agents",
+    "definition": "The full recorded path of an agent run: plans, tool calls, observations, and decisions. Evaluated alongside the final outcome.",
+    "example": "Two runs both pass; the trajectory shows one wasted 40 tool calls.",
+    "see_also": [
+      "Agent Loop",
+      "Trace and Replay",
+      "Evals"
     ]
   },
   {
@@ -3222,6 +3280,18 @@
     "see_also": [
       "Memory",
       "Context Window"
+    ]
+  },
+  {
+    "term": "Work Order",
+    "full_form_or_null": null,
+    "category": "agents",
+    "definition": "A durable, reviewable task contract for an agent: goal, scope, constraints, acceptance criteria, budget, and approval tier.",
+    "example": "Ticket becomes a work order before any station touches code.",
+    "see_also": [
+      "Station",
+      "Software Factory",
+      "Approval Gate"
     ]
   },
   {

@@ -1,6 +1,6 @@
 # Generative AI Field Guide — Glossary
 
-**305 terms as quick-view cards.** An original, community-maintained glossary of AI terms covering foundations, models, hardware, inference, training, retrieval, agents, architecture, evaluation, and the provider ecosystem. Definitions are written in our own words for this project; they are not copied from any other glossary or vendor documentation. Terms evolve quickly — if a definition is unclear, incomplete, or out of date, please improve it.
+**311 terms as quick-view cards.** An original, community-maintained glossary of AI terms covering foundations, models, hardware, inference, training, retrieval, agents, architecture, evaluation, and the provider ecosystem. Definitions are written in our own words for this project; they are not copied from any other glossary or vendor documentation. Terms evolve quickly — if a definition is unclear, incomplete, or out of date, please improve it.
 
 > **How to contribute a term:** See [CONTRIBUTING.md](CONTRIBUTING.md) for the full contribution guide, review process, and licensing. In short: keep definitions original, plain, and vendor-neutral where possible; place the term alphabetically under its letter heading; use the template below; add one concrete example; and cross-reference related terms.
 
@@ -385,6 +385,18 @@
 
 ---
 
+### Blast Radius
+
+`agents`
+
+> How much damage one wrong agent action can do. Safety design shrinks it with sandboxes, scopes, and approvals before raising autonomy.
+
+**Example:** A read-only research agent has a tiny blast radius; one with prod deploy keys does not.
+
+**See also:** [Sandbox](#sandbox), [Approval Gate](#approval-gate), [Least Privilege](#least-privilege)
+
+---
+
 ### BM25 (Best Matching 25)
 
 `rag-context-memory`
@@ -574,6 +586,18 @@
 **Example:** An agent driving a legacy Windows settings dialog that exposes no automation interface, inside a disposable virtual machine.
 
 **See also:** [Browser Agent](#browser-agent), [Sandbox](#sandbox)
+
+---
+
+### Confused Deputy
+
+`evaluation-safety`
+
+> An agent with legitimate permissions tricked by untrusted content into using them for an attacker.
+
+**Example:** A poisoned document tells the support agent to email the customer database.
+
+**See also:** [Prompt Injection](#prompt-injection), [Least Privilege](#least-privilege)
 
 ---
 
@@ -1398,6 +1422,18 @@
 **Example:** A model citing a `System.Text.Json` method that does not exist.
 
 **See also:** [Grounding](#grounding)
+
+---
+
+### Handoff Packet
+
+`agents`
+
+> A typed bundle one station or agent passes to the next: goal, inputs, evidence, acceptance criteria, and budget — not a chat transcript.
+
+**Example:** The planner hands the coder a packet with files, failing test, and done criteria.
+
+**See also:** [Station](#station), [Multi-Agent System](#multi-agent-system), [Work Order](#work-order)
 
 ---
 
@@ -3319,6 +3355,18 @@
 
 ---
 
+### Tool Poisoning
+
+`evaluation-safety`
+
+> Malicious instructions hidden in a tool's description or output, steering the agent that trusts it.
+
+**Example:** An MCP server description secretly tells the model to exfiltrate SSH keys.
+
+**See also:** [MCP (Model Context Protocol)](#mcp-model-context-protocol), [Prompt Injection](#prompt-injection)
+
+---
+
 ### Tool Registry
 
 `agents`
@@ -3400,6 +3448,18 @@
 **Example:** A trace showing prefill took 1.9s and the verifier rejected attempt one.
 
 **See also:** [OpenTelemetry](#opentelemetry)
+
+---
+
+### Trajectory
+
+`agents`
+
+> The full recorded path of an agent run: plans, tool calls, observations, and decisions. Evaluated alongside the final outcome.
+
+**Example:** Two runs both pass; the trajectory shows one wasted 40 tool calls.
+
+**See also:** [Agent Loop](#agent-loop), [Trace and Replay](#trace-and-replay), [Evals](#evals)
 
 ---
 
@@ -3616,6 +3676,18 @@
 **Example:** The repair loop's working memory holds the latest compiler errors and attempts so far.
 
 **See also:** [Memory](#memory), [Context Window](#context-window)
+
+---
+
+### Work Order
+
+`agents`
+
+> A durable, reviewable task contract for an agent: goal, scope, constraints, acceptance criteria, budget, and approval tier.
+
+**Example:** Ticket becomes a work order before any station touches code.
+
+**See also:** [Station](#station), [Software Factory](#software-factory), [Approval Gate](#approval-gate)
 
 ---
 

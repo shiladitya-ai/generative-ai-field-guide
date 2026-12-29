@@ -54,6 +54,11 @@ version for corrections.
   9 new SVG diagrams, 3 animated GIFs.
 - Glossary grown to 305 terms.
 
+- New Agents start-simple folder (9 pages): what is an agent, loop and
+  tools, MCP, memory, multi-agent, harness/software factory, safety and
+  approvals, evaluating agents — 6 diagrams + animated agent-loop GIF.
+- Glossary grown to 311 terms.
+
 ### Fixed
 
 - Glossary alphabetical ordering (three entries) and `.gitignore` no longer

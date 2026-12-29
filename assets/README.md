@@ -18,6 +18,9 @@ text (easy to review in a pull request); GIFs are generated animations.
 | `slm-serving-stack.svg` / `distillation.svg` | Local serving stack; teacher to student | docs/slms |
 | `vector-index.svg` / `hybrid-search.svg` / `hybrid-search.gif` | Vector index; hybrid search + reranking | docs/rags |
 | `rag-production.svg` | Production RAG pipeline | docs/rags/rag-in-production |
+| `agent-loop.svg` / `agent-loop.gif` | Agent loop goal-plan-act-observe-verify | docs/agents/agent-loop-and-tools |
+| `mcp-stack.svg` / `agent-memory.svg` | MCP host-client-server; four memory kinds | docs/agents |
+| `multi-agent.svg` / `software-factory.svg` / `agent-safety.svg` | Multi-agent, factory stations, safety layers | docs/agents |
 | `gpu-vram-desk.svg` | VRAM as desk size | docs/gpus |
 | `rag-open-book.svg` | RAG as an open-book exam | docs/rags |
 | `rag-pipeline.gif` | Animated RAG pipeline | docs/rags/how-rag-works |

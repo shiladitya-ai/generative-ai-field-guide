@@ -20,6 +20,7 @@ Short, visual, analogy-first pages. Read these first, then dive into the numbere
 - [SLMs](slms/README.md) — quantization, serving, distillation, on-device, evaluation
 - [GPUs](gpus/README.md) — VRAM as desk size, how chips are made, inside a GPU, racks & switches, Rubin vs AMD, CUDA
 - [RAGs](rags/README.md) — vector databases, hybrid search, evaluation, advanced + production RAG
+- [Agents](agents/README.md) — agent loop, tools, MCP, memory, multi-agent, harness/software factory, safety, evals
 
 ## The map
 
