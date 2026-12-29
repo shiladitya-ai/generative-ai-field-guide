@@ -1,5 +1,8 @@
 # 10 · Providers and Ecosystem
 
+
+> **In simple words:** Choosing a provider is hiring a supplier: check quality, speed, price, privacy, license, and how hard it is to leave.
+
 > Terms in **bold** are defined in the [Glossary](../GLOSSARY.md).
 > This doc teaches *how to evaluate*; it deliberately avoids prices and
 > rankings that go stale. Always check current provider docs/terms.

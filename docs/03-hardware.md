@@ -1,5 +1,8 @@
 # 03 · Hardware for AI
 
+
+> **In simple words:** The GPU is the kitchen, VRAM is the desk. If the model and its notes fit on the desk, answers are fast. If not, everything slows down.
+
 > Terms in **bold** are defined in the [Glossary](../GLOSSARY.md).
 
 ```mermaid

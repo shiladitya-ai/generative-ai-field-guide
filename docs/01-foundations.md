@@ -1,5 +1,8 @@
 # 01 · Foundations
 
+
+> **In simple words:** AI models are prediction machines. Give them words, they predict the next piece of a word. Everything else — chat, code, agents — is built on that one trick.
+
 > Terms in **bold** are defined in the [Glossary](../GLOSSARY.md).
 
 ## The family tree

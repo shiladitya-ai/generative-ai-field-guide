@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560" font-family="Segoe UI, Arial, sans-serif">
+<rect width="1200" height="560" rx="24" fill="#0f172a"/>
+<text x="60" y="80" font-size="42" font-weight="700" fill="#f8fafc">An SLM on your laptop</text>
+<text x="60" y="125" font-size="24" fill="#cbd5e1">SLM = Small Language Model. Small enough to live on your own machine.</text>
+<rect x="60" y="210" width="217" height="170" rx="18" fill="#2563eb"/>
+<text x="168" y="272" font-size="27" font-weight="700" fill="#ffffff" text-anchor="middle">Download once</text>
+<text x="168" y="322" font-size="19" fill="#e0f2fe" text-anchor="middle">a few gigabytes</text>
+<path d="M 285 295 L 339 295" stroke="#facc15" stroke-width="7" marker-end="url(#arrow)"/>
+<rect x="347" y="210" width="217" height="170" rx="18" fill="#7c3aed"/>
+<text x="455" y="272" font-size="27" font-weight="700" fill="#ffffff" text-anchor="middle">Runs offline</text>
+<text x="455" y="322" font-size="19" fill="#e0f2fe" text-anchor="middle">no internet needed</text>
+<path d="M 572 295 L 626 295" stroke="#facc15" stroke-width="7" marker-end="url(#arrow)"/>
+<rect x="634" y="210" width="217" height="170" rx="18" fill="#db2777"/>
+<text x="742" y="256" font-size="27" font-weight="700" fill="#ffffff" text-anchor="middle">Private by</text>
+<text x="742" y="290" font-size="27" font-weight="700" fill="#ffffff" text-anchor="middle">default</text>
+<text x="742" y="322" font-size="19" fill="#e0f2fe" text-anchor="middle">data stays with you</text>
+<path d="M 859 295 L 913 295" stroke="#facc15" stroke-width="7" marker-end="url(#arrow)"/>
+<rect x="921" y="210" width="217" height="170" rx="18" fill="#059669"/>
+<text x="1029" y="272" font-size="27" font-weight="700" fill="#ffffff" text-anchor="middle">Fast + free</text>
+<text x="1029" y="322" font-size="19" fill="#e0f2fe" text-anchor="middle">your GPU does the work</text>
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L9,3 L0,6 Z" fill="#facc15"/></marker></defs>
+<text x="60" y="500" font-size="23" fill="#94a3b8">Analogy: a pocket specialist, not a giant generalist. Generative AI Field Guide.</text></svg>

@@ -1,5 +1,8 @@
 # 04 · Inference and Serving
 
+
+> **In simple words:** Inference is just running the model. Serving is running it reliably for many people at once, and measuring speed honestly.
+
 > Terms in **bold** are defined in the [Glossary](../GLOSSARY.md).
 
 **Inference** is running a trained model to get outputs. **Serving** is

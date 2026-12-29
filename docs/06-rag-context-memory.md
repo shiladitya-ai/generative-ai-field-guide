@@ -1,5 +1,8 @@
 # 06 · RAG, Context, and Memory
 
+
+> **In simple words:** RAG is an open-book exam. Instead of memorizing your documents, the model looks up the right pages and answers with citations.
+
 > Terms in **bold** are defined in the [Glossary](../GLOSSARY.md).
 
 **Retrieval-Augmented Generation (RAG)** grounds a model in your documents:

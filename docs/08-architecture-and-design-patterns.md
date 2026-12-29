@@ -1,5 +1,8 @@
 # 08 · Architecture and Design Patterns
 
+
+> **In simple words:** Good AI architecture is boring on purpose: small parts, clear contracts, a router, a verifier, and a cost budget.
+
 > Terms in **bold** are defined in the [Glossary](../GLOSSARY.md).
 
 ## Reference architectures

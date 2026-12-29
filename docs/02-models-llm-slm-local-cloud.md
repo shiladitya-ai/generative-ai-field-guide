@@ -1,5 +1,8 @@
 # 02 · Models: LLM, SLM, Local, Cloud
 
+
+> **In simple words:** Big model in the cloud = giant generalist you rent. Small model on your laptop = pocket specialist you own. Most real systems use both.
+
 > Terms in **bold** are defined in the [Glossary](../GLOSSARY.md).
 
 ## Size classes

@@ -5,10 +5,18 @@ The Markdown glossary is the single source of truth; these exports exist so
 other tools (search, flashcards, a future docs site, downstream datasets)
 can consume the terms without scraping prose. Standard library only.
 
-Entry format parsed (see the template at the top of GLOSSARY.md):
+Entry format parsed (see the template at the top of GLOSSARY.md) — each
+term is a quick-view card:
 
-    **Term (Full Form)** `category-tag` — Definition sentences.
-    *Example:* One concrete example. See also [Other Term](#other-term).
+    ### Term (Full Form)
+
+    `category-tag`
+
+    > Definition sentences.
+
+    **Example:** One concrete example.
+
+    **See also:** [Other Term](#other-term)
 
 The parenthetical full form and the "See also" list are optional. The
 template example inside the fenced code block is skipped, as is any other
@@ -80,8 +88,34 @@ def parse_glossary(text: str) -> list[dict]:
     bold-led line that looks like an entry but does not parse, so format
     drift fails loudly instead of silently dropping terms."""
     entries: list[dict] = []
-    # Join wrapped lines: an entry runs until the next blank line.
-    for block in re.split(r"\n\s*\n", strip_fenced_code(text)):
+    text = strip_fenced_code(text)
+    # Card format: ### Heading, `category`, > definition, **Example:** ...
+    card_re = re.compile(
+        r"^### (?P<heading>[^\n]+)\n\n`(?P<category>[a-z0-9-]+)`\n\n"
+        r"> (?P<definition>(?:(?!\n\n---|\n### ).)+?)\n\n\*\*Example:\*\* (?P<example>(?:(?!\n\n---|\n### ).)+?)"
+        r"(?:\n\n\*\*See also:\*\* (?P<refs>.+?))?(?=\n\n---|\n\n## |\Z)",
+        re.M | re.S,
+    )
+    for match in card_re.finditer(text):
+        heading = match.group("heading").strip()
+        heading_match = HEADING_RE.match(heading)
+        if heading_match:
+            term = heading_match.group("term").strip()
+            full_form = heading_match.group("full_form").strip() or None
+        else:
+            term, full_form = heading, None
+        entries.append({
+            "term": term,
+            "full_form_or_null": full_form,
+            "category": match.group("category"),
+            "definition": plain(match.group("definition")),
+            "example": plain(match.group("example")),
+            "see_also": [plain(r) for r in LINK_RE.findall(match.group("refs") or "")],
+        })
+    if entries:
+        return entries
+    # Legacy single-paragraph format (kept for robustness).
+    for block in re.split(r"\n\s*\n", text):
         block = " ".join(line.strip() for line in block.splitlines()).strip()
         if not block.startswith("**"):
             continue

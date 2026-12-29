@@ -29,6 +29,16 @@ version for corrections.
   C#/.NET Ollama chat example.
 - Mermaid diagrams in all ten concept guides.
 
+- Glossary grown from 195 to 271 terms (multimodal/embodied, architecture
+  and platform, hardware interconnects, inference internals, training
+  frontier, RAG/context, agents, interpretability) and reformatted as
+  spacious quick-view cards, one term per card.
+- Dedicated simplified folders — `docs/llms/`, `docs/slms/`, `docs/gpus/`,
+  `docs/rags/` — analogy-first short pages with visuals, plus "In simple
+  words" boxes atop all ten concept guides.
+- Visual assets in `assets/`: four SVG diagrams and two animated GIFs
+  (token-by-token generation, RAG pipeline).
+
 ### Fixed
 
 - Glossary alphabetical ordering (three entries) and `.gitignore` no longer

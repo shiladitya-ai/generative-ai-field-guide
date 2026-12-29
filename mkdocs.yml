@@ -74,6 +74,23 @@ markdown_extensions:
 nav:
   - Home: README.md
   - Glossary: GLOSSARY.md
+  - Start Simple:
+      - LLMs: docs/llms/README.md
+      - How LLMs Work: docs/llms/how-llms-work.md
+      - Local vs Cloud LLMs: docs/llms/local-vs-cloud-llms.md
+      - Choosing an LLM: docs/llms/choosing-an-llm.md
+      - SLMs: docs/slms/README.md
+      - Run an SLM Locally: docs/slms/run-an-slm-locally.md
+      - Fine-Tune an SLM: docs/slms/fine-tune-an-slm.md
+      - SLM vs LLM: docs/slms/slm-vs-llm.md
+      - GPUs: docs/gpus/README.md
+      - CPU vs GPU vs NPU: docs/gpus/cpu-vs-gpu-vs-npu.md
+      - VRAM and Model Size: docs/gpus/vram-and-model-size.md
+      - Choosing a GPU: docs/gpus/choosing-a-gpu.md
+      - RAGs: docs/rags/README.md
+      - How RAG Works: docs/rags/how-rag-works.md
+      - Chunking and Embeddings: docs/rags/chunking-and-embeddings.md
+      - RAG Mistakes and Fixes: docs/rags/rag-mistakes-and-fixes.md
   - Concept Guides:
       - Overview & Learning Paths: docs/README.md
       - 01 Foundations: docs/01-foundations.md

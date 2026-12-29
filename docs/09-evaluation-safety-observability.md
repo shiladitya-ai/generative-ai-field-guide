@@ -1,5 +1,8 @@
 # 09 · Evaluation, Safety, and Observability
 
+
+> **In simple words:** Never trust a demo. Keep a golden test set, measure every change, and watch production traces like a flight recorder.
+
 > Terms in **bold** are defined in the [Glossary](../GLOSSARY.md).
 
 If you can't measure it, you can't improve it, ship it, or trust it with

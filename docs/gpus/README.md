@@ -1,0 +1,46 @@
+# GPUs for AI — The Simple Guide
+
+**GPU** means **Graphics Processing Unit**. It was built to draw game graphics. Today it is also the engine that runs most AI models.
+
+## The one-picture idea
+
+Think of a restaurant kitchen.
+
+- A **CPU** (Central Processing Unit) is one brilliant head chef. Fast, flexible, great at tricky one-off jobs.
+- A **GPU** is 10,000 cooks. Each cook is simple. But they all chop at the same time.
+
+AI math is mostly the same small calculation repeated billions of times. That is perfect work for 10,000 cooks, and slow work for one chef — no matter how brilliant.
+
+```mermaid
+flowchart LR
+    Q["Your question<br/>(prompt)"] --> M["AI model<br/>(billions of small numbers)"]
+    M --> G["GPU: thousands of<br/>small cores working at once"]
+    G --> A["Answer, token by token<br/>(a token is a word-piece)"]
+```
+
+## Why the GPU matters to you
+
+Three things decide your AI experience, and the GPU controls all three:
+
+1. **Will the model fit?** The model must sit in the GPU's memory, called **VRAM** (Video RAM). Too big, and it will not run well — or at all.
+2. **How fast is the answer?** Speed is measured in **tokens per second**. More GPU memory speed usually means faster answers.
+3. **How much can it remember at once?** Long documents and long chats need extra memory on top of the model.
+
+## Map of this folder
+
+| Page | Question it answers |
+|---|---|
+| [CPU vs GPU vs NPU](cpu-vs-gpu-vs-npu.md) | Which chip does what — and when does each one win? |
+| [VRAM and model size](vram-and-model-size.md) | Will this model fit on my machine? |
+| [Choosing a GPU](choosing-a-gpu.md) | What should I look at before I buy or rent one? |
+
+## A tiny example
+
+A small 4-billion-parameter model, squeezed with 4-bit quantization, takes about 2.5 GB. It fits easily on an 8 GB laptop GPU and answers faster than you can read. The same model on a CPU alone might crawl at a few words per second. Same brain — very different kitchen.
+
+> **3 things to remember**
+> 1. A GPU is thousands of simple workers; AI math loves that.
+> 2. VRAM size decides which models fit.
+> 3. Memory speed decides how fast answers come out.
+
+**Go deeper:** [Hardware guide](../03-hardware.md) · [Inference and serving](../04-inference-and-serving.md) · [Glossary](../../GLOSSARY.md)

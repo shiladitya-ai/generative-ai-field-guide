@@ -1,5 +1,8 @@
 # 05 · Training and Fine-Tuning
 
+
+> **In simple words:** Fine-tuning is a training week for a specialist: show good examples, adjust a small adapter, then test on questions it never saw.
+
 > Terms in **bold** are defined in the [Glossary](../GLOSSARY.md).
 
 ## The training ladder

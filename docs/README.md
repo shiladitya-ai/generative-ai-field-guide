@@ -12,6 +12,15 @@ Sister projects by the same author: [SpindleHarness](https://github.com/shiladit
 (a vendor-neutral AI Software Factory reference architecture). This field guide
 explains the concepts those projects apply.
 
+## Start simple — dedicated folders
+
+Short, visual, analogy-first pages. Read these first, then dive into the numbered guides.
+
+- [LLMs](llms/README.md) — how big models write, local vs cloud, choosing one
+- [SLMs](slms/README.md) — small models on your laptop: run, fine-tune, compare
+- [GPUs](gpus/README.md) — VRAM as desk size, CPU vs GPU vs NPU, choosing hardware
+- [RAGs](rags/README.md) — open-book AI: pipeline, chunking, embeddings, mistakes
+
 ## The map
 
 | # | Doc | Question it answers |

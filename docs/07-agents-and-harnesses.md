@@ -1,5 +1,8 @@
 # 07 · Agents and Harnesses
 
+
+> **In simple words:** An agent is a worker. The harness is its manager: tools, budgets, approvals, safety checks, and a record of everything it did.
+
 > Terms in **bold** are defined in the [Glossary](../GLOSSARY.md).
 
 ## Chatbot vs workflow vs agent

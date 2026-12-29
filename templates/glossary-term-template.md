@@ -1,9 +1,12 @@
-<!-- Copy this block into GLOSSARY.md under the right letter, alphabetically. -->
+<!-- Copy this card into GLOSSARY.md under the right letter heading,
+     alphabetically. Keep it spacious: one term per card. -->
 
-### <Term> (<ACRONYM if any>)
+### <Term> (<Full Form if acronym>)
 
-**Definition:** One or two sentences, in your own words. Expand the acronym.
+`<category-tag>`
+
+> One to three sentences defining the term in plain language, in your own words.
 
 **Example:** One concrete sentence showing the term in use.
 
-**Related:** <links to other glossary terms / docs>
+**See also:** [Related Term](#related-term)

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560" font-family="Segoe UI, Arial, sans-serif">
+<rect width="1200" height="560" rx="24" fill="#0f172a"/>
+<text x="60" y="80" font-size="42" font-weight="700" fill="#f8fafc">How an LLM writes</text>
+<text x="60" y="125" font-size="24" fill="#cbd5e1">LLM = Large Language Model. It predicts one token at a time, then repeats.</text>
+<rect x="60" y="210" width="160" height="170" rx="18" fill="#2563eb"/>
+<text x="140" y="272" font-size="27" font-weight="700" fill="#ffffff" text-anchor="middle">Your prompt</text>
+<text x="140" y="322" font-size="19" fill="#e0f2fe" text-anchor="middle">the words you give it</text>
+<path d="M 228 295 L 282 295" stroke="#facc15" stroke-width="7" marker-end="url(#arrow)"/>
+<rect x="290" y="210" width="160" height="170" rx="18" fill="#7c3aed"/>
+<text x="370" y="272" font-size="27" font-weight="700" fill="#ffffff" text-anchor="middle">Tokens</text>
+<text x="370" y="322" font-size="19" fill="#e0f2fe" text-anchor="middle">words split into pieces</text>
+<path d="M 458 295 L 512 295" stroke="#facc15" stroke-width="7" marker-end="url(#arrow)"/>
+<rect x="520" y="210" width="160" height="170" rx="18" fill="#db2777"/>
+<text x="600" y="272" font-size="27" font-weight="700" fill="#ffffff" text-anchor="middle">Transformer</text>
+<text x="600" y="322" font-size="19" fill="#e0f2fe" text-anchor="middle">attention finds what</text>
+<text x="600" y="347" font-size="19" fill="#e0f2fe" text-anchor="middle">matters</text>
+<path d="M 688 295 L 742 295" stroke="#facc15" stroke-width="7" marker-end="url(#arrow)"/>
+<rect x="750" y="210" width="160" height="170" rx="18" fill="#ea580c"/>
+<text x="830" y="272" font-size="27" font-weight="700" fill="#ffffff" text-anchor="middle">Next token</text>
+<text x="830" y="322" font-size="19" fill="#e0f2fe" text-anchor="middle">the most likely next</text>
+<text x="830" y="347" font-size="19" fill="#e0f2fe" text-anchor="middle">piece</text>
+<path d="M 918 295 L 972 295" stroke="#facc15" stroke-width="7" marker-end="url(#arrow)"/>
+<rect x="980" y="210" width="160" height="170" rx="18" fill="#059669"/>
+<text x="1060" y="272" font-size="27" font-weight="700" fill="#ffffff" text-anchor="middle">Repeat</text>
+<text x="1060" y="322" font-size="19" fill="#e0f2fe" text-anchor="middle">until the answer is done</text>
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L9,3 L0,6 Z" fill="#facc15"/></marker></defs>
+<text x="60" y="500" font-size="23" fill="#94a3b8">Analogy: autocomplete that read a library. Generative AI Field Guide.</text></svg>

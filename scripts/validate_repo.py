@@ -114,6 +114,24 @@ def check_glossary(report: Report) -> None:
     seen_terms: dict[str, str] = {}
     count = 0
 
+    # Card format: normalize cards into legacy entry blocks first.
+    card_re = re.compile(
+        r"^### (?P<heading>[^\n]+)\n\n`(?P<category>[a-z0-9-]+)`\n\n"
+        r"> (?P<definition>(?:(?!\n\n---|\n### ).)+?)\n\n\*\*Example:\*\* (?P<example>(?:(?!\n\n---|\n### ).)+?)"
+        r"(?:\n\n\*\*See also:\*\* (?P<refs>.+?))?(?=\n\n---|\n\n## |\Z)",
+        re.M | re.S,
+    )
+    def _card_to_block(m: re.Match) -> str:
+        refs = f" See also {m.group('refs')}" if m.group("refs") else ""
+        return (f"**{m.group('heading').strip()}** `{m.group('category')}` — "
+                f"{' '.join(m.group('definition').split())} "
+                f"*Example:* {' '.join(m.group('example').split())}{refs}")
+    # Preserve letter headings: process section by section.
+    normalized = []
+    for chunk in re.split(r"(?m)(?=^## [A-Z]$)", text):
+        normalized.append(card_re.sub(_card_to_block, chunk))
+    text = "\n\n".join(normalized)
+
     for block in re.split(r"\n\s*\n", text):
         block = " ".join(line.strip() for line in block.splitlines()).strip()
         heading = LETTER_HEADING_RE.match(block)
