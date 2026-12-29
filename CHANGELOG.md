@@ -10,6 +10,8 @@ version for corrections.
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-28
+
 ### Added
 
 - Machine-readable glossary exports (`data/glossary.json`,
@@ -107,5 +109,6 @@ version for corrections.
   templates, code of conduct, security policy, roadmap, citation file,
   and MIT license.
 
-[Unreleased]: https://github.com/shiladitya-ai/generative-ai-field-guide/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/shiladitya-ai/generative-ai-field-guide/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/shiladitya-ai/generative-ai-field-guide/releases/tag/v0.2.0
 [0.1.0]: https://github.com/shiladitya-ai/generative-ai-field-guide/releases/tag/v0.1.0
