@@ -26,3 +26,8 @@ Thumbs.db
 dist/
 build/
 _site/
+
+# MkDocs staging/output (scripts/build_site.py)
+site/
+_site_src/
+mkdocs.site.yml

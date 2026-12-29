@@ -10,6 +10,13 @@ version for corrections.
 
 ## [Unreleased]
 
+### Added
+
+- Documentation site published to GitHub Pages
+  (https://shiladitya-ai.github.io/generative-ai-field-guide/) via
+  MkDocs Material; `scripts/build_site.py` stages sources (MkDocs forbids
+  `docs_dir='.'`) and `.github/workflows/pages.yml` deploys on push to main.
+
 ## [0.2.0] - 2026-12-28
 
 ### Added

@@ -1,20 +1,18 @@
-# MkDocs configuration for a future documentation site.
+# MkDocs configuration for the documentation site, published to GitHub
+# Pages by .github/workflows/pages.yml on every push to main.
 #
-# NOTE: GitHub Pages is NOT enabled for this repository yet, and there is
-# deliberately no Pages deploy workflow. This file exists so the site can
-# be previewed locally and switched on later without restructuring:
+# MkDocs forbids docs_dir='.', so scripts/build_site.py stages sources
+# into _site_src/ and generates mkdocs.site.yml. Local preview:
 #
 #     pip install mkdocs-material
-#     mkdocs serve        # local preview at http://127.0.0.1:8000
-#
-# When Pages is enabled, add a deploy workflow then — not before the
-# content is ready to be a public site.
+#     python3 scripts/build_site.py
 
 site_name: Generative AI Field Guide
 site_description: >-
   A community glossary and concept guide to LLMs, SLMs, local and cloud
   models, RAG, agents, harnesses, hardware, and architecture — every term
   explained with an example.
+site_url: https://shiladitya-ai.github.io/generative-ai-field-guide/
 repo_name: shiladitya-ai/generative-ai-field-guide
 repo_url: https://github.com/shiladitya-ai/generative-ai-field-guide
 edit_uri: edit/main/

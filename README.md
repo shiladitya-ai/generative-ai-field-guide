@@ -5,6 +5,8 @@
 Large Language Models ([LLMs](GLOSSARY.md#llm-large-language-model)), Small Language Models ([SLMs](GLOSSARY.md#slm-small-language-model)), local and cloud models, Retrieval-Augmented Generation ([RAG](GLOSSARY.md#rag-retrieval-augmented-generation)), agents and agent harnesses, AI hardware, training and fine-tuning, architecture and design patterns, evaluation and safety — mapped in one place, for builders at every level.
 
 > **New here?** Start with the [Glossary](GLOSSARY.md) for any term you meet, then follow a [learning path](docs/README.md).
+>
+> 🌐 **Read it as a website:** https://shiladitya-ai.github.io/generative-ai-field-guide/ — searchable, with the same content.
 
 ## Why this exists
 

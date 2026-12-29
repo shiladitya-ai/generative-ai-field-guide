@@ -22,7 +22,7 @@ when their quality bar is met. Propose changes via issue.
   Agents) — 52 visual, analogy-first pages
 - [x] Illustrated component diagrams + animated GIFs across all folders
 - [x] Glossary grown to 314 quick-view cards, cross-linked from every page
-- [ ] Static site published with glossary term lookup (moved to v0.3)
+- [x] Static site published with glossary term lookup (GitHub Pages, MkDocs search)
 - [ ] Deepen each concept guide with more worked examples and failure modes
 
 ## v0.3 — Labs + benchmarks
