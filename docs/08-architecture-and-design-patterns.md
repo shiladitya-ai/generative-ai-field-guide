@@ -5,6 +5,8 @@
 
 > Terms in **bold** are defined in the [Glossary](../GLOSSARY.md).
 
+![Reference architecture: router, stations, verifier, gateway, observability, and cost budget](../assets/guide-architecture.svg)
+
 ## Reference architectures
 
 ### A. Local-first (single user, private)
@@ -80,5 +82,18 @@ context, decision, alternatives, consequences, revisit trigger. Example ADR:
 "Local-first routing for code review — context: code cannot leave laptops;
 decision: SLM-first cascade; consequence: concurrency defects escalate;
 revisit when SLM review eval ≥8/10." Use `templates/adr-template.md`.
+
+## Worked example and failure modes
+
+A support platform routes 10k tickets/day: a classifier station sends 70% to a local SLM with RAG ($0.001/ticket), 25% to a cloud model ($0.02), and 5% to humans. Blended cost ≈ $0.006/ticket versus $0.02 all-cloud — a 70% saving — while a verifier station checks citations before sending and a gateway enforces rate limits, [PII](../GLOSSARY.md#pii-personally-identifiable-information) redaction, and per-tenant budgets. Every station logs tokens, latency, and outcome, so cost per resolved ticket is a dashboard number, not a guess.
+
+Design for the change you know is coming: model swaps, provider exits, and autonomy increases. Contracts between stations (typed inputs, acceptance criteria, budgets) are what make those changes local instead of archaeological. If replacing the model requires rewriting prompts in five places and re-tuning thresholds by feel, the architecture — not the model — is the bottleneck, and the next investment should go there.
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| One mega-prompt does everything | No station contracts | Split plan/act/verify; typed handoffs |
+| Costs scale with retries | No budget/idempotency design | Caps, backoff, idempotency keys |
+| Can't debug bad outputs | No traces across stations | End-to-end tracing with prompt versions |
+| Provider outage = product outage | Single dependency | Router with fallback; degrade gracefully |
 
 **Next:** [09 Evaluation, Safety, Observability](09-evaluation-safety-observability.md)

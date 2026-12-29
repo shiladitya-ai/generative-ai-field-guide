@@ -7,7 +7,7 @@ code, and misleading guidance about handling secrets or untrusted data.
 
 ## Reporting
 Please do **not** open a public issue for security problems (e.g. a leaked
-API key in the repo, or example code that exfiltrates data). Use GitHub's
+[API](GLOSSARY.md#api-application-programming-interface) key in the repo, or example code that exfiltrates data). Use GitHub's
 private vulnerability reporting for this repository if enabled, or contact
 the maintainers privately. Include where you found it and how to reproduce.
 
@@ -17,7 +17,7 @@ then report — removing it from git history alone does not un-leak it.
 ## Guidance for contributors and readers
 - Never commit API keys, tokens, or private data; examples read secrets
   from environment variables only.
-- Treat model outputs, retrieved documents, and third-party MCP
+- Treat model outputs, retrieved documents, and third-party [MCP](GLOSSARY.md#mcp-model-context-protocol)
   (Model Context Protocol) servers as untrusted input — see
   `docs/09-evaluation-safety-observability.md`.
 - Review example code before running it, as with any code from the internet.

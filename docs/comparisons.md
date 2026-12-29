@@ -31,7 +31,7 @@ Side-by-side choices builders actually face, each with **choose when / avoid whe
 | Dimension | Dense (every parameter active per token) | [MoE](../GLOSSARY.md#moe-mixture-of-experts) (router activates a subset of experts per token) |
 |---|---|---|
 | Choose when | Predictable memory/latency; small models; simple serving | Large total capacity with lower compute per token; server [GPUs](../GLOSSARY.md#gpu-graphics-processing-unit) with room for all experts |
-| Avoid when | You need maximum quality per FLOP (floating-point operation) at large scale | Memory is the constraint — all experts must still be stored/loaded |
+| Avoid when | You need maximum quality per [FLOP](../GLOSSARY.md#compute-flop) (floating-point operation) at large scale | Memory is the constraint — all experts must still be stored/loaded |
 | Watch out | Quality per parameter is the ceiling | "13B active" marketing hides 47B-class memory footprint; routing can imbalance |
 | Example | 4B dense model in ~2.5 GB at Q4 | 47B-total / ~13B-active model needing ~26 GB at Q4 |
 

@@ -22,7 +22,7 @@ first pull request (PR).
 2. **Every concept needs a concrete example.** Numbers, a scenario, or code.
    "X is important" without an example will be sent back.
 3. **Expand acronyms on first use** in each file:
-   "Retrieval-Augmented Generation (RAG)", then RAG.
+   "Retrieval-Augmented Generation ([RAG](GLOSSARY.md#rag-retrieval-augmented-generation))", then RAG.
 4. **Beginner-friendly, principal-depth.** Define terms, then go deep:
    trade-offs, failure modes, measurements.
 5. **Vendor-neutral.** Compare categories; illustrative product names are
@@ -30,12 +30,12 @@ first pull request (PR).
    time-sensitive claim and cite the source.
 6. **Cite sources** for factual claims: papers, specs, official docs.
 7. **Diagrams:** Mermaid preferred, full-form labels
-   (`VRAM["Video RAM (VRAM)"]`), alt-text explanation in prose.
+   (`VRAM["Video RAM ([VRAM](GLOSSARY.md#vram-video-ram))"]`), alt-text explanation in prose.
 8. **Examples:** standard library only where possible, deterministic,
    secrets via environment variables only, docstring with run instructions.
    Paste real output you actually ran.
 9. **Cross-link:** glossary terms, sibling docs, and examples.
-10. **No secrets, ever** — no API keys, tokens, or private data in code,
+10. **No secrets, ever** — no [API](GLOSSARY.md#api-application-programming-interface) keys, tokens, or private data in code,
     issues, or PRs. If one slips in, rotate it immediately and tell a maintainer.
 
 ## Workflow

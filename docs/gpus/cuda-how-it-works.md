@@ -43,8 +43,8 @@ flowchart TD
 Three ideas make this click:
 
 - **Warp:** threads execute in groups of **32**, called warps, all doing the same instruction at the same time — like a rowing crew. If threads in a warp disagree on a branch, the crew rows both ways in turn, and you pay twice.
-- **SM (Streaming Multiprocessor):** the GPU is made of many SMs. Each SM is a work unit with its own cores. The hardware **schedules** warps onto SMs automatically. More warps ready than SMs can hold is good — when one warp waits for memory, another runs. This hiding of waiting is the GPU's superpower.
-- **You describe the grid; hardware does the rest.** You say "run this on 1 million items." CUDA maps that onto whatever GPU is installed.
+- **[SM](../../GLOSSARY.md#streaming-multiprocessor-sm) (Streaming Multiprocessor):** the GPU is made of many SMs. Each SM is a work unit with its own cores. The hardware **schedules** warps onto SMs automatically. More warps ready than SMs can hold is good — when one warp waits for memory, another runs. This hiding of waiting is the GPU's superpower.
+- **You describe the grid; hardware does the rest.** You say "run this on 1 million items." CUDA maps that onto whatever [GPU](../../GLOSSARY.md#gpu-graphics-processing-unit) is installed.
 
 ## The memory hierarchy: desk, shelf, warehouse
 
@@ -55,7 +55,7 @@ GPU memory comes in layers. Closer is faster and smaller — like a desk, a shel
 | **Registers** | In your hand | Tiny | One thread |
 | **Shared memory** | The desk | Small, very fast | Threads in one block, together |
 | **L2 cache** | The shelf | Medium | Whole GPU, automatically |
-| **HBM / VRAM** | The warehouse | Huge (8–288 GB), slowest | Whole GPU |
+| **HBM / [VRAM](../../GLOSSARY.md#vram-video-ram)** | The warehouse | Huge (8–288 GB), slowest | Whole GPU |
 
 Fast kernels keep hot data on the desk (shared memory and registers) and visit the warehouse ([HBM](../../GLOSSARY.md#hbm-high-bandwidth-memory)) as rarely as possible. Most GPU optimization is really memory-traffic optimization.
 
@@ -76,7 +76,7 @@ cudaDeviceSynchronize();                 // wait until the GPU finishes
 
 Line by line, in simple words:
 
-- `__global__` means "this function runs on the GPU, called from the CPU."
+- `__global__` means "this function runs on the GPU, called from the [CPU](../../GLOSSARY.md#cpu-central-processing-unit)."
 - Each thread computes **its own index** `i` from its block and thread numbers. No thread needs to ask anyone else.
 - `if (i < n)` guards the edge, because grids rarely divide the work exactly.
 - `<<<blocks, 256>>>` is the launch: how many blocks, how many threads per block.
@@ -108,7 +108,7 @@ Generating **one token** from a language model is a parade of kernels:
 Two lessons fall out of this:
 
 - **Small batches waste the GPU.** One user, one token at a time, means tiny matrices. 10,000 workers, only a few hundred busy. That is why serving systems batch many users together — see [throughput](../../GLOSSARY.md#throughput) and the [inference deep guide](../04-inference-and-serving.md).
-- **Kernel launch overhead matters for [SLMs](../../GLOSSARY.md#slm-small-language-model).** Each launch costs microseconds of manager time. A small model launches many small kernels, so launch overhead can rival the math itself. Tricks like CUDA Graphs (record the parade once, replay it with one order) exist exactly for this.
+- **[Kernel](../../GLOSSARY.md#kernel-gpu-kernel) launch overhead matters for [SLMs](../../GLOSSARY.md#slm-small-language-model).** Each launch costs microseconds of manager time. A small model launches many small kernels, so launch overhead can rival the math itself. Tricks like CUDA Graphs (record the parade once, replay it with one order) exist exactly for this.
 
 ## The AMD equivalent
 

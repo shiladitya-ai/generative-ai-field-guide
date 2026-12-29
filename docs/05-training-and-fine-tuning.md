@@ -5,6 +5,8 @@
 
 > Terms in **bold** are defined in the [Glossary](../GLOSSARY.md).
 
+![Training ladder: data, SFT, preference tuning, QLoRA adapter, merge, and eval gate](../assets/guide-training.svg)
+
 ## The training ladder
 
 | Stage | What happens | Who does it | Example |
@@ -83,22 +85,35 @@ flowchart LR
 
 **Loss** falling (e.g. 4.0 → 1.0) means the model fits training data better;
 it does *not* prove generalization — only the held-out gate does. A 20-step
-**smoke train** first (minutes) verifies plumbing — [CUDA](../GLOSSARY.md#cuda) (Compute Unified
+**smoke train** first (minutes) verifies plumbing — [CUDA](../GLOSSARY.md#cuda) ([Compute](../GLOSSARY.md#compute-flop) Unified
 Device Architecture), data loading, checkpoint saving — before a real run.
 
 ## Worked example: QLoRA on an 8GB laptop (generic recipe)
 
-Goal: improve a 4B SLM at build-break repair + code review.
+Goal: improve a 4B [SLM](../GLOSSARY.md#slm-small-language-model) at build-break repair + code review.
 
 1. Baseline first: repair 45/50, review 5/10 on held-out golden sets.
 2. Build ~2,000 training examples in station contract format, weighted toward
    measured gaps (interpolation repairs, concurrency reviews); golden sets excluded.
 3. Smoke train 20 steps; verify adapter saves and loads.
-4. Real run: QLoRA r=32, 3 epochs, effective batch 16 → ~375 steps
-   (2,000×3÷16), roughly tens of minutes on an 8GB laptop GPU. You do not
+4. Real run: [QLoRA](../GLOSSARY.md#qlora-quantized-low-rank-adaptation) r=32, 3 epochs, effective batch 16 → ~375 steps
+   (2,000×3÷16), roughly tens of minutes on an 8GB laptop [GPU](../GLOSSARY.md#gpu-graphics-processing-unit). You do not
    need an overnight run; if you do, your dataset or sequence length is wrong.
 5. Merge → GGUF Q4_K_M → `ollama create` → re-run both evals + injection tests.
 6. Ship only if the pre-committed gate passes; otherwise inspect failures,
    fix data composition, repeat. Log dataset version, seed, and scores.
 
-**Next:** [06 RAG, Context, and Memory](06-rag-context-memory.md)
+## Worked example and failure modes
+
+A 4B model repairs 45/50 build-break tasks but scores 0/5 on string interpolation. You generate 2,000 verified repair examples (teacher + compiler check), hold out the 50 golden tasks untouched, and QLoRA-train rank 32 for 3 epochs at effective batch 16: ~375 steps, tens of minutes on an 8GB laptop. Merge, export Q4_K_M, and re-run the frozen gate: ship only if repair stays ≥45/50, interpolation reaches ≥3/5, and injection tests still pass 2/2.
+
+Keep a training log like a lab notebook: dataset version and hash, base checkpoint, seed, hyperparameters, gate scores before and after. When a run regresses, that log is the difference between a one-hour diagnosis and a week of guessing. And resist scaling data before fixing composition — in the example above, 500 targeted interpolation examples beat 5,000 more generic ones, because the failure was a coverage hole, not a volume problem.
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| Eval jumps, real use doesn't | Train/eval contamination | Held-out sets; dedupe against evals |
+| Loss falls, quality falls | Overfitting / bad data mix | Fewer epochs; balance; check examples by eye |
+| Catastrophic forgetting | Narrow data, high LR | Mix general data; lower LR; [LoRA](../GLOSSARY.md#lora-low-rank-adaptation) not full FT |
+| Exported model worse | Merge/quantization damage | Re-gate the exported artifact, not the checkpoint |
+
+**Next:** [06 [RAG](../GLOSSARY.md#rag-retrieval-augmented-generation), Context, and Memory](06-rag-context-memory.md)

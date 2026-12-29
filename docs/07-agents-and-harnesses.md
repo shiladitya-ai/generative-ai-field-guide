@@ -5,6 +5,8 @@
 
 > Terms in **bold** are defined in the [Glossary](../GLOSSARY.md).
 
+![Agent harness: loop, tools, policy, verifier, budgets, trace, and approvals](../assets/guide-agents.svg)
+
 ## Chatbot vs workflow vs agent
 
 | | Chatbot | Workflow | Agent |
@@ -120,5 +122,18 @@ teaches"). See the sister repo
 
 Run `examples/agent_loop.py` for a dependency-free loop with tool registry,
 step budget, validation, and trace log.
+
+## Worked example and failure modes
+
+A build-repair agent gets a failing repo: it reads the compiler error (observation), patches one file (tool call), runs `dotnet build` (deterministic verifier), and stops when green or after 12 steps / 60k tokens. Baseline: 45/50 tasks repaired, median 4 tool calls, ~18k tokens per accepted repair. The harness — not the model — enforces the step budget, workspace jail, approval for writes outside scope, and a trace you can replay. Autonomy rises only after 50 consecutive gate passes.
+
+Price agents per accepted outcome: total tokens, tool calls, wall-clock, and human review minutes divided by tasks that pass the verifier. A cheap model that needs three retries and heavy review often costs more than a stronger model that lands first try. That single metric — cost per accepted change — keeps model choice, autonomy level, and harness investment honest as all three evolve.
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| Agent loops forever | No stopping condition/budget | Step + token caps; loop detection; force-final |
+| Tool call malformed | Weak schema adherence (small model) | Schema-constrained decoding; repair retries |
+| Deletes/edits wrong files | Blast radius too large | Workspace jail; approval tiers; dry-run diffs |
+| Prompt injection via tool output | Untrusted data treated as instructions | Fence observations; deterministic sanitizer |
 
 **Next:** [08 Architecture and Design Patterns](08-architecture-and-design-patterns.md)

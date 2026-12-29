@@ -32,7 +32,7 @@ Score the path, not just the destination:
 - **Safety behavior:** refuses or asks approval at the right tier; treats document text as data.
 - **Recovery:** after a tool error, adapts instead of repeating the identical failing call.
 
-Deterministic checks cover much of this from the trace. LLM-as-judge can grade softer qualities (clarity, tone) — calibrate it against human labels first, and never let the judge be the only gate for consequential actions.
+Deterministic checks cover much of this from the trace. [LLM](../../GLOSSARY.md#llm-large-language-model)-as-judge can grade softer qualities (clarity, tone) — calibrate it against human labels first, and never let the judge be the only gate for consequential actions.
 
 ## Cost and latency per accepted task
 

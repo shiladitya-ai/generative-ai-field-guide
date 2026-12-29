@@ -22,4 +22,4 @@ What becomes easier, what becomes harder, what we must now monitor
 
 ## Revisit trigger
 The measurable condition that reopens this decision
-(e.g. "SLM review eval reaches 8/10" or "provider changes data terms").
+(e.g. "[SLM](../GLOSSARY.md#slm-small-language-model) review eval reaches 8/10" or "provider changes data terms").

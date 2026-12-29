@@ -5,6 +5,8 @@
 
 > Terms in **bold** are defined in the [Glossary](../GLOSSARY.md).
 
+![Model choices: cloud LLM, local SLM, dense versus MoE, and routing between them](../assets/guide-models.svg)
+
 ## Size classes
 
 | Class | Typical size | Runs where | Good at | Example use |
@@ -105,5 +107,18 @@ Scenario: review every pull request diff for seeded defect classes
   fine-tune the SLM on the defect classes it misses
   ([05](05-training-and-fine-tuning.md)). Track **tokens per accepted change**,
   not tokens per call ([08](08-architecture-and-design-patterns.md)).
+
+## Worked example and failure modes
+
+A code-review feature handles 200 diffs/day. A cloud frontier model at ~$0.04/review costs $8/day and catches 8/10 seeded defects. A local 4B SLM costs ~$0 marginal, runs offline, catches 5/10 — missing both concurrency defects. Routing sends routine diffs local-first and escalates concurrency/security diffs (about 15%) to the cloud: ~$1.20/day, blended catch rate near the frontier model, and code never leaves the laptop for 85% of reviews. Measure tokens per accepted review, not per call.
+
+Routing only works with a measured escalation rule: confidence, task class, or verifier disagreement — never vibes. Log every escalation with its reason; if escalations creep from 15% to 40%, either the local model regressed or the task mix changed, and both are worth knowing. Re-run the comparison quarterly, because both size classes improve and last quarter's routing table quietly becomes this quarter's waste.
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| Cloud bill surprises | No routing, retries, or token budgets | Local-first cascade; per-task caps; cache |
+| Local model "too dumb" | Wrong size class for the task | Eval per defect class; escalate weak classes |
+| MoE model won't fit | Total params drive memory, not active | Size by total weights + KV cache |
+| Vendor lock-in pain | Proprietary APIs/prompts everywhere | OpenAI-compatible layer; portable prompts/evals |
 
 **Next:** [03 Hardware](03-hardware.md) · **Related:** [10 Providers](10-providers-and-ecosystem.md)

@@ -10,6 +10,8 @@ retrieve relevant passages, put them in the prompt, require answers from them
 with citations. It beats fine-tuning for facts that change; fine-tuning
 ([05](05-training-and-fine-tuning.md)) teaches *behavior*, RAG supplies *knowledge*.
 
+![RAG pipeline: chunk, embed, hybrid retrieve, rerank, grounded answer with citations](../assets/guide-rag.svg)
+
 ## The pipeline end to end
 
 ```mermaid
@@ -104,5 +106,18 @@ match). Reranker puts the summary first. Grounded prompt includes both chunks
 as [1] [2]. Model answers: *"45/50 (90%); string-interpolation tasks scored
 0/5 [1]."* — correct, cited, and reproducible. Run `examples/toy_rag.py` to
 see chunk → retrieve → grounded prompt with zero dependencies.
+
+## Worked example and failure modes
+
+Your docs corpus is 40,000 chunks. A question about "error E-4021" needs exact-match retrieval: BM25 ranks the error page #1, dense search ranks a paraphrase page #1, reciprocal-rank fusion merges both lists, and a cross-encoder reranks the top 50 down to 5. Recall@5 measured on 100 golden questions is 0.92; faithfulness checks show 3% of answers add unsupported claims. Fixing chunking (splitting tables mid-row) lifts recall to 0.96 — bigger than any model swap.
+
+Evaluate the two halves separately: retrieval (recall@k, MRR) and generation (faithfulness, citation accuracy). Teams that only score final answers cannot tell whether to fix chunking or prompting, so they guess. A 100-question golden set with known source chunks pays for itself the first time it stops a model swap that would have changed nothing — the bug was in the index all along.
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| Right doc exists, never retrieved | Chunking/embedding mismatch | Smaller chunks; hybrid search; test recall@k |
+| Answer cites wrong chunk | Reranker absent; too many chunks | Rerank top-50→5; cite chunk IDs |
+| Stale answers after doc update | Index not refreshed / deletes ignored | Incremental ingestion with delete reconciliation |
+| Permission leak via retrieval | ACLs applied after generation | Filter by ACL at query time, before the prompt |
 
 **Next:** [07 Agents and Harnesses](07-agents-and-harnesses.md)

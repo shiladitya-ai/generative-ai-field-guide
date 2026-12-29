@@ -9,7 +9,7 @@ The problem this concept solves, in 2–3 sentences.
 ## How it works
 Plain-language explanation. Expand every acronym on first use.
 Add a Mermaid diagram if a flow or architecture is involved — label nodes
-with full forms, e.g. `GPU["Graphics Processing Unit (GPU)"]`.
+with full forms, e.g. `GPU["Graphics Processing Unit ([GPU](../GLOSSARY.md#gpu-graphics-processing-unit))"]`.
 
 ## Example
 A concrete, worked example with real numbers or a runnable snippet.

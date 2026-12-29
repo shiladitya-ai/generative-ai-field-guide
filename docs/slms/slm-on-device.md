@@ -64,4 +64,4 @@ On-device apps should treat the network as a bonus, not a requirement. Queue clo
 > 2. Privacy, offline, latency, and zero token cost are the four wins.
 > 3. Hybrid routing — local first, cloud for hard cases — beats either alone.
 
-Deeper: [02 Models: LLM, SLM, Local, Cloud](../02-models-llm-slm-local-cloud.md) · [03 Hardware](../03-hardware.md) · [Glossary](../../GLOSSARY.md)
+Deeper: [02 Models: [LLM](../../GLOSSARY.md#llm-large-language-model), [SLM](../../GLOSSARY.md#slm-small-language-model), Local, Cloud](../02-models-llm-slm-local-cloud.md) · [03 Hardware](../03-hardware.md) · [Glossary](../../GLOSSARY.md)

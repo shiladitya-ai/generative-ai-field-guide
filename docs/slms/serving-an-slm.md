@@ -4,7 +4,7 @@
 
 A model file on disk is a recipe book. **Serving** is the kitchen that cooks from it: loading ingredients, taking orders, plating answers. The same book in different kitchens gives different speed, different menus, different reliability.
 
-![The serving stack: app, API, runtime, model, hardware](../../assets/slm-serving-stack.svg)
+![The serving stack: app, [API](../../GLOSSARY.md#api-application-programming-interface), runtime, model, hardware](../../assets/slm-serving-stack.svg)
 
 ## The runtimes, in one breath each
 

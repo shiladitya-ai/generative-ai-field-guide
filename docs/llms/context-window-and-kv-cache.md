@@ -21,7 +21,7 @@ That split explains a common surprise: pasting a huge document makes the first t
 
 KV cache size = 2 (K and V) × layers × KV heads × head dimension × tokens × bytes per number.
 
-Worked example, a typical 8B model: 32 layers, 8 KV heads (GQA), head dimension 128, stored in 16-bit (2 bytes):
+Worked example, a typical 8B model: 32 layers, 8 KV heads ([GQA](../../GLOSSARY.md#grouped-query-attention-gqa)), head dimension 128, stored in 16-bit (2 bytes):
 
 - Per token: 2 × 32 × 8 × 128 × 2 bytes = 131,072 bytes ≈ **128 KB per token**
 - At 8k context: ≈ **1 GB**

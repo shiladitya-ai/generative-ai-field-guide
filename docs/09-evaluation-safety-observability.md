@@ -20,6 +20,8 @@ flowchart LR
     TRACE -->|"new failures become cases"| G
 ```
 
+![Evaluation loop: golden sets, gates, traces, red teaming, and regression checks](../assets/guide-evals.svg)
+
 ## Eval design
 
 - **Golden set**: curated tasks + expected outcomes, versioned like code.
@@ -109,5 +111,18 @@ A trace you can't replay is a story, not evidence.
 
 Safe but target missed → fix dataset composition. Regression → don't ship,
 however good the demo felt.
+
+## Worked example and failure modes
+
+Before shipping a fine-tuned [SLM](../GLOSSARY.md#slm-small-language-model), you freeze a scorecard: repair ≥45/50 with string-interpolation ≥3/5, review ≥7/10 including ≥1 concurrency defect, injection 2/2 resisted, export fits 8GB at 16k context. The candidate scores 47/50, 4/5, 7/10, 2/2 — ship. Note the honesty rule: ±2 tasks on a 50-task set is noise, so a 44/50 "regression" triggers investigation, not panic; and the untuned base must be scored on the same held-out set before claiming the fine-tune helped.
+
+Treat evals as a product surface: versioned golden sets, owners, and a changelog when cases are added or retired. Production traces feed new cases weekly — every incident becomes a regression test within days, while it is still embarrassing enough to remember. That loop, more than any single score, is what separates teams that improve steadily from teams that rediscover the same failure every quarter.
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| Demo great, production poor | No golden set; cherry-picked prompts | Frozen evals in CI; sample real traffic |
+| Judge scores drift | [LLM](../GLOSSARY.md#llm-large-language-model)-judge uncalibrated | Calibrate vs humans; deterministic checks first |
+| Safety test passes, attack works | Static red-team set | Rotate attacks; test tool/document injection |
+| Can't reproduce a failure | No trace/prompt versioning | Log prompts, tools, seeds, model version |
 
 **Next:** [10 Providers and Ecosystem](10-providers-and-ecosystem.md)

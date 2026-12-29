@@ -77,4 +77,4 @@ You want a 9B model for code help with 16K context. Q8 needs ~9.6 GB of weights 
 > 2. Smaller weights fit better *and* run faster, because memory speed is the bottleneck.
 > 3. Quality falls off a cliff below 4-bit — and math/code feel the loss first.
 
-Deeper: [02 Models: LLM, SLM, Local, Cloud](../02-models-llm-slm-local-cloud.md) · [04 Inference and Serving](../04-inference-and-serving.md) · [Glossary](../../GLOSSARY.md)
+Deeper: [02 Models: [LLM](../../GLOSSARY.md#llm-large-language-model), [SLM](../../GLOSSARY.md#slm-small-language-model), Local, Cloud](../02-models-llm-slm-local-cloud.md) · [04 Inference and Serving](../04-inference-and-serving.md) · [Glossary](../../GLOSSARY.md)

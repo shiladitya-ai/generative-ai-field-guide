@@ -4,14 +4,14 @@ Open up a [GPU](../../GLOSSARY.md#gpu-graphics-processing-unit) die — the sili
 
 Think of a city. Every block has the same workshop, the same tool shelves, the same loading dock. A huge job is split into thousands of small jobs. Every workshop takes a piece. They all finish at about the same time.
 
-![Diagram: GPU die components — SM tiles, tensor cores, caches, memory controllers, links](../../assets/gpu-die-components.svg)
+![Diagram: GPU die components — [SM](../../GLOSSARY.md#streaming-multiprocessor-sm) tiles, tensor cores, caches, memory controllers, links](../../assets/gpu-die-components.svg)
 
 ## The workshop: SM or CU
 
 The repeated tile has two names:
 
 - **SM** (Streaming Multiprocessor) on NVIDIA [GPUs](../../GLOSSARY.md#gpu-graphics-processing-unit).
-- **CU** (Compute Unit) on AMD GPUs.
+- **CU** ([Compute](../../GLOSSARY.md#compute-flop) Unit) on AMD GPUs.
 
 Same idea. Each tile is a mini-processor with its own workers, its own fast memory, and its own control. A big AI GPU packs in well over a hundred of these tiles. More tiles, more parallel work — if you can keep them fed.
 

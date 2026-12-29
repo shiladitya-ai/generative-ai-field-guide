@@ -8,7 +8,7 @@ Generating text is like delivering packages from a warehouse, one truckload per 
 
 - **[VRAM](../../GLOSSARY.md#vram-video-ram) size** is the warehouse size — which models fit at all.
 - **Memory bandwidth** is the road width — how fast data flows out. Wider road, faster answers. For chat, this matters more than raw computing power.
-- **Compute** is how fast the workers pack boxes. It matters most for reading long prompts and for training.
+- **[Compute](../../GLOSSARY.md#compute-flop)** is how fast the workers pack boxes. It matters most for reading long prompts and for training.
 - **Power and cooling** decide whether the road stays wide, or traffic slows when things heat up (**thermal throttling**).
 
 ```mermaid

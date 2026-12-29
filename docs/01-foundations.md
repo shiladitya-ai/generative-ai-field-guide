@@ -5,6 +5,8 @@
 
 > Terms in **bold** are defined in the [Glossary](../GLOSSARY.md).
 
+![Foundations map: tokens, embeddings, transformer blocks, and next-token prediction](../assets/guide-foundations.svg)
+
 ## The family tree
 
 - **Artificial Intelligence (AI)** — software that performs tasks we associate
@@ -70,7 +72,7 @@ in parallel (one head may track syntax, another coreference, another position).
 
 Key transformer vocabulary:
 
-| Term | Meaning | Example |
+| [Term](../GLOSSARY.md#term-full-form-if-acronym) | Meaning | Example |
 |------|---------|---------|
 | Parameter / weight | One learned number in the network | A 4B model has ~4 billion |
 | Layer | One stacked block of attention + feed-forward math | 32–80 layers is typical |
@@ -86,7 +88,7 @@ Key transformer vocabulary:
 - **Inference**: using frozen weights to answer. This is what happens every
   time you chat. See [04 Inference and Serving](04-inference-and-serving.md).
 
-Example: training a frontier LLM can cost millions of GPU-hours; answering one
+Example: training a frontier [LLM](../GLOSSARY.md#llm-large-language-model) can cost millions of [GPU](../GLOSSARY.md#gpu-graphics-processing-unit)-hours; answering one
 question with it costs a fraction of a cent to a few cents. Fine-tuning your
 own small model sits in between — see [05](05-training-and-fine-tuning.md).
 
@@ -129,4 +131,17 @@ You ask a local 4B model: *"Explain a race condition in one sentence."*
 Everything else in this field guide — hardware, serving, RAG, agents — is about
 making that loop faster, smarter, grounded, and safe.
 
-**Next:** [02 Models: LLM, SLM, Local, Cloud](02-models-llm-slm-local-cloud.md)
+## Worked example and failure modes
+
+A support bot must answer "Where is my refund?" The tokenizer splits the question into ~6 tokens; embeddings turn each into a vector; 32 transformer layers mix context ("refund" attends to "where" and "my"); the output head scores 128k vocabulary pieces and sampling picks "Refunds" (say 41%), then "land" (63%), then "in" (88%)… At 80 tok/s a 60-token answer streams in under a second after the first token. Nothing here "looks up" the refund policy — the model predicts plausible text, which is why grounding (guide 06) exists.
+
+The practical takeaway: budget in tokens, not words. A 4,000-token prompt plus a 500-token answer at frontier prices can cost 10–50× a short prompt, and latency scales with output length because generation is sequential. Tokenizer choice also matters for code and non-English text, where the same sentence may cost two to three times more tokens — measure with your real content before committing to a model or a price estimate.
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| Confident wrong facts | Prediction ≠ retrieval; no source in context | Ground with RAG/citations; say "I don't know" paths |
+| Answers ramble or repeat | Temperature too high / no stop or length budget | Lower temperature for factual tasks; cap tokens |
+| Same prompt, different answers | Sampling randomness | Temperature 0 for extraction; seed where supported |
+| Long prompt ignored at the end | Context limits / lost-in-the-middle | Put key instructions first and last; trim context |
+
+**Next:** [02 Models: LLM, [SLM](../GLOSSARY.md#slm-small-language-model), Local, Cloud](02-models-llm-slm-local-cloud.md)

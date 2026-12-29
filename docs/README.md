@@ -20,6 +20,8 @@ Short, visual, analogy-first pages. Read these first, then dive into the numbere
 - [SLMs](slms/README.md) — quantization, serving, distillation, on-device, evaluation
 - [GPUs](gpus/README.md) — [VRAM](../GLOSSARY.md#vram-video-ram) as desk size, how chips are made, inside a [GPU](../GLOSSARY.md#gpu-graphics-processing-unit), racks & switches, Rubin vs AMD, [CUDA](../GLOSSARY.md#cuda)
 - [RAGs](rags/README.md) — vector databases, hybrid search, evaluation, advanced + production [RAG](../GLOSSARY.md#rag-retrieval-augmented-generation)
+- [Multimodal](multimodal/README.md) — vision, diffusion, audio, video, screen AI
+- [Evals](evals/README.md) — golden sets, judges, red-teaming, gates
 - [Agents](agents/README.md) — agent loop, tools, [MCP](../GLOSSARY.md#mcp-model-context-protocol), memory, multi-agent, harness/software factory, safety, evals
 
 ## The map

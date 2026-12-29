@@ -28,7 +28,7 @@ Each entry has exactly these fields, in glossary (alphabetical) order:
 
 | Field | Type | Meaning |
 |-------|------|---------|
-| `term` | string | The term as written, e.g. `"KV Cache"`, `"RAG"` |
+| `term` | string | The term as written, e.g. `"KV Cache"`, `"[RAG](../GLOSSARY.md#rag-retrieval-augmented-generation)"` |
 | `full_form_or_null` | string or `null` | Expanded form for acronyms, e.g. `"Key-Value Cache"`, `"Retrieval-Augmented Generation"`; `null` when the term needs no expansion. In CSV this is an empty cell. |
 | `category` | string | One of the ten category tags below |
 | `definition` | string | Plain-language definition, inline Markdown flattened to text |

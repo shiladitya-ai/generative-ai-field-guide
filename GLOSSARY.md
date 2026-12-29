@@ -1,6 +1,6 @@
 # Generative AI Field Guide — Glossary
 
-**314 terms as quick-view cards.** An original, community-maintained glossary of AI terms covering foundations, models, hardware, inference, training, retrieval, agents, architecture, evaluation, and the provider ecosystem. Definitions are written in our own words for this project; they are not copied from any other glossary or vendor documentation. Terms evolve quickly — if a definition is unclear, incomplete, or out of date, please improve it.
+**322 terms as quick-view cards.** An original, community-maintained glossary of AI terms covering foundations, models, hardware, inference, training, retrieval, agents, architecture, evaluation, and the provider ecosystem. Definitions are written in our own words for this project; they are not copied from any other glossary or vendor documentation. Terms evolve quickly — if a definition is unclear, incomplete, or out of date, please improve it.
 
 > **How to contribute a term:** See [CONTRIBUTING.md](CONTRIBUTING.md) for the full contribution guide, review process, and licensing. In short: keep definitions original, plain, and vendor-neutral where possible; place the term alphabetically under its letter heading; use the template below; add one concrete example; and cross-reference related terms.
 
@@ -241,6 +241,18 @@
 
 ---
 
+### Audio Tokenizer
+
+`models`
+
+> A neural codec that compresses a sound waveform into discrete tokens a transformer can read and generate, roughly 50 tokens per second of speech.
+
+**Example:** Voice models listen and speak in audio tokens, not raw samples.
+
+**See also:** [Speech Recognition (ASR)](#speech-recognition-asr), [Text-to-Speech (TTS)](#text-to-speech-tts), [Token](#token)
+
+---
+
 ### Autonomy Ladder
 
 `agents`
@@ -478,6 +490,18 @@
 **Example:** An SLM fine-tuned only on build-break repairs gets better at repairs but starts failing general code-review questions it used to pass.
 
 **See also:** [Fine-Tuning](#fine-tuning), [Regression Gate](#regression-gate)
+
+---
+
+### CFG (Classifier-Free Guidance)
+
+`inference`
+
+> The dial in diffusion generation controlling how strictly the image follows the text prompt. Higher means more literal, sometimes less natural.
+
+**Example:** CFG 7 is a common sweet spot; CFG 20 can look burnt.
+
+**See also:** [Diffusion Model](#diffusion-model), [Sampling](#sampling)
 
 ---
 
@@ -1341,6 +1365,18 @@
 
 ---
 
+### Golden Set
+
+`evaluation-safety`
+
+> A frozen, versioned set of representative test cases with expected outcomes, used to gate model or prompt changes. Same idea as a golden dataset.
+
+**Example:** The release ships only if the golden set stays above 85%.
+
+**See also:** [Golden Dataset](#golden-dataset), [Regression Gate](#regression-gate), [Evals](#evals)
+
+---
+
 ### GPTQ
 
 `inference`
@@ -1732,6 +1768,18 @@
 **Example:** A local SLM answering a tool call in ~2s feels responsive even at modest tok/s.
 
 **See also:** [TTFT](#ttft-time-to-first-token), [Throughput](#throughput)
+
+---
+
+### Latent Diffusion
+
+`models`
+
+> Diffusion performed in a compressed latent space instead of raw pixels, making image generation far cheaper; a decoder renders the final image.
+
+**Example:** Stable Diffusion denoises latents, then decodes to pixels.
+
+**See also:** [Diffusion Model](#diffusion-model), [Embedding](#embedding)
 
 ---
 
@@ -2203,6 +2251,18 @@
 
 ---
 
+### Omni Model
+
+`models`
+
+> A single model that natively takes and produces multiple modalities — text, image, audio, video — in one token stream.
+
+**Example:** An omni model hears your voice, sees your screen, and answers aloud.
+
+**See also:** [Multimodal Model](#multimodal-model), [VLM (Vision-Language Model)](#vlm-vision-language-model)
+
+---
+
 ### On-Device AI
 
 `models`
@@ -2332,6 +2392,30 @@
 **Example:** A search matches a two-line child chunk about a retry policy, and the harness supplies the whole parent design section to the model.
 
 **See also:** [Chunking](#chunking), [RAG (Retrieval-Augmented Generation)](#rag-retrieval-augmented-generation), [Context Engineering](#context-engineering)
+
+---
+
+### Pass@k
+
+`evaluation-safety`
+
+> Probability that at least one of k attempts succeeds. Measures capability ceiling, not reliability; contrast pass^k, succeeding all k times.
+
+**Example:** pass@10 of 90% with pass^10 of 30% means capable but flaky.
+
+**See also:** [Evals](#evals), [Benchmark](#benchmark)
+
+---
+
+### Patch Embedding
+
+`models`
+
+> Cutting an image into small patches (often 16x16 pixels) and embedding each patch as one token for a vision transformer.
+
+**Example:** A 1024px image at patch 16 becomes 4096 image tokens.
+
+**See also:** [Vision Encoder](#vision-encoder), [Embedding](#embedding), [VLM (Vision-Language Model)](#vlm-vision-language-model)
 
 ---
 
@@ -3604,6 +3688,18 @@
 **Example:** Told "pick up the red mug", a VLA reads the camera feed and emits the arm trajectory to grasp it.
 
 **See also:** [VLM (Vision-Language Model)](#vlm-vision-language-model), [Multimodal Model](#multimodal-model), [World Model](#world-model)
+
+---
+
+### ViT (Vision Transformer)
+
+`models`
+
+> A transformer that reads image patch tokens instead of word tokens; the standard vision encoder inside VLMs.
+
+**Example:** CLIP pairs a ViT with a text encoder in one shared space.
+
+**See also:** [Patch Embedding](#patch-embedding), [Vision Encoder](#vision-encoder), [Transformer](#transformer)
 
 ---
 

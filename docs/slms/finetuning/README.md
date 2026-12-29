@@ -49,6 +49,6 @@ You also need a base model whose license permits your use, especially if you pub
 > 2. [QLoRA](../../../GLOSSARY.md#qlora-quantized-low-rank-adaptation) makes a laptop GPU enough: frozen squeezed base, tiny trainable adapter.
 > 3. The dataset is the product. Training is the easy part.
 
-![Animated LoRA training: only the adapter matrices learn while the base model stays frozen](../../../assets/lora-training.gif)
+![Animated [LoRA](../../../GLOSSARY.md#lora-low-rank-adaptation) training: only the adapter matrices learn while the base model stays frozen](../../../assets/lora-training.gif)
 
 Deeper: [05 Training and Fine-Tuning](../../05-training-and-fine-tuning.md) · [Evaluating an SLM](../evaluating-an-slm.md) · [Glossary](../../../GLOSSARY.md)

@@ -51,7 +51,7 @@ PARAMETER temperature 0.2
 SYSTEM "You repair C# build breaks. Reply with JSON only."
 ```
 
-Then `ollama create my-specialist -f Modelfile` and it serves like any local model, including the [OpenAI-compatible API (Application Programming Interface)](../../../GLOSSARY.md#openai-compatible-api) your harness already speaks. Match `num_ctx` and the system prompt to what you trained and evaluated with. Serving with different defaults than training is a silent quality leak.
+Then `ollama create my-specialist -f Modelfile` and it serves like any local model, including the [OpenAI-compatible [API](../../../GLOSSARY.md#api-application-programming-interface) (Application Programming Interface)](../../../GLOSSARY.md#openai-compatible-api) your harness already speaks. Match `num_ctx` and the system prompt to what you trained and evaluated with. Serving with different defaults than training is a silent quality leak.
 
 ## Step 4: Re-run the gate on the exported artifact
 
@@ -59,7 +59,7 @@ This is the step people skip, and it is the one that catches real bugs:
 
 1. Same frozen golden set as training-time eval. Never trained on, still.
 2. Same prompts, same decoding settings, same scorer.
-3. Compare three numbers: base model, merged BF16, exported GGUF in Ollama.
+3. Compare three numbers: base model, merged [BF16](../../../GLOSSARY.md#bf16-brain-floating-point-16), exported GGUF in Ollama.
 
 Small drops from quantization (a task or two in 50) are normal noise territory. A cliff means something broke in merge, template, or conversion. Debugging order: chat template → system prompt/context mismatch → merge precision → quant level. Details in [Evaluating an SLM](../evaluating-an-slm.md).
 
@@ -74,7 +74,7 @@ Merging has one subtle knob: how strongly the adapter is applied. Standard merge
 Also verify the merged folder loads standalone before converting: generate a few answers in plain Transformers. Catching a broken merge here takes two minutes; catching it after GGUF conversion and Ollama registration takes an hour of blaming the wrong layer.
 
 > **3 things to remember**
-> 1. Merge in BF16 on CPU; never merge into the 4-bit training copy.
+> 1. Merge in BF16 on [CPU](../../../GLOSSARY.md#cpu-central-processing-unit); never merge into the 4-bit training copy.
 > 2. Export Q4_K_M GGUF, register with a Modelfile matching your training prompt and context.
 > 3. The exported artifact re-runs the frozen gate. Unmeasured exports are unshipped exports.
 

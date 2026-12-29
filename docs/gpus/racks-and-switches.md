@@ -18,7 +18,7 @@ The design rule is simple: keep the chattiest work inside scale-up. Cross to sca
 
 A **rack** is a tall cabinet, about the height of a door. A modern AI rack is not a pile of separate servers. It is one machine, sliced into trays:
 
-- **Compute trays** hold the GPUs and their host [CPUs](../../GLOSSARY.md#cpu-central-processing-unit) (Central Processing Units). Each tray is like one server drawer.
+- **[Compute](../../GLOSSARY.md#compute-flop) trays** hold the GPUs and their host [CPUs](../../GLOSSARY.md#cpu-central-processing-unit) (Central Processing Units). Each tray is like one server drawer.
 - **Switch trays** hold the NVLink switch chips. They are the building's phone exchange — see below.
 - **Power shelves and a busbar** feed electricity. A busbar is a thick copper bar running up the rack, like a water main for power. AI racks draw so much current that normal cables would be absurd.
 - **Liquid cooling** carries heat away. Cold plates sit on the hot chips; warm water flows to a **CDU** (Coolant Distribution Unit), which hands the heat to the building. Air alone cannot cool a rack this dense.

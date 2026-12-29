@@ -13,7 +13,7 @@ contamination, golden dataset*.
 **Prerequisites:** NVIDIA [GPU](../GLOSSARY.md#gpu-graphics-processing-unit) with 8 GB+ [VRAM](../GLOSSARY.md#vram-video-ram) (the lab is sized for
 exactly that), Python 3.10+, ~20 GB disk, a base model whose license
 permits fine-tuning and redistribution of derivatives (check the model
-card — e.g. Apache-2.0 families). CPU-only: read along, run the dataset
+card — e.g. Apache-2.0 families). [CPU](../GLOSSARY.md#cpu-central-processing-unit)-only: read along, run the dataset
 and eval steps, skip training.
 
 **Time:** half a day, mostly dataset care. Training itself is tens of

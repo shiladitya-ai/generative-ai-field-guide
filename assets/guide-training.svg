@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" font-family="Segoe UI, Arial, sans-serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#facc15"/></marker>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1220"/><stop offset="1" stop-color="#172554"/></linearGradient></defs>
+<rect width="1200" height="675" rx="24" fill="url(#bg)"/>
+<text x="52" y="66" font-size="38" font-weight="700" fill="#f8fafc">Training: loss curves tell the story</text>
+<text x="52" y="106" font-size="22" fill="#cbd5e1">Fit the data, but stop before memorizing it.</text>
+<path d="M120,520 C400,505 620,300 1080,330" stroke="#facc15" stroke-width="7" fill="none"/><text x="880" y="195" font-size="22" font-weight="700" fill="#38bdf8" text-anchor="middle">train loss</text><text x="880" y="365" font-size="22" font-weight="700" fill="#facc15" text-anchor="middle">eval loss — the honest judge</text><text x="880" y="393" font-size="18" fill="#cbd5e1" text-anchor="middle">rising = overfitting</text>
+<text x="52" y="640" font-size="20" fill="#94a3b8">SFT = Supervised Fine-Tuning. QLoRA makes it fit a laptop GPU.</text></svg>

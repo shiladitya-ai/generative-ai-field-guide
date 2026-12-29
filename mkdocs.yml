@@ -119,6 +119,24 @@ nav:
       - RAG Evaluation: docs/rags/rag-evaluation.md
       - Advanced RAG: docs/rags/advanced-rag.md
       - RAG in Production: docs/rags/rag-in-production.md
+      - Multimodal: docs/multimodal/README.md
+      - What Is Multimodal: docs/multimodal/what-is-multimodal.md
+      - Vision Models: docs/multimodal/vision-models.md
+      - Image Generation: docs/multimodal/image-generation.md
+      - Audio and Speech: docs/multimodal/audio-and-speech.md
+      - Video Models: docs/multimodal/video-models.md
+      - Document and Screen AI: docs/multimodal/document-and-screen-ai.md
+      - Multimodal RAG: docs/multimodal/multimodal-rag.md
+      - Evaluating Multimodal: docs/multimodal/evaluating-multimodal.md
+      - Evals: docs/evals/README.md
+      - What to Evaluate: docs/evals/what-to-evaluate.md
+      - Golden Datasets: docs/evals/golden-datasets.md
+      - Scoring Methods: docs/evals/scoring-methods.md
+      - LLM as Judge: docs/evals/llm-as-judge.md
+      - Red-Teaming and Safety: docs/evals/red-teaming-and-safety.md
+      - Observability and Tracing: docs/evals/observability-and-tracing.md
+      - Evals in CI: docs/evals/evals-in-ci.md
+      - Online Evaluation: docs/evals/online-evaluation.md
       - Agents: docs/agents/README.md
       - What Is an Agent: docs/agents/what-is-an-agent.md
       - Agent Loop and Tools: docs/agents/agent-loop-and-tools.md

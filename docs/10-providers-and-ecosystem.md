@@ -20,6 +20,8 @@ flowchart TD
     LAB --> EVAL
 ```
 
+![Provider landscape: frontier APIs, aggregators, open weights, local runtimes, and exit paths](../assets/guide-providers.svg)
+
 ## The landscape, by category
 
 | Category | What they sell | Examples (illustrative) | Watch |
@@ -29,7 +31,7 @@ flowchart TD
 | **Inference providers / aggregators** | Many open-weight models behind one API | OpenRouter, Together, Fireworks, Groq | Which upstream actually serves you; data-collection settings; routing transparency |
 | **Local runtimes** | Run open-weight models yourself | Ollama, llama.cpp, LM Studio, [MLX](../GLOSSARY.md#mlx), [vLLM](../GLOSSARY.md#vllm) | Hardware fit ([03](03-hardware.md)), license of the model |
 | **Model/data hubs** | Weights, datasets, evals, demos | Hugging Face | License per artifact, provenance, security scanning |
-| **Tooling ecosystem** | Orchestration, evals, observability, [MCP](../GLOSSARY.md#mcp-model-context-protocol) (Model Context Protocol) servers | LangChain/LangGraph, Semantic Kernel, [OpenTelemetry](../GLOSSARY.md#opentelemetry) | Abstraction cost vs lock-in |
+| **Tooling ecosystem** | Orchestration, evals, observability, [MCP](../GLOSSARY.md#mcp-model-context-protocol) (Model Context Protocol) servers | LangChain/LangGraph, Semantic [Kernel](../GLOSSARY.md#kernel-gpu-kernel), [OpenTelemetry](../GLOSSARY.md#opentelemetry) | Abstraction cost vs lock-in |
 
 ## Provider evaluation checklist
 
@@ -78,5 +80,18 @@ cap in the script ($5 stop) with resume/dedupe so a crash doesn't re-bill;
 pilot 20 examples and verify against station contracts before the full run.
 Capability was the *last* criterion checked, not the first — licensing and
 data policy were the gates.
+
+## Worked example and failure modes
+
+You need 2,000 teacher examples from an open-weight model. Direct API: $0.90 and simple, but one provider's outage stops the run. Aggregator: $0.65, provider pinning, data-collection set to deny, and an OpenAI-compatible endpoint so the script is portable. You add a hard $5 cost cap, resume/dedupe so a crash doesn't re-bill, and a 20-example pilot verified against station contracts before the full run. Licensing and data policy were checked before capability — in that order.
+
+Keep an exit drill on the calendar: once a quarter, run your golden evals against one alternative provider or a local model and record the gap. If the gap is small, you have negotiating leverage and resilience; if it is large, you have learned exactly which capability you are renting. Either way the decision stays evidence-based instead of becoming a surprise during an outage or a price change.
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| Surprise bill after a crash | No cap; retries re-bill | Hard spend cap; idempotent resume/dedupe |
+| Outputs can't train your model | License/terms forbid distillation | License-check teachers first; open-weight options |
+| Quality shifts silently | Provider updates model behind alias | Pin versions; regression evals on change |
+| Exit takes months | Proprietary features everywhere | Compatible APIs; portable prompts/data |
 
 **Back to:** [Docs index](README.md) · [Glossary](../GLOSSARY.md) · [Examples](../examples/README.md)

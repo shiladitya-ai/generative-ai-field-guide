@@ -20,6 +20,8 @@ flowchart LR
     DEC -->|"next token"| KV
 ```
 
+![Inference serving: prefill, decode, batching, KV cache, and latency metrics](../assets/guide-inference.svg)
+
 ## Inference engines and runtimes
 
 | Tool | What it is | Best for |
@@ -119,5 +121,18 @@ curl http://localhost:11434/api/chat -d '{
 Read the response fields: `eval_count` (tokens generated) ÷
 `eval_duration` (nanoseconds) = your real tok/s on your hardware.
 Then run `examples/ollama_chat.py` for the same call from Python.
+
+## Worked example and failure modes
+
+A chat service sees 20 requests/second, averaging 800 input and 200 output tokens. Prefill is compute-heavy and parallel; decode is one token per step per request, so continuous batching packs ~32 concurrent decodes into each step. If TTFT p95 is 900ms and decode runs 45 tok/s per request, a 200-token answer finishes in ~5.3s. The fix that matters most is usually prefix caching: a shared 600-token system prompt stops being re-prefilled on every request.
+
+Measure like a user, not a benchmark: TTFT, inter-token latency, and end-to-end p95 under realistic concurrency, with prompt and output lengths stated. A single-user tok/s number tells you almost nothing about a loaded service. Also load-test the failure path — queue limits, timeouts, and graceful degradation when the KV cache fills — because that is the behavior your users meet on your worst day, not your best.
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| TTFT spikes under load | Prefill queueing behind decodes | Chunked prefill; separate prefill/decode pools |
+| Throughput fine, users unhappy | Optimizing tok/s, not p95 latency | SLOs on TTFT + inter-token latency |
+| OOM at high concurrency | KV cache per request × batch | PagedAttention; cap concurrency/context |
+| Streaming stalls then dumps | Buffering in proxy/client | Flush per token; disable response buffering |
 
 **Next:** [05 Training and Fine-Tuning](05-training-and-fine-tuning.md)

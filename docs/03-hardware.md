@@ -15,6 +15,8 @@ flowchart LR
     GPU --> TOK["Tokens per second ≈<br/>memory bandwidth ÷ bytes read per token"]
 ```
 
+![Hardware anatomy: GPU compute tiles, VRAM, memory bandwidth, and interconnects](../assets/guide-hardware.svg)
+
 ## The processors
 
 | Processor | Full form | Strength | Example |
@@ -84,7 +86,7 @@ lower. Partial offload is a compatibility trick, not a performance plan.
 
 | Stack | Vendor | Notes |
 |-------|--------|-------|
-| **[CUDA](../GLOSSARY.md#cuda)** (Compute Unified Device Architecture) | NVIDIA | The default; widest tool support (PyTorch, Unsloth, [vLLM](../GLOSSARY.md#vllm)) |
+| **[CUDA](../GLOSSARY.md#cuda)** ([Compute](../GLOSSARY.md#compute-flop) Unified Device Architecture) | NVIDIA | The default; widest tool support (PyTorch, Unsloth, [vLLM](../GLOSSARY.md#vllm)) |
 | **[ROCm](../GLOSSARY.md#rocm)** | AMD | Improving; check your exact GPU + library versions |
 | **Metal / MLX** | Apple | MLX is Apple's ML framework for Apple Silicon |
 | **Vulkan / SYCL / oneAPI** | Cross-vendor / Intel | llama.cpp Vulkan backend runs almost anywhere |
@@ -104,5 +106,18 @@ lower. Partial offload is a compatibility trick, not a performance plan.
 | Serious local dev, 32B models | 24GB desktop GPU or 64GB unified memory |
 | Train from scratch / serve many users | Cloud GPUs; local only for prototyping |
 | Privacy-critical document work | Local, whatever size fits; [RAG](../GLOSSARY.md#rag-retrieval-augmented-generation) over a bigger cloud model |
+
+## Worked example and failure modes
+
+An 8GB laptop GPU runs a 9B model at Q4_K_M: weights ~5.5GB, KV cache at 16k context ~1–2GB, activations and runtime overhead ~0.5GB — total ~7.5GB, just fitting. Decode speed is bandwidth-bound: reading 5.5GB of weights per token at ~200GB/s effective gives a theoretical ~36 tok/s before overheads. Raise context to 64k and the KV cache alone can exceed the desk; layers spill to system RAM over [PCIe](../GLOSSARY.md#pcie-peripheral-component-interconnect-express) and speed collapses to single digits.
+
+Interconnect is the second wall. One GPU is a desk; two GPUs over PCIe share notes slowly, while NVLink-class links make a rack behave like one machine — which is why frontier training buys racks, not cards. For local work the rule is simpler: buy memory capacity and bandwidth first, compute second, and treat any benchmark that hides context length or quantization as marketing, not measurement.
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| Sudden 5× slowdown at long context | KV cache spilling out of [VRAM](../GLOSSARY.md#vram-video-ram) | Cap context; KV quantization; smaller model |
+| Model loads, first token very slow | Prefill over huge prompt / cold load | Prompt caching; keep model warm; trim prompt |
+| Thermal throttling mid-run | Sustained power beyond cooling | Cap power/context; batch shorter jobs |
+| "24GB card" still OOM | Weights + KV + optimizer states ignored | Budget all three; QLoRA for training |
 
 **Next:** [04 Inference and Serving](04-inference-and-serving.md)

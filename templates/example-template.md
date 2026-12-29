@@ -3,7 +3,7 @@
 - **Concept taught:** <link to doc section>
 - **File:** `examples/<name>.py`
 - **Dependencies:** standard library only (preferred) / list any others
-- **Needs:** <nothing / local Ollama / API key in env var NAME>
+- **Needs:** <nothing / local Ollama / [API](../GLOSSARY.md#api-application-programming-interface) key in env var NAME>
 
 ## Run
 ```bash
