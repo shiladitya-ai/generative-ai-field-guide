@@ -11,6 +11,7 @@ version for corrections.
 ## [Unreleased]
 
 ### Added
+- The Library (ever-growing): technical blogs (22), research papers (39), patents with paper-vs-patent clarity; entry template + issue form.
 - Multimodal and Evals start-simple folders (9 pages each) with illustrated diagrams, diffusion and eval-gate GIFs; glossary now 322 terms.
 - All 10 concept guides deepened: illustrated diagram plus a worked-example and failure-modes section each.
 

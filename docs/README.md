@@ -82,3 +82,5 @@ Short, visual, analogy-first pages. Read these first, then dive into the numbere
 > **How to read:** each doc is self-contained, expands acronyms on first use,
 > and ends with a worked example and "try it" pointers. Terms in **bold** on
 > first use are defined in the [Glossary](../GLOSSARY.md).
+
+- [The Library](library/README.md) — ever-growing [technical blogs](library/technical-blogs.md), [research papers](library/research-papers.md), [patents](library/patents.md)

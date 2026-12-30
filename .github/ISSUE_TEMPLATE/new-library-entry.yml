@@ -1,0 +1,23 @@
+name: New library entry (blog / paper / patent)
+description: Propose an ever-growing Library addition with a synopsis
+title: "[Library] "
+labels: ["library", "good first issue"]
+body:
+  - type: dropdown
+    id: shelf
+    attributes:
+      label: Shelf
+      options: [Technical blogs, Research papers, Patents]
+    validations: { required: true }
+  - type: input
+    id: title
+    attributes: { label: Title, description: "Paper/blog/patent title" }
+    validations: { required: true }
+  - type: input
+    id: link
+    attributes: { label: Official link, description: "arXiv, publisher, Google Patents, or author's own site" }
+    validations: { required: true }
+  - type: textarea
+    id: synopsis
+    attributes: { label: Synopsis, description: "1-2 sentences in your own words, plus why it matters" }
+    validations: { required: true }
