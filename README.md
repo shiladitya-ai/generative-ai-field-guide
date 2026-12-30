@@ -94,6 +94,10 @@ This field guide is the map; these are two territories being built with it:
 
 This is a community reference — corrections and additions are the point. A good first contribution is one glossary term, one clearer example, or one correction with a source. See [CONTRIBUTING.md](CONTRIBUTING.md) for the style guide (original definitions, example required, acronyms expanded) and the pull-request checklist. The [roadmap](ROADMAP.md) shows where the field guide is heading.
 
+## Watch
+
+Animated narrated videos in three depths — [3-minute flow, advanced engineer cut, and engineers & integrators cut](docs/videos.md).
+
 ## The Library — ever-growing
 
 [Technical blogs](docs/library/technical-blogs.md) · [Research papers & publications](docs/library/research-papers.md) · [Patents](docs/library/patents.md) — popular public sources with synopses, reviewed quarterly. Propose additions with the [library entry template](templates/library-entry.md).

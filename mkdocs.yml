@@ -146,6 +146,7 @@ nav:
       - Harness and Software Factory: docs/agents/agent-harness-and-software-factory.md
       - Agent Safety and Approvals: docs/agents/agent-safety-and-approvals.md
       - Evaluating Agents: docs/agents/evaluating-agents.md
+  - Watch: docs/videos.md
   - Library:
       - The Library: docs/library/README.md
       - Technical Blogs: docs/library/technical-blogs.md
