@@ -10,6 +10,8 @@ version for corrections.
 
 ## [Unreleased]
 
+### Changed
+- Watch page trimmed to the single 3-minute How LLMs Work video.
 ### Added
 - Watch page embedding four learning videos (90s pilot, 3-min flow, advanced engineer, engineers & integrators).
 - The Library (ever-growing): technical blogs (22), research papers (39), patents with paper-vs-patent clarity; entry template + issue form.

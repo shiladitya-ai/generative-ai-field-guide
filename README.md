@@ -96,7 +96,7 @@ This is a community reference — corrections and additions are the point. A goo
 
 ## Watch
 
-Animated narrated videos in three depths — [3-minute flow, advanced engineer cut, and engineers & integrators cut](docs/videos.md).
+Animated narrated video — [How LLMs Work, 3-minute flow](docs/videos.md).
 
 ## The Library — ever-growing
 
