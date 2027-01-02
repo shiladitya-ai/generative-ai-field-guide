@@ -74,108 +74,110 @@ markdown_extensions:
 
 nav:
   - Home: README.md
+  - Learn:
+      - Start Simple:
+          - LLMs: docs/llms/README.md
+          - How LLMs Work: docs/llms/how-llms-work.md
+          - Local vs Cloud LLMs: docs/llms/local-vs-cloud-llms.md
+          - Choosing an LLM: docs/llms/choosing-an-llm.md
+          - Inside a Transformer: docs/llms/inside-a-transformer.md
+          - How LLMs Are Trained: docs/llms/how-llms-are-trained.md
+          - Context Window and KV Cache: docs/llms/context-window-and-kv-cache.md
+          - Prompting and Decoding: docs/llms/prompting-and-decoding.md
+          - Open vs Closed Models: docs/llms/open-vs-closed-models.md
+          - SLMs: docs/slms/README.md
+          - Run an SLM Locally: docs/slms/run-an-slm-locally.md
+          - Fine-Tune an SLM: docs/slms/fine-tune-an-slm.md
+          - SLM vs LLM: docs/slms/slm-vs-llm.md
+          - Quantization Deep Dive: docs/slms/quantization-deep-dive.md
+          - Serving an SLM: docs/slms/serving-an-slm.md
+          - Distillation and Teacher Data: docs/slms/distillation-and-teacher-data.md
+          - SLM on Device: docs/slms/slm-on-device.md
+          - Evaluating an SLM: docs/slms/evaluating-an-slm.md
+          - Fine-Tuning Deep Dive: docs/slms/finetuning/README.md
+          - LoRA and QLoRA: docs/slms/finetuning/lora-and-qlora.md
+          - Dataset Design: docs/slms/finetuning/dataset-design.md
+          - Training Run Anatomy: docs/slms/finetuning/training-run-anatomy.md
+          - SFT vs Preference Tuning: docs/slms/finetuning/sft-vs-preference-tuning.md
+          - Fine-Tuning Stack: docs/slms/finetuning/finetuning-stack.md
+          - Merging and Export: docs/slms/finetuning/merging-and-export.md
+          - GPUs: docs/gpus/README.md
+          - CPU vs GPU vs NPU: docs/gpus/cpu-vs-gpu-vs-npu.md
+          - VRAM and Model Size: docs/gpus/vram-and-model-size.md
+          - Choosing a GPU: docs/gpus/choosing-a-gpu.md
+          - How a GPU Chip Is Made: docs/gpus/how-a-gpu-chip-is-made.md
+          - Inside a GPU: docs/gpus/inside-a-gpu.md
+          - Racks and Switches: docs/gpus/racks-and-switches.md
+          - NVIDIA Rubin vs AMD: docs/gpus/nvidia-rubin-vs-amd.md
+          - CUDA How It Works: docs/gpus/cuda-how-it-works.md
+          - RAGs: docs/rags/README.md
+          - How RAG Works: docs/rags/how-rag-works.md
+          - Chunking and Embeddings: docs/rags/chunking-and-embeddings.md
+          - RAG Mistakes and Fixes: docs/rags/rag-mistakes-and-fixes.md
+          - Vector Databases: docs/rags/vector-databases.md
+          - Hybrid Search and Reranking: docs/rags/hybrid-search-and-reranking.md
+          - RAG Evaluation: docs/rags/rag-evaluation.md
+          - Advanced RAG: docs/rags/advanced-rag.md
+          - RAG in Production: docs/rags/rag-in-production.md
+          - Multimodal: docs/multimodal/README.md
+          - What Is Multimodal: docs/multimodal/what-is-multimodal.md
+          - Vision Models: docs/multimodal/vision-models.md
+          - Image Generation: docs/multimodal/image-generation.md
+          - Audio and Speech: docs/multimodal/audio-and-speech.md
+          - Video Models: docs/multimodal/video-models.md
+          - Document and Screen AI: docs/multimodal/document-and-screen-ai.md
+          - Multimodal RAG: docs/multimodal/multimodal-rag.md
+          - Evaluating Multimodal: docs/multimodal/evaluating-multimodal.md
+          - Evals: docs/evals/README.md
+          - What to Evaluate: docs/evals/what-to-evaluate.md
+          - Golden Datasets: docs/evals/golden-datasets.md
+          - Scoring Methods: docs/evals/scoring-methods.md
+          - LLM as Judge: docs/evals/llm-as-judge.md
+          - Red-Teaming and Safety: docs/evals/red-teaming-and-safety.md
+          - Observability and Tracing: docs/evals/observability-and-tracing.md
+          - Evals in CI: docs/evals/evals-in-ci.md
+          - Online Evaluation: docs/evals/online-evaluation.md
+          - Agents: docs/agents/README.md
+          - What Is an Agent: docs/agents/what-is-an-agent.md
+          - Agent Loop and Tools: docs/agents/agent-loop-and-tools.md
+          - MCP Explained: docs/agents/mcp-explained.md
+          - Agent Memory: docs/agents/agent-memory.md
+          - Multi-Agent Systems: docs/agents/multi-agent-systems.md
+          - Harness and Software Factory: docs/agents/agent-harness-and-software-factory.md
+          - Agent Safety and Approvals: docs/agents/agent-safety-and-approvals.md
+          - Evaluating Agents: docs/agents/evaluating-agents.md
+      - Concept Guides:
+          - Overview & Learning Paths: docs/README.md
+          - 01 Foundations: docs/01-foundations.md
+          - 02 Models — LLM, SLM, Local, Cloud: docs/02-models-llm-slm-local-cloud.md
+          - 03 Hardware: docs/03-hardware.md
+          - 04 Inference & Serving: docs/04-inference-and-serving.md
+          - 05 Training & Fine-Tuning: docs/05-training-and-fine-tuning.md
+          - 06 RAG, Context & Memory: docs/06-rag-context-memory.md
+          - 07 Agents & Harnesses: docs/07-agents-and-harnesses.md
+          - 08 Architecture & Design Patterns: docs/08-architecture-and-design-patterns.md
+          - 09 Evaluation, Safety & Observability: docs/09-evaluation-safety-observability.md
+          - 10 Providers & Ecosystem: docs/10-providers-and-ecosystem.md
+      - Reference:
+          - Comparisons & Decisions: docs/comparisons.md
+          - Cheat Sheets: docs/cheat-sheets.md
+          - FAQ: docs/faq.md
+          - References & Reading: docs/references.md
+      - Examples: examples/README.md
+      - Labs:
+          - Overview: labs/README.md
+          - 01 Local Inference Benchmark: labs/01-local-inference-benchmark.md
+          - 02 RAG From Scratch: labs/02-rag-from-scratch.md
+          - 03 Agent Loop With Verifier: labs/03-agent-loop-with-verifier.md
+          - 04 QLoRA Fine-Tune: labs/04-qlora-fine-tune.md
   - Glossary: GLOSSARY.md
-  - Start Simple:
-      - LLMs: docs/llms/README.md
-      - How LLMs Work: docs/llms/how-llms-work.md
-      - Local vs Cloud LLMs: docs/llms/local-vs-cloud-llms.md
-      - Choosing an LLM: docs/llms/choosing-an-llm.md
-      - Inside a Transformer: docs/llms/inside-a-transformer.md
-      - How LLMs Are Trained: docs/llms/how-llms-are-trained.md
-      - Context Window and KV Cache: docs/llms/context-window-and-kv-cache.md
-      - Prompting and Decoding: docs/llms/prompting-and-decoding.md
-      - Open vs Closed Models: docs/llms/open-vs-closed-models.md
-      - SLMs: docs/slms/README.md
-      - Run an SLM Locally: docs/slms/run-an-slm-locally.md
-      - Fine-Tune an SLM: docs/slms/fine-tune-an-slm.md
-      - SLM vs LLM: docs/slms/slm-vs-llm.md
-      - Quantization Deep Dive: docs/slms/quantization-deep-dive.md
-      - Serving an SLM: docs/slms/serving-an-slm.md
-      - Distillation and Teacher Data: docs/slms/distillation-and-teacher-data.md
-      - SLM on Device: docs/slms/slm-on-device.md
-      - Evaluating an SLM: docs/slms/evaluating-an-slm.md
-      - Fine-Tuning Deep Dive: docs/slms/finetuning/README.md
-      - LoRA and QLoRA: docs/slms/finetuning/lora-and-qlora.md
-      - Dataset Design: docs/slms/finetuning/dataset-design.md
-      - Training Run Anatomy: docs/slms/finetuning/training-run-anatomy.md
-      - SFT vs Preference Tuning: docs/slms/finetuning/sft-vs-preference-tuning.md
-      - Fine-Tuning Stack: docs/slms/finetuning/finetuning-stack.md
-      - Merging and Export: docs/slms/finetuning/merging-and-export.md
-      - GPUs: docs/gpus/README.md
-      - CPU vs GPU vs NPU: docs/gpus/cpu-vs-gpu-vs-npu.md
-      - VRAM and Model Size: docs/gpus/vram-and-model-size.md
-      - Choosing a GPU: docs/gpus/choosing-a-gpu.md
-      - How a GPU Chip Is Made: docs/gpus/how-a-gpu-chip-is-made.md
-      - Inside a GPU: docs/gpus/inside-a-gpu.md
-      - Racks and Switches: docs/gpus/racks-and-switches.md
-      - NVIDIA Rubin vs AMD: docs/gpus/nvidia-rubin-vs-amd.md
-      - CUDA How It Works: docs/gpus/cuda-how-it-works.md
-      - RAGs: docs/rags/README.md
-      - How RAG Works: docs/rags/how-rag-works.md
-      - Chunking and Embeddings: docs/rags/chunking-and-embeddings.md
-      - RAG Mistakes and Fixes: docs/rags/rag-mistakes-and-fixes.md
-      - Vector Databases: docs/rags/vector-databases.md
-      - Hybrid Search and Reranking: docs/rags/hybrid-search-and-reranking.md
-      - RAG Evaluation: docs/rags/rag-evaluation.md
-      - Advanced RAG: docs/rags/advanced-rag.md
-      - RAG in Production: docs/rags/rag-in-production.md
-      - Multimodal: docs/multimodal/README.md
-      - What Is Multimodal: docs/multimodal/what-is-multimodal.md
-      - Vision Models: docs/multimodal/vision-models.md
-      - Image Generation: docs/multimodal/image-generation.md
-      - Audio and Speech: docs/multimodal/audio-and-speech.md
-      - Video Models: docs/multimodal/video-models.md
-      - Document and Screen AI: docs/multimodal/document-and-screen-ai.md
-      - Multimodal RAG: docs/multimodal/multimodal-rag.md
-      - Evaluating Multimodal: docs/multimodal/evaluating-multimodal.md
-      - Evals: docs/evals/README.md
-      - What to Evaluate: docs/evals/what-to-evaluate.md
-      - Golden Datasets: docs/evals/golden-datasets.md
-      - Scoring Methods: docs/evals/scoring-methods.md
-      - LLM as Judge: docs/evals/llm-as-judge.md
-      - Red-Teaming and Safety: docs/evals/red-teaming-and-safety.md
-      - Observability and Tracing: docs/evals/observability-and-tracing.md
-      - Evals in CI: docs/evals/evals-in-ci.md
-      - Online Evaluation: docs/evals/online-evaluation.md
-      - Agents: docs/agents/README.md
-      - What Is an Agent: docs/agents/what-is-an-agent.md
-      - Agent Loop and Tools: docs/agents/agent-loop-and-tools.md
-      - MCP Explained: docs/agents/mcp-explained.md
-      - Agent Memory: docs/agents/agent-memory.md
-      - Multi-Agent Systems: docs/agents/multi-agent-systems.md
-      - Harness and Software Factory: docs/agents/agent-harness-and-software-factory.md
-      - Agent Safety and Approvals: docs/agents/agent-safety-and-approvals.md
-      - Evaluating Agents: docs/agents/evaluating-agents.md
-  - Watch: docs/videos.md
   - Library:
       - The Library: docs/library/README.md
       - Technical Blogs: docs/library/technical-blogs.md
       - Research Papers: docs/library/research-papers.md
       - Patents: docs/library/patents.md
-  - Concept Guides:
-      - Overview & Learning Paths: docs/README.md
-      - 01 Foundations: docs/01-foundations.md
-      - 02 Models — LLM, SLM, Local, Cloud: docs/02-models-llm-slm-local-cloud.md
-      - 03 Hardware: docs/03-hardware.md
-      - 04 Inference & Serving: docs/04-inference-and-serving.md
-      - 05 Training & Fine-Tuning: docs/05-training-and-fine-tuning.md
-      - 06 RAG, Context & Memory: docs/06-rag-context-memory.md
-      - 07 Agents & Harnesses: docs/07-agents-and-harnesses.md
-      - 08 Architecture & Design Patterns: docs/08-architecture-and-design-patterns.md
-      - 09 Evaluation, Safety & Observability: docs/09-evaluation-safety-observability.md
-      - 10 Providers & Ecosystem: docs/10-providers-and-ecosystem.md
-  - Reference:
-      - Comparisons & Decisions: docs/comparisons.md
-      - Cheat Sheets: docs/cheat-sheets.md
-      - FAQ: docs/faq.md
-      - References & Reading: docs/references.md
-  - Examples: examples/README.md
-  - Labs:
-      - Overview: labs/README.md
-      - 01 Local Inference Benchmark: labs/01-local-inference-benchmark.md
-      - 02 RAG From Scratch: labs/02-rag-from-scratch.md
-      - 03 Agent Loop With Verifier: labs/03-agent-loop-with-verifier.md
-      - 04 QLoRA Fine-Tune: labs/04-qlora-fine-tune.md
-  - Contributing: CONTRIBUTING.md
-  - Roadmap: ROADMAP.md
-  - Changelog: CHANGELOG.md
+  - Watch: docs/videos.md
+  - Contribute:
+      - Contributing: CONTRIBUTING.md
+      - Roadmap: ROADMAP.md
+      - Changelog: CHANGELOG.md

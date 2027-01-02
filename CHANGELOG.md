@@ -11,6 +11,7 @@ version for corrections.
 ## [Unreleased]
 
 ### Changed
+- Site navigation simplified to Home, Learn, Glossary, Library, Watch, Contribute.
 - Watch page trimmed to the single 3-minute How LLMs Work video.
 ### Added
 - Watch page embedding four learning videos (90s pilot, 3-min flow, advanced engineer, engineers & integrators).
