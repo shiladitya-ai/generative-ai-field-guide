@@ -11,6 +11,7 @@ version for corrections.
 ## [Unreleased]
 
 ### Changed
+- Social preview card (og:image) for link sharing.
 - Site navigation simplified to Home, Learn, Glossary, Library, Watch, Contribute.
 - Watch page trimmed to the single 3-minute How LLMs Work video.
 ### Added
